@@ -15,6 +15,9 @@ public partial class App : Application
             MessageBox.Show(args.Exception.Message, "WinRaptor", MessageBoxButton.OK, MessageBoxImage.Error);
             args.Handled = true;
         };
+        AppDomain.CurrentDomain.UnhandledException += (_, args) => Log.Error("Error fatal: " + args.ExceptionObject);
+        TaskScheduler.UnobservedTaskException += (_, args) => { Log.Error("Error en segundo plano: " + args.Exception.GetBaseException().Message); args.SetObserved(); };
+        Log.Write($"WinRaptor {typeof(App).Assembly.GetName().Version?.ToString(3)} iniciado · {Environment.OSVersion.VersionString}");
         // Tras una actualización queda el ejecutable anterior como .old: se borra en segundo plano.
         Task.Run(Updater.CleanupOld);
         base.OnStartup(e);

@@ -29,9 +29,11 @@ public partial class MainWindow : Window
         ("historial", "Historial de cambios", "", "Cada cambio guarda un punto. Un clic en «Volver aquí» deja el equipo como estaba en ese momento."),
         ("antesdespues", "Antes y después", "\uE8AB", "Compara tu equipo antes de WinRaptor con cómo está ahora: ajustes, programas de inicio, arranque y mediciones."),
         ("diagnostico", "Diagnóstico", "\uE9D9", "Revisa el estado del equipo y te dice qué conviene arreglar."),
+        ("pantalla", "Problemas de pantalla", "", "Averigua por qué la pantalla se va a negro un instante o parpadea: driver de la gráfica, escritorio de Windows o la señal del cable y el monitor."),
         ("arranque", "Programas de inicio", "\uE7E8", "Elige qué programas arrancan con Windows. Igual que el Administrador de tareas: no se borra nada."),
         ("programas", "Actualizar programas", "\uE896", "Programas instalados con una versión nueva disponible en winget."),
         ("drivers", "Drivers", "\uE772", "Comprueba tus drivers e instala los nuevos oficiales de Windows Update en un clic."),
+        ("sonido", "Sonido y micrófono", "\uE767", "Accesos rápidos a sonido, micrófono y permisos de privacidad de Windows."),
         ("apps", "Quitar apps de Microsoft", "\uE71D", "Desinstala las apps de Microsoft y de serie que no usas. La Microsoft Store y todo lo necesario están protegidos."),
         ("herramientas", "Herramientas", "\uE90F", "Mantenimiento puntual y accesos rápidos a la configuración de Windows."),
         ("registro", "Actividad", "\uE81C", "Todo lo que WinRaptor ha hecho en esta sesión."),
@@ -46,7 +48,7 @@ public partial class MainWindow : Window
     bool _appsScanned, _diagRan, _startupLoaded, _upgradesScanned;
 
     FrameworkElement[] AllPanels => new FrameworkElement[]
-        { HomePanel, TweaksPanel, AppsPanel, ToolsPanel, LogPanel, DiagPanel, StartupPanel, UpgradesPanel, HistoryPanel, AnalysisPanel, BeforeAfterPanel, DriversPanel, TipsPanel, GamePanel };
+        { HomePanel, TweaksPanel, AppsPanel, ToolsPanel, LogPanel, DiagPanel, VideoPanel, StartupPanel, UpgradesPanel, HistoryPanel, AnalysisPanel, BeforeAfterPanel, DriversPanel, TipsPanel, GamePanel };
 
     public MainWindow()
     {
@@ -76,11 +78,8 @@ public partial class MainWindow : Window
         foreach (var vm in _all)
             vm.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(TweakVM.IsSelected)) UpdateSelectionText(); };
 
-        Log.Written += line => Dispatcher.BeginInvoke(() =>
-        {
-            LogBox.AppendText(line + Environment.NewLine);
-            LogBox.ScrollToEnd();
-        });
+        Log.Written += line => Dispatcher.BeginInvoke(() => OnLogLine(line));
+        Closed += (_, _) => StopVideoWatch();
 
         _nav = Sections.Select(s => new NavEntry
         {
@@ -206,7 +205,7 @@ public partial class MainWindow : Window
     {
         "inicio" or "consejos" or "juego" => "",
         "sistema" or "rendimiento" or "graficos" or "cpu" or "red" or "servicios" or "privacidad" or "personalizacion" or "seguridad" or "reparacion" => "OPTIMIZAR",
-        "analisis" or "antesdespues" or "historial" or "diagnostico" => "ANALIZAR",
+        "analisis" or "antesdespues" or "historial" or "diagnostico" or "pantalla" => "ANALIZAR",
         _ => "MANTENIMIENTO"
     };
 
@@ -466,7 +465,7 @@ public partial class MainWindow : Window
     {
         int gen = ++_navGen;
         _sectionLoad = Task.CompletedTask;
-        bool cards = key is "inicio" or "consejos" or "juego" or "antesdespues" or "herramientas";
+        bool cards = key is "inicio" or "consejos" or "juego" or "antesdespues" or "herramientas" or "sonido";
         SkelGrid.Visibility = cards ? Visibility.Visible : Visibility.Collapsed;
         SkelList.Visibility = cards ? Visibility.Collapsed : Visibility.Visible;
         if (SkelRows.ItemsSource is null) SkelRows.ItemsSource = new double[] { 210, 260, 180, 240, 200, 230, 190 };
@@ -520,7 +519,7 @@ public partial class MainWindow : Window
         panel.BeginAnimation(OpacityProperty, null);
         panel.Opacity = 1;
         if (key == "inicio") Motion.RevealChildren(HomeStack, 70);
-        else if (key == "herramientas")
+        else if (key is "herramientas" or "sonido")
         {
             Motion.RevealChildren(ToolsGrid, 45, 20);
             Motion.RevealChildren(ShortcutsGrid, 30, 260);
@@ -537,8 +536,8 @@ public partial class MainWindow : Window
         bool isTweaks = s.Count > 0;
         FrameworkElement panel = key switch
         {
-            "inicio" => HomePanel, "apps" => AppsPanel, "herramientas" => ToolsPanel, "registro" => LogPanel,
-            "diagnostico" => DiagPanel, "arranque" => StartupPanel, "programas" => UpgradesPanel,
+            "inicio" => HomePanel, "apps" => AppsPanel, "herramientas" or "sonido" => ToolsPanel, "registro" => LogPanel,
+            "diagnostico" => DiagPanel, "pantalla" => VideoPanel, "arranque" => StartupPanel, "programas" => UpgradesPanel,
             "historial" => HistoryPanel, "analisis" => AnalysisPanel, "antesdespues" => BeforeAfterPanel, "drivers" => DriversPanel, "consejos" => TipsPanel, "juego" => GamePanel, _ => TweaksPanel
         };
         foreach (var p in AllPanels) p.Visibility = p == panel ? Visibility.Visible : Visibility.Collapsed;
@@ -558,6 +557,8 @@ public partial class MainWindow : Window
             panel.BeginAnimation(OpacityProperty, null);
             panel.Opacity = 0;
         }
+        if (key == "registro") RenderLog();
+        if (key == "pantalla") UpdateVideoChips();
         if (key == "arranque" && !_startupLoaded) LoadStartup_Click(this, new RoutedEventArgs());
         if (key == "antesdespues") _sectionLoad = ShowBeforeAfterAsync();
         if (key == "consejos") _sectionLoad = ShowTipsAsync();
@@ -583,13 +584,38 @@ public partial class MainWindow : Window
         var q = SearchBox.Text.Trim();
         SearchHint.Visibility = q.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         if (q.Length == 0) { ShowSection(_section); return; }
-        var results = _all.Where(v => v.Title.Contains(q, StringComparison.CurrentCultureIgnoreCase)
-                                   || v.Desc.Contains(q, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        var terms = NormalizeSearch(q).Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var results = _all
+            .Select(v =>
+            {
+                var title = NormalizeSearch(v.Title);
+                var text = NormalizeSearch($"{v.Title} {v.Desc} {string.Join(' ', v.T.Breaks)} {v.T.Sec}");
+                int score = terms.All(text.Contains) ?
+                    (terms.Sum(term => title.StartsWith(term, StringComparison.Ordinal) ? 4 : title.Contains(term, StringComparison.Ordinal) ? 2 : 0)) : -1;
+                return (View: v, Score: score);
+            })
+            .Where(x => x.Score >= 0)
+            .OrderByDescending(x => x.Score)
+            .ThenBy(x => x.View.Title, StringComparer.CurrentCultureIgnoreCase)
+            .Select(x => x.View)
+            .ToList();
         foreach (var p in AllPanels) p.Visibility = p == TweaksPanel ? Visibility.Visible : Visibility.Collapsed;
         ActionBar.Visibility = Visibility.Visible;
         ShowTweaks(results);
         SectionTitle.Text = "Resultados";
         SectionHint.Text = $"{results.Count} ajustes coinciden con «{q}».";
+    }
+
+    static string NormalizeSearch(string value)
+    {
+        var decomposed = value.ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormD);
+        var clean = new System.Text.StringBuilder(decomposed.Length);
+        foreach (var c in decomposed)
+        {
+            if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.NonSpacingMark) continue;
+            clean.Append(char.IsLetterOrDigit(c) ? c : ' ');
+        }
+        return string.Join(' ', clean.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries));
     }
 
     // ---------- Estado ----------

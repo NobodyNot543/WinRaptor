@@ -16,6 +16,21 @@
             <GradientStop Color="#171C27" Offset="0.7"/>
             <GradientStop Color="#171C27" Offset="1"/>
         </LinearGradientBrush>
+        <!-- Fila de un evento de vídeo (historial y vigilancia en vivo) -->
+        <DataTemplate x:Key="VideoEventRow">
+            <Border Background="#12161F" BorderBrush="#1C2230" BorderThickness="1" CornerRadius="10" Padding="14,9" Margin="0,0,0,6">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding When}" Foreground="{StaticResource Muted}" Width="104" FontSize="12" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                    <Border DockPanel.Dock="Left" Background="{Binding Bg}" CornerRadius="6" Padding="8,2" Margin="0,0,12,0" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding KindName}" Foreground="{Binding Fg}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Detail}" Visibility="{Binding DetailVisibility}" Foreground="{StaticResource Sub}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </DataTemplate>
     </Window.Resources>
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0"
@@ -1775,6 +1790,111 @@
                     </ScrollViewer>
                 </DockPanel>
 
+                <!-- ===== Problemas de pantalla ===== -->
+                <DockPanel x:Name="VideoPanel" Grid.Row="2" Visibility="Collapsed" Margin="32,0,26,14">
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,6,12">
+                        <Button Click="RunVideo_Click" Style="{StaticResource Primary}" Padding="16,8" Margin="0,0,8,6">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Analizar pantalla"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="VideoDays7" Tag="7" Click="VideoDays_Click" Padding="10,8" Margin="0,0,4,6" Content="7 días"/>
+                        <Button x:Name="VideoDays30" Tag="30" Click="VideoDays_Click" Padding="10,8" Margin="0,0,4,6" Content="30 días"/>
+                        <Button x:Name="VideoDays90" Tag="90" Click="VideoDays_Click" Padding="10,8" Margin="0,0,16,6" Content="90 días"/>
+                        <Button x:Name="VideoWatchBtn" Click="VideoWatch_Click" Padding="14,8" Margin="0,0,8,6"
+                                ToolTip="Vigila en tiempo real el driver de la gráfica, el escritorio y las pantallas mientras usas el PC.">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7B3;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="VideoWatchText" Text="Vigilar en vivo"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="VideoMarkBtn" Click="VideoMark_Click" Padding="14,8" Margin="0,0,8,6" IsEnabled="False"
+                                ToolTip="Púlsalo (o Ctrl+Mayús+F12 desde cualquier juego o programa) justo cuando la pantalla se vaya a negro.">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7C1;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Pasó ahora"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="VideoExportBtn" Click="VideoExport_Click" Padding="14,8" Margin="0,0,8,6" IsEnabled="False">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74E;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Guardar informe"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                    <TextBlock DockPanel.Dock="Top" x:Name="VideoSummary" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,0,6,12"/>
+                    <ScrollViewer x:Name="VideoScroll" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+                        <StackPanel>
+                            <!-- Veredicto -->
+                            <Border x:Name="VideoVerdictCard" Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="20,18" Visibility="Collapsed">
+                                <DockPanel>
+                                    <Border x:Name="VideoVerdictIconBg" DockPanel.Dock="Left" Style="{StaticResource IconBox}" Width="48" Height="48" VerticalAlignment="Top">
+                                        <TextBlock x:Name="VideoVerdictIcon" Style="{StaticResource Icon}" FontSize="20"/>
+                                    </Border>
+                                    <StackPanel Margin="16,0,0,0">
+                                        <TextBlock Text="CAUSA MÁS PROBABLE" Style="{StaticResource Label}"/>
+                                        <TextBlock x:Name="VideoVerdict" FontWeight="SemiBold" FontSize="17" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                        <TextBlock x:Name="VideoVerdictDetail" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        <ItemsControl x:Name="VideoSteps" Margin="0,12,0,0">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" Foreground="#C4B5FD" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- Vigilancia en vivo -->
+                            <Border x:Name="VideoLiveCard" Style="{StaticResource CardBorder}" Margin="0,0,0,12" Padding="20,16" Visibility="Collapsed">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <Ellipse DockPanel.Dock="Left" Width="10" Height="10" Fill="#F87171" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBlock x:Name="VideoLiveStatus" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    </DockPanel>
+                                    <TextBlock Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="20,4,0,0"
+                                               Text="Usa el PC con normalidad. Cuando la pantalla se vaya a negro, pulsa «Pasó ahora» o Ctrl+Mayús+F12 (funciona dentro de juegos) y WinRaptor te dice qué lo causó."/>
+                                    <Border x:Name="VideoMarkCard" Background="#1A1F2A" CornerRadius="10" Padding="14,10" Margin="20,12,0,0" Visibility="Collapsed">
+                                        <StackPanel>
+                                            <TextBlock x:Name="VideoMarkTitle" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock x:Name="VideoMarkDetail" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ItemsControl x:Name="VideoLiveList" Margin="20,10,0,0" ItemTemplate="{DynamicResource VideoEventRow}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock x:Name="VideoFindingsLabel" Text="COMPROBACIONES" Style="{StaticResource Label}" Margin="2,4,0,8" Visibility="Collapsed"/>
+                            <ItemsControl x:Name="VideoFindings">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border local:Motion.Stagger="True" Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Right" Content="{Binding ActionText}" Visibility="{Binding ActionVisibility}" Tag="{Binding}"
+                                                        Click="VideoAction_Click" Padding="12,6" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                                <Border DockPanel.Dock="Left" Style="{StaticResource IconBox}" Background="{Binding IconBg}" VerticalAlignment="Top">
+                                                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" Foreground="{Binding IconFg}"/>
+                                                </Border>
+                                                <StackPanel Margin="14,0,0,0">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="{Binding Detail}" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="{Binding Advice}" Visibility="{Binding AdviceVisibility}" Foreground="#C4B5FD"
+                                                               TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock x:Name="VideoEventsLabel" Style="{StaticResource Label}" Margin="2,10,0,8" Visibility="Collapsed"/>
+                            <ItemsControl x:Name="VideoEvents" ItemTemplate="{DynamicResource VideoEventRow}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+
                 <!-- ===== Programas de inicio ===== -->
                 <DockPanel x:Name="StartupPanel" Grid.Row="2" Visibility="Collapsed" Margin="32,0,26,14">
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,6,14">
@@ -1866,12 +1986,46 @@
 
                 <!-- ===== Registro ===== -->
                 <DockPanel x:Name="LogPanel" Grid.Row="2" Visibility="Collapsed" Margin="32,0,32,14">
-                    <Button DockPanel.Dock="Top" HorizontalAlignment="Left" Click="OpenLog_Click" Padding="14,7" Margin="0,0,0,12">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE8E5;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <TextBlock Text="Abrir archivo de registro"/>
-                        </StackPanel>
-                    </Button>
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Button x:Name="LogScopeSession" Tag="session" Click="LogScope_Click" Padding="12,6" Margin="0,0,6,6" Content="Esta sesión"/>
+                        <Button x:Name="LogScopeAll" Tag="all" Click="LogScope_Click" Padding="12,6" Margin="0,0,18,6" Content="Historial completo"/>
+                        <Button x:Name="LogLevelAll" Tag="all" Click="LogLevel_Click" Padding="12,6" Margin="0,0,6,6" Content="Todo"/>
+                        <Button x:Name="LogLevelWarn" Tag="warn" Click="LogLevel_Click" Padding="12,6" Margin="0,0,6,6" Content="Avisos y errores"/>
+                        <Button x:Name="LogLevelError" Tag="error" Click="LogLevel_Click" Padding="12,6" Margin="0,0,18,6" Content="Solo errores"/>
+                        <Grid Width="220" Height="34" Margin="0,0,0,6">
+                            <TextBox x:Name="LogSearch" Style="{StaticResource Search}" TextChanged="LogSearch_Changed"/>
+                            <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icons}" Foreground="{StaticResource Muted}" Margin="14,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            <TextBlock x:Name="LogSearchHint" Text="Buscar en el registro…" Foreground="{StaticResource Muted}" Margin="39,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                        </Grid>
+                    </WrapPanel>
+                    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Button Click="LogCopy_Click" Padding="12,6" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8C8;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Copiar"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="OpenLog_Click" Padding="12,6" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8E5;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Abrir archivo"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="LogFolder_Click" Padding="12,6" Margin="0,0,6,6">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE838;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Abrir carpeta"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="SupportReport_Click" Style="{StaticResource Primary}" Padding="12,6" Margin="0,0,6,6"
+                                ToolTip="Guarda en el Escritorio un archivo con tu equipo, diagnósticos y registro para pedir ayuda.">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9F9;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Informe para soporte"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="LogCount" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="10,0,0,6"/>
+                    </WrapPanel>
                     <TextBox x:Name="LogBox" Style="{StaticResource Console}" IsReadOnly="True" TextWrapping="Wrap"
                              VerticalScrollBarVisibility="Auto" FontFamily="Cascadia Mono, Consolas" FontSize="12" AcceptsReturn="True"/>
                 </DockPanel>

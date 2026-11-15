@@ -350,6 +350,11 @@ public static class Shortcuts
 {
     public static readonly (string Glyph, string Title, string Desc, string Target)[] All =
     {
+        ("", "Configuración de sonido", "Elige la salida, ajusta el volumen y abre el mezclador de volumen.", "ms-settings:sound"),
+        ("", "Micrófono", "Elige el dispositivo de entrada y ajusta el volumen y la prueba del micrófono.", "ms-settings:sound"),
+        ("", "Permisos del micrófono", "Controla qué aplicaciones pueden usar el micrófono.", "ms-settings:privacy-microphone"),
+        ("", "Permisos de cámara", "Controla qué aplicaciones pueden usar la cámara.", "ms-settings:privacy-webcam"),
+        ("", "Dispositivos de audio", "Abre los dispositivos conectados para revisar drivers y estado.", "devmgmt.msc"),
         ("", "Configuración de gráficos", "Preferencias de GPU por aplicación y HAGS.", "ms-settings:display-advancedgraphics"),
         ("", "Panel de control de NVIDIA", "Ajustes del driver de NVIDIA (si está instalado).", @"shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel"),
         ("", "AMD Software", "Centro de control de Radeon (si está instalado).", @"shell:AppsFolder\AdvancedMicroDevicesInc-2.AMDRadeonSoftware_0a9w5gt2pkcy4!App"),

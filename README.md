@@ -98,6 +98,8 @@ Si encuentras un fallo, la sección **Actividad** de la app y el archivo `winpul
 ### Mantenimiento y diagnóstico
 - **Consejos**: nota de salud del PC, recomendaciones priorizadas a partir de los diagnósticos y análisis, y hábitos de mantenimiento.
 - **Diagnóstico**: disco, memoria, apagados inesperados, drivers antiguos y seguridad.
+- **Problemas de pantalla**: explica por qué la pantalla se va a negro un instante o parpadea. Revisa reinicios del driver de la GPU (TDR, evento 4101, LiveKernelEvent 141/117), errores de NVIDIA/AMD/Intel, cierres de DWM y pantallazos azules de vídeo, más MPO, ASPM, TDR, HAGS, driver y cable/monitor. Con **Vigilar en vivo** y **Pasó ahora** (o `Ctrl+Mayús+F12` desde un juego) te dice qué pasó justo en ese momento. Guarda un informe en el Escritorio.
+- **Actividad**: registro con niveles (avisos y errores), filtro, búsqueda, historial de sesiones anteriores, copiar y **Informe para soporte** (equipo + diagnósticos + registro en un .txt).
 - **Drivers**: inventario, dispositivos con errores y **drivers oficiales de Windows Update** instalados en un clic, con protección contra drivers más viejos que los tuyos.
 - **Quitar apps de Microsoft**: lista revisada de apps prescindibles; la Microsoft Store, winget, la seguridad y los componentes del sistema están protegidos. Se pueden reinstalar.
 - **Programas de inicio**, **Actualizar programas** (winget), **Herramientas** (limpieza, SFC, DISM, red…) y **Antes y después** (comparativa con mediciones).
@@ -226,6 +228,7 @@ Si subes una Release a mano, el archivo adjunto debe llamarse exactamente **`Win
 | `Apps.cs` | Catálogo de apps que se pueden quitar y lista de protegidas. |
 | `Preview.cs` | Vista previa de cambios con valores actuales. |
 | `Updater.cs` | Busca versiones nuevas en GitHub y actualiza el ejecutable sin tocar los datos. |
+| `VideoDiag.cs`, `MainWindow.Video.cs` | Problemas de pantalla (eventos de vídeo, vigilancia en vivo) y controles del registro. |
 | `Features.cs`, `SystemTools.cs`, `BeforeAfter.cs`, `Settings.cs`, `UserInfo.cs` | Diagnóstico, herramientas, mediciones, preferencias y datos del usuario. |
 | `Charts.cs` / `Motion.cs` | Gráficas propias y animaciones. |
 | `WinRaptor.ico`, `logo.png`, `mark.png`, `mark-bold.png` | Icono y logotipos. |

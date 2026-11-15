@@ -586,19 +586,62 @@ public static class Shell
 
 // ---------- Registro de actividad ----------
 
+public enum LogLevel { Info, Warn, Error }
+
+public sealed record LogLine(DateTime At, LogLevel Level, string Message)
+{
+    public string Text => $"[{At:HH:mm:ss}] {(Level == LogLevel.Info ? "" : Level == LogLevel.Warn ? "AVISO: " : "ERROR: ")}{Message}";
+}
+
 public static class Log
 {
+    const long MaxBytes = 2 * 1024 * 1024; // al pasar de 2 MB el archivo se rota a .old
     static readonly object Lock = new();
-    public static event Action<string>? Written;
+    static readonly List<LogLine> _session = new();
+    public static event Action<LogLine>? Written;
     public static string FilePath => System.IO.Path.Combine(TweakEngine.DataDir, "winpulse.log");
 
-    public static void Write(string message)
+    /// <summary>Copia de las líneas escritas en esta sesión.</summary>
+    public static List<LogLine> Session { get { lock (Lock) return _session.ToList(); } }
+
+    public static void Write(string message) => Write(LogLevel.Info, message);
+    public static void Warn(string message) => Write(LogLevel.Warn, message);
+    public static void Error(string message) => Write(LogLevel.Error, message);
+
+    public static void Write(LogLevel level, string message)
     {
-        var line = $"[{DateTime.Now:HH:mm:ss}] {message}";
+        // Los mensajes antiguos que empiezan por «Error» se clasifican solos.
+        if (level == LogLevel.Info && (message.StartsWith("Error", StringComparison.OrdinalIgnoreCase) || message.StartsWith("No se pudo", StringComparison.OrdinalIgnoreCase)))
+            level = message.StartsWith("Error", StringComparison.OrdinalIgnoreCase) ? LogLevel.Error : LogLevel.Warn;
+        var line = new LogLine(DateTime.Now, level, message);
         lock (Lock)
         {
-            try { File.AppendAllText(FilePath, $"{DateTime.Now:yyyy-MM-dd} {line}{Environment.NewLine}"); } catch { }
+            _session.Add(line);
+            if (_session.Count > 5000) _session.RemoveRange(0, 1000);
+            try
+            {
+                var fi = new FileInfo(FilePath);
+                if (fi.Exists && fi.Length > MaxBytes) File.Move(FilePath, FilePath + ".old", true);
+                File.AppendAllText(FilePath, $"{line.At:yyyy-MM-dd} {line.Text}{Environment.NewLine}");
+            }
+            catch { }
         }
         Written?.Invoke(line);
+    }
+
+    /// <summary>Las últimas líneas del archivo (incluye sesiones anteriores).</summary>
+    public static List<string> Tail(int lines)
+    {
+        lock (Lock)
+        {
+            try
+            {
+                var all = new List<string>();
+                if (File.Exists(FilePath + ".old")) all.AddRange(File.ReadAllLines(FilePath + ".old"));
+                if (File.Exists(FilePath)) all.AddRange(File.ReadAllLines(FilePath));
+                return all.Count > lines ? all.GetRange(all.Count - lines, lines) : all;
+            }
+            catch { return new(); }
+        }
     }
 }

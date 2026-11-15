@@ -95,6 +95,44 @@ public sealed class DiagVM
     public Brush IconBg => R.Level switch { Severity.Ok => Palette.BasicBg, Severity.Info => Palette.NativeBg, Severity.Warn => Palette.MediumBg, _ => Palette.HighBg };
 }
 
+public sealed class VideoFindingVM
+{
+    public VideoFinding F { get; }
+    public VideoFindingVM(VideoFinding f) => F = f;
+    public string Title => F.Title;
+    public string Detail => F.Detail;
+    public string Advice => F.Advice ?? "";
+    public Visibility AdviceVisibility => string.IsNullOrEmpty(F.Advice) ? Visibility.Collapsed : Visibility.Visible;
+    public string ActionText => F.ActionText ?? "";
+    public Visibility ActionVisibility => string.IsNullOrEmpty(F.Action) ? Visibility.Collapsed : Visibility.Visible;
+    public string Glyph => F.Level switch { Severity.Ok => "", Severity.Info => "", Severity.Warn => "", _ => "" };
+    public Brush IconFg => F.Level switch { Severity.Ok => Palette.BasicFg, Severity.Info => Palette.Native, Severity.Warn => Palette.MediumFg, _ => Palette.HighFg };
+    public Brush IconBg => F.Level switch { Severity.Ok => Palette.BasicBg, Severity.Info => Palette.NativeBg, Severity.Warn => Palette.MediumBg, _ => Palette.HighBg };
+}
+
+public sealed class VideoEventVM
+{
+    public VideoEvent E { get; }
+    public VideoEventVM(VideoEvent e) => E = e;
+    public string When => E.At.Date == DateTime.Today ? $"Hoy {E.At:HH:mm:ss}" : E.At.ToString("dd/MM HH:mm");
+    public string KindName => E.KindName;
+    public string Title => E.Title;
+    public string Detail => E.Detail;
+    public Visibility DetailVisibility => E.Detail.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
+    public Brush Fg => E.Kind switch
+    {
+        VideoKind.Tdr or VideoKind.Bsod or VideoKind.GpuDriver => Palette.HighFg,
+        VideoKind.Dwm or VideoKind.Power or VideoKind.DisplayChange => Palette.MediumFg,
+        _ => Palette.Native,
+    };
+    public Brush Bg => E.Kind switch
+    {
+        VideoKind.Tdr or VideoKind.Bsod or VideoKind.GpuDriver => Palette.HighBg,
+        VideoKind.Dwm or VideoKind.Power or VideoKind.DisplayChange => Palette.MediumBg,
+        _ => Palette.NativeBg,
+    };
+}
+
 public sealed class HistoryVM
 {
     public HistoryEntry E { get; }
