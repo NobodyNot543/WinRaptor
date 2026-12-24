@@ -20,7 +20,7 @@ public static class SystemTools
     {
         var last = LastRestorePoint();
         if (last is { } d && DateTime.Now - d < TimeSpan.FromHours(24))
-            return $"Ya hay un punto de restauración reciente ({d:dd/MM HH:mm}); no se crea otro.";
+            return L.F("Ya hay un punto de restauración reciente ({0:dd/MM HH:mm}); no se crea otro.", d);
         return CreateRestorePoint();
     }
 
@@ -39,7 +39,7 @@ public static class SystemTools
                 "Enable-ComputerRestore -Drive \"$env:SystemDrive\\\" -ErrorAction SilentlyContinue;" +
                 "Checkpoint-Computer -Description 'WinRaptor' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop; 'OK'");
             if (code != 0 || !output.Contains("OK")) throw new Exception(output.Trim());
-            return "Punto de restauración creado.";
+            return L.T("Punto de restauración creado.");
         }
         finally
         {
@@ -82,7 +82,7 @@ public static class SystemTools
                 try { if (!Directory.EnumerateFileSystemEntries(d).Any()) Directory.Delete(d); } catch { }
             }
         }
-        return $"Temporales: {deleted} archivos borrados, {freed / 1048576.0:0.0} MB liberados ({skipped} en uso u omitidos).";
+        return L.F("Temporales: {0} archivos borrados, {1:0.0} MB liberados ({2} en uso u omitidos).", deleted, freed / 1048576.0, skipped);
     }
 
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
@@ -91,7 +91,7 @@ public static class SystemTools
     public static string EmptyRecycleBin()
     {
         int hr = SHEmptyRecycleBin(IntPtr.Zero, null, 0x7); // sin confirmación, sin progreso, sin sonido
-        return hr == 0 || hr == unchecked((int)0x8000FFFF) ? "Papelera vaciada." : $"No se pudo vaciar la papelera (0x{hr:X8}).";
+        return hr == 0 || hr == unchecked((int)0x8000FFFF) ? L.T("Papelera vaciada.") : L.F("No se pudo vaciar la papelera (0x{0:X8}).", hr);
     }
 
     public static string FlushDns() => Summarize("DNS", Shell.Run("ipconfig /flushdns"));
@@ -101,8 +101,8 @@ public static class SystemTools
         var a = Shell.Run("netsh winsock reset");
         var b = Shell.Run("netsh int ip reset");
         return a.code == 0 && b.code == 0
-            ? "Pila de red restablecida. Reinicia el equipo para completarlo."
-            : "Restablecer red terminó con errores:\n" + a.output + b.output;
+            ? L.T("Pila de red restablecida. Reinicia el equipo para completarlo.")
+            : L.T("Restablecer red terminó con errores:\n") + a.output + b.output;
     }
 
     public static string RunSfc() => Summarize("SFC", Shell.Run("sfc /scannow", 3_600_000));
@@ -110,9 +110,9 @@ public static class SystemTools
     public static string RunDism() =>
         Summarize("DISM", Shell.Run("DISM /Online /Cleanup-Image /RestoreHealth", 3_600_000));
 
-    public static string OptimizeDrives() => Summarize("Optimizar unidades", Shell.PowerShell(
+    public static string OptimizeDrives() => Summarize(L.T("Optimizar unidades"), Shell.PowerShell(
         "Get-Volume | Where-Object { $_.DriveLetter -and $_.DriveType -eq 'Fixed' } | " +
-        "ForEach-Object { Optimize-Volume -DriveLetter $_.DriveLetter -ErrorAction SilentlyContinue; \"Unidad $($_.DriveLetter): optimizada\" }",
+        "ForEach-Object { Optimize-Volume -DriveLetter $_.DriveLetter -ErrorAction SilentlyContinue; \"" + L.F("Unidad {0}: optimizada", "$($_.DriveLetter)") + "\" }",
         3_600_000));
 
     public static string WingetUpgradeAll() => Summarize("winget", Shell.Run(
@@ -123,14 +123,14 @@ public static class SystemTools
     {
         Shell.Run("taskkill /f /im explorer.exe");
         System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe") { UseShellExecute = true });
-        return "Explorador de Windows reiniciado.";
+        return L.T("Explorador de Windows reiniciado.");
     }
 
     static string Summarize(string what, (int code, string output) r)
     {
         var lines = r.output.Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).ToList();
         var tail = string.Join("\n", lines.TakeLast(6));
-        return $"{what}: {(r.code == 0 ? "completado" : $"terminó con código {r.code}")}\n{tail}";
+        return $"{what}: {(r.code == 0 ? L.T("completado") : L.F("terminó con código {0}", r.code))}\n{tail}";
     }
 
     // ----- Información del equipo -----
@@ -155,23 +155,23 @@ public static class SystemTools
         var product = nt?.GetValue("ProductName") as string ?? "Windows";
         var build = int.TryParse(nt?.GetValue("CurrentBuild") as string, out var b) ? b : 0;
         if (build >= 22000) product = product.Replace("Windows 10", "Windows 11");
-        var buildText = $"Versión {nt?.GetValue("DisplayVersion")} · compilación {build}";
+        var buildText = L.F("Versión {0} · compilación {1}", nt?.GetValue("DisplayVersion"), build);
 
         using var cpuKey = lm.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0");
-        var cpu = (cpuKey?.GetValue("ProcessorNameString") as string)?.Trim() ?? "Desconocido";
-        var threads = $"{Environment.ProcessorCount} hilos lógicos";
+        var cpu = (cpuKey?.GetValue("ProcessorNameString") as string)?.Trim() ?? L.T("Desconocido");
+        var threads = L.F("{0} hilos lógicos", Environment.ProcessorCount);
 
         var mem = new MemoryStatusEx { Length = (uint)Marshal.SizeOf<MemoryStatusEx>() };
         GlobalMemoryStatusEx(ref mem);
         double totalGb = mem.TotalPhys / 1073741824.0, usedGb = (mem.TotalPhys - mem.AvailPhys) / 1073741824.0;
-        var ram = $"{usedGb:0.0} / {totalGb:0} GB";
+        var ram = L.F("{0:0.0} / {1:0} GB", usedGb, totalGb);
 
         var sys = new DriveInfo(Path.GetPathRoot(Environment.SystemDirectory)!);
         double freeGb = sys.AvailableFreeSpace / 1073741824.0, sizeGb = sys.TotalSize / 1073741824.0;
-        var disk = $"{freeGb:0} GB libres de {sizeGb:0}";
+        var disk = L.F("{0:0} GB libres de {1:0}", freeGb, sizeGb);
 
         var up = TimeSpan.FromMilliseconds(Environment.TickCount64);
-        var uptime = $"{(int)up.TotalDays} d {up.Hours} h {up.Minutes} min";
+        var uptime = L.F("{0} d {1} h {2} min", (int)up.TotalDays, up.Hours, up.Minutes);
         return new SysInfo(product, buildText, cpu, threads, ram, mem.MemoryLoad,
                            disk, sizeGb > 0 ? (sizeGb - freeGb) / sizeGb * 100 : 0, uptime);
     }

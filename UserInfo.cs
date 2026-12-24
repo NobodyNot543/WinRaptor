@@ -53,8 +53,8 @@ public static class UserInfo
 
     public static string Greeting() => DateTime.Now.Hour switch
     {
-        >= 6 and < 12 => "Buenos días",
-        >= 12 and < 20 => "Buenas tardes",
-        _ => "Buenas noches"
+        >= 6 and < 12 => L.T("Buenos días"),
+        >= 12 and < 20 => L.T("Buenas tardes"),
+        _ => L.T("Buenas noches")
     };
 }

@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Diagnostics;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -12,7 +13,8 @@ namespace WinPulse;
 /// </summary>
 public static class Updater
 {
-    const string Repo = "NobodyNot543/WinRaptor";
+    static readonly string Repo = typeof(Updater).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+        .FirstOrDefault(a => a.Key == "UpdateRepository")?.Value ?? "NobodyNot543/WinRaptor";
     /// <summary>Nombre del archivo que debe adjuntarse a cada Release.</summary>
     const string AssetName = "WinRaptor.exe";
 
@@ -51,7 +53,7 @@ public static class Updater
             if (best is not null && ver <= best.Version) continue;
             if (FindExe(root.GetProperty("assets")) is not { } a)
             {
-                Log.Write($"Actualizaciones: la versión {tag} no incluye ningún WinRaptor*.exe.");
+                Log.Write(L.F("Actualizaciones: la versión {0} no incluye ningún WinRaptor*.exe.", tag));
                 continue;
             }
             string? sha = null;
@@ -114,7 +116,7 @@ public static class Updater
         if (r.Size > 0 && size != r.Size)
         {
             File.Delete(tmp);
-            throw new InvalidOperationException("La descarga llegó incompleta. Inténtalo de nuevo.");
+            throw new InvalidOperationException(L.T("La descarga llegó incompleta. Inténtalo de nuevo."));
         }
         if (r.Sha256 is { } expected)
         {
@@ -124,7 +126,7 @@ public static class Updater
             {
                 fs.Close();
                 File.Delete(tmp);
-                throw new InvalidOperationException("La descarga no coincide con la publicada (huella SHA-256 distinta).");
+                throw new InvalidOperationException(L.T("La descarga no coincide con la publicada (huella SHA-256 distinta)."));
             }
         }
 
@@ -137,7 +139,7 @@ public static class Updater
             File.Move(OldPath, exe); // deja todo como estaba
             throw;
         }
-        Log.Write($"Actualizado a {r.Tag}. Reiniciando WinRaptor…");
+        Log.Write(L.F("Actualizado a {0}. Reiniciando WinRaptor…", r.Tag));
         Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, Arguments = "--updated" });
     }
 

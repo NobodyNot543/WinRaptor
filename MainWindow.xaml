@@ -104,7 +104,7 @@
                                     <TextBlock x:Name="AvatarInitials" FontFamily="{StaticResource Display}" FontWeight="Bold" FontSize="15" Foreground="White"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     <Ellipse Width="12" Height="12" Fill="#34D399" Stroke="#161A2A" StrokeThickness="2.5"
-                                             HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-1,-1" ToolTip="Sesión iniciada"/>
+                                             HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-1,-1" ToolTip="{local:Tr 'Sesión iniciada'}"/>
                                 </Grid>
                                 <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
                                     <TextBlock x:Name="UserNameText" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis"/>
@@ -124,10 +124,11 @@
                                 </StackPanel>
                             </DockPanel>
                         </Border>
+                        <StackPanel x:Name="LanguageBar" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                         <TextBlock x:Name="VersionText" Foreground="#4B5568" FontSize="10.5" HorizontalAlignment="Center" Margin="0,8,0,0"
-                                   Cursor="Hand" ToolTip="Pulsa para buscar actualizaciones" MouseLeftButtonUp="VersionText_Click"/>
+                                   Cursor="Hand" ToolTip="{local:Tr 'Pulsa para buscar actualizaciones'}" MouseLeftButtonUp="VersionText_Click"/>
                         <Border x:Name="UpdateChip" Visibility="Collapsed" Background="#2A2350" CornerRadius="7" Padding="10,5" Margin="0,8,0,0"
-                                HorizontalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="UpdateChip_Click" ToolTip="Instalar la nueva versión sin perder tus ajustes">
+                                HorizontalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="UpdateChip_Click" ToolTip="{local:Tr 'Instalar la nueva versión sin perder tus ajustes'}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="11" Foreground="#C4B5FD" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="UpdateChipText" FontSize="10.5" FontWeight="Bold" Foreground="#C4B5FD" Margin="6,0,0,0" VerticalAlignment="Center"/>
@@ -201,9 +202,9 @@
 
                 <!-- Barra de título -->
                 <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
-                    <Button Style="{StaticResource Chrome}" Content="&#xE921;" Click="Min_Click" ToolTip="Minimizar"/>
-                    <Button Style="{StaticResource Chrome}" x:Name="MaxButton" Content="&#xE922;" Click="Max_Click" ToolTip="Maximizar"/>
-                    <Button Style="{StaticResource ChromeClose}" Content="&#xE8BB;" Click="Close_Click" ToolTip="Cerrar"/>
+                    <Button Style="{StaticResource Chrome}" Content="&#xE921;" Click="Min_Click" ToolTip="{local:Tr 'Minimizar'}"/>
+                    <Button Style="{StaticResource Chrome}" x:Name="MaxButton" Content="&#xE922;" Click="Max_Click" ToolTip="{local:Tr 'Maximizar'}"/>
+                    <Button Style="{StaticResource ChromeClose}" Content="&#xE8BB;" Click="Close_Click" ToolTip="{local:Tr 'Cerrar'}"/>
                 </StackPanel>
 
                 <!-- Cabecera -->
@@ -215,29 +216,29 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button x:Name="GameChip" Click="GameChip_Click" Visibility="Collapsed" Margin="16,0,0,0" Padding="14,9" VerticalAlignment="Center"
-                                Background="#0F2E24" BorderBrush="#1F5C45" ToolTip="El modo juego está activo: pulsa para terminarlo y restaurar">
+                                Background="#0F2E24" BorderBrush="#1F5C45" ToolTip="{local:Tr 'El modo juego está activo: pulsa para terminarlo y restaurar'}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7FC;" FontFamily="{StaticResource Icons}" Foreground="#34D399" VerticalAlignment="Center"/>
-                                <TextBlock Text="Modo juego activo" Foreground="#34D399" Margin="8,0,0,0"/>
+                                <TextBlock Text="{local:Tr 'Modo juego activo'}" Foreground="#34D399" Margin="8,0,0,0"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="RebootChip" Click="RebootChip_Click" Visibility="Collapsed" Margin="16,0,0,0" Padding="14,9"
-                            VerticalAlignment="Center" Background="#33260B" BorderBrush="#6B5216" ToolTip="Hay cambios que no harán efecto hasta que reinicies Windows">
+                            VerticalAlignment="Center" Background="#33260B" BorderBrush="#6B5216" ToolTip="{local:Tr 'Hay cambios que no harán efecto hasta que reinicies Windows'}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE7E8;" FontFamily="{StaticResource Icons}" Foreground="#FBBF24" VerticalAlignment="Center"/>
-                            <TextBlock Text="Reinicio pendiente" Foreground="#FBBF24" Margin="8,0,0,0"/>
+                            <TextBlock Text="{local:Tr 'Reinicio pendiente'}" Foreground="#FBBF24" Margin="8,0,0,0"/>
                         </StackPanel>
                     </Button>
                     </StackPanel>
                     <StackPanel x:Name="HeaderStack" VerticalAlignment="Center">
-                        <TextBlock x:Name="SectionTitle" FontFamily="{StaticResource Display}" FontSize="28" FontWeight="Bold" Text="Inicio"/>
+                        <TextBlock x:Name="SectionTitle" FontFamily="{StaticResource Display}" FontSize="28" FontWeight="Bold" Text="{local:Tr 'Inicio'}"/>
                         <TextBlock x:Name="SectionHint" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                     </StackPanel>
                     <Grid Grid.Column="2" Width="300" Height="42" Margin="16,0,0,0" VerticalAlignment="Center">
                         <TextBox x:Name="SearchBox" Style="{StaticResource Search}" TextChanged="Search_TextChanged"/>
                         <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icons}" Foreground="{StaticResource Muted}"
                                    Margin="14,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                        <TextBlock x:Name="SearchHint" Text="Buscar ajuste…" Foreground="{StaticResource Muted}"
+                        <TextBlock x:Name="SearchHint" Text="{local:Tr 'Buscar ajuste…'}" Foreground="{StaticResource Muted}"
                                    Margin="39,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                     </Grid>
                 </Grid>
@@ -277,20 +278,20 @@
                                     </Path>
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock x:Name="HeroScore" Text="0%" FontFamily="{StaticResource Display}" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="optimizado" Foreground="#A5B4FC" FontSize="11" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{local:Tr 'optimizado'}" Foreground="#A5B4FC" FontSize="11" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Grid.Column="1" Margin="28,0,20,0" VerticalAlignment="Center">
-                                    <TextBlock Text="ESTADO DEL EQUIPO" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="{local:Tr 'ESTADO DEL EQUIPO'}" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
                                     <TextBlock x:Name="HeroTitle" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="AppliedSummary" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                     <TextBlock Foreground="#8892B0" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap"
-                                               Text="Cada cambio guarda el valor original: todo se puede deshacer."/>
+                                               Text="{local:Tr 'Cada cambio guarda el valor original: todo se puede deshacer.'}"/>
                                     <Border x:Name="HeroProfile" HorizontalAlignment="Left" CornerRadius="9" Padding="10,5" Margin="0,12,0,0" BorderThickness="1" Cursor="Hand"
-                                            MouseLeftButtonUp="ProfileChip_Click" ToolTip="Perfil que WinRaptor detecta según los ajustes que tienes activos">
+                                            MouseLeftButtonUp="ProfileChip_Click" ToolTip="{local:Tr 'Perfil que WinRaptor detecta según los ajustes que tienes activos'}">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse x:Name="HeroProfileDot" Width="8" Height="8" VerticalAlignment="Center"/>
-                                            <TextBlock Text="PERFIL ACTIVO" FontSize="10" FontWeight="Bold" Foreground="#A5B4FC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{local:Tr 'PERFIL ACTIVO'}" FontSize="10" FontWeight="Bold" Foreground="#A5B4FC" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                             <TextBlock x:Name="HeroProfileName" FontSize="13" FontWeight="Bold" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                             <TextBlock x:Name="HeroProfileCov" FontSize="11.5" Foreground="#94A3B8" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
@@ -300,10 +301,10 @@
                                     <Button Style="{StaticResource Primary}" Tag="1" Click="Profile_Click" Padding="22,12">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <TextBlock Text="Optimizar ahora"/>
+                                            <TextBlock Text="{local:Tr 'Optimizar ahora'}"/>
                                         </StackPanel>
                                     </Button>
-                                    <Button Content="Deshacer todo" Click="UndoAll_Click" Margin="0,10,0,0" Background="#14FFFFFF" BorderBrush="#22FFFFFF"/>
+                                    <Button Content="{local:Tr 'Deshacer todo'}" Click="UndoAll_Click" Margin="0,10,0,0" Background="#14FFFFFF" BorderBrush="#22FFFFFF"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -315,7 +316,7 @@
                                     <DockPanel>
                                         <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left"><TextBlock Text="&#xE7F8;" Style="{StaticResource Icon}"/></Border>
                                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                            <TextBlock Text="SISTEMA" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{local:Tr 'SISTEMA'}" Style="{StaticResource Label}"/>
                                             <TextBlock x:Name="OsText" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </DockPanel>
@@ -327,7 +328,7 @@
                                     <DockPanel>
                                         <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left" Background="#0C2733"><TextBlock Text="&#xE950;" Style="{StaticResource Icon}" Foreground="#67E8F9"/></Border>
                                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                            <TextBlock Text="PROCESADOR" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{local:Tr 'PROCESADOR'}" Style="{StaticResource Label}"/>
                                             <TextBlock x:Name="CpuText" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </DockPanel>
@@ -339,7 +340,7 @@
                                     <DockPanel>
                                         <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left" Background="#0F2E24"><TextBlock Text="&#xE964;" Style="{StaticResource Icon}" Foreground="#34D399"/></Border>
                                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                            <TextBlock Text="MEMORIA" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{local:Tr 'MEMORIA'}" Style="{StaticResource Label}"/>
                                             <TextBlock x:Name="RamText" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </DockPanel>
@@ -351,7 +352,7 @@
                                     <DockPanel>
                                         <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left" Background="#33260B"><TextBlock Text="&#xEDA2;" Style="{StaticResource Icon}" Foreground="#FBBF24"/></Border>
                                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                            <TextBlock Text="DISCO DEL SISTEMA" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{local:Tr 'DISCO DEL SISTEMA'}" Style="{StaticResource Label}"/>
                                             <TextBlock x:Name="DiskText" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </DockPanel>
@@ -365,12 +366,12 @@
                             <Border DockPanel.Dock="Right" Background="#0F2E24" CornerRadius="8" Padding="9,3" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
                                     <Ellipse Width="6" Height="6" Fill="#34D399" VerticalAlignment="Center"/>
-                                    <TextBlock Text="EN DIRECTO" Foreground="#34D399" FontSize="10" FontWeight="Bold" Margin="6,0,0,0"/>
+                                    <TextBlock Text="{local:Tr 'EN DIRECTO'}" Foreground="#34D399" FontSize="10" FontWeight="Bold" Margin="6,0,0,0"/>
                                 </StackPanel>
                             </Border>
                             <StackPanel>
-                                <TextBlock Text="Rendimiento en vivo" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold"/>
-                                <TextBlock Foreground="{StaticResource Sub}" Text="Uso real de CPU y memoria del último minuto. Pasa el ratón por la gráfica para ver cada segundo." Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                <TextBlock Text="{local:Tr 'Rendimiento en vivo'}" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold"/>
+                                <TextBlock Foreground="{StaticResource Sub}" Text="{local:Tr 'Uso real de CPU y memoria del último minuto. Pasa el ratón por la gráfica para ver cada segundo.'}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </DockPanel>
                         <UniformGrid Columns="2">
@@ -384,7 +385,7 @@
                                         <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left"><TextBlock Text="&#xE950;" Style="{StaticResource Icon}"/></Border>
                                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                             <TextBlock Text="CPU" Style="{StaticResource Label}"/>
-                                            <TextBlock Text="Uso del procesador" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                                            <TextBlock Text="{local:Tr 'Uso del procesador'}" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <local:LineChart x:Name="CpuLive" Height="84" Margin="0,14,0,0" Compact="True" FixedMax="100" Capacity="60" Unit="%"/>
@@ -399,8 +400,8 @@
                                         </StackPanel>
                                         <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left" Background="#0F2E24"><TextBlock Text="&#xE964;" Style="{StaticResource Icon}" Foreground="#34D399"/></Border>
                                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                            <TextBlock Text="MEMORIA" Style="{StaticResource Label}"/>
-                                            <TextBlock Text="RAM en uso" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                                            <TextBlock Text="{local:Tr 'MEMORIA'}" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{local:Tr 'RAM en uso'}" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <local:LineChart x:Name="RamLive" Height="84" Margin="0,14,0,0" Compact="True" FixedMax="100" Capacity="60" Unit="%"
@@ -410,52 +411,52 @@
                         </UniformGrid>
 
                         <!-- Perfiles -->
-                        <TextBlock Text="Perfiles de optimización" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold" Margin="2,18,0,4"/>
+                        <TextBlock Text="{local:Tr 'Perfiles de optimización'}" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold" Margin="2,18,0,4"/>
                         <TextBlock Foreground="{StaticResource Sub}" Margin="2,0,0,12" TextWrapping="Wrap"
-                                   Text="Un perfil solo marca ajustes. Revísalos en cada sección y pulsa «Aplicar»."/>
+                                   Text="{local:Tr 'Un perfil solo marca ajustes. Revísalos en cada sección y pulsa «Aplicar».'}"/>
                         <UniformGrid Columns="3">
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0" Padding="20,18">
                                 <StackPanel>
                                     <Border Style="{StaticResource IconBox}" HorizontalAlignment="Left" Background="#0F2E24"><TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" Foreground="#34D399"/></Border>
-                                    <TextBlock Text="Básico" FontSize="16" FontWeight="Bold" Margin="0,14,0,0"/>
+                                    <TextBlock Text="{local:Tr 'Básico'}" FontSize="16" FontWeight="Bold" Margin="0,14,0,0"/>
                                     <TextBlock x:Name="ProfBasic" Foreground="#34D399" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                     <TextBlock Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,8,0,16" Height="38"
-                                               Text="Cambios seguros para cualquier equipo: privacidad, seguridad y menos distracciones."/>
-                                    <Button Content="Seleccionar" Tag="1" Click="Profile_Click"/>
+                                               Text="{local:Tr 'Cambios seguros para cualquier equipo: privacidad, seguridad y menos distracciones.'}"/>
+                                    <Button Content="{local:Tr 'Seleccionar'}" Tag="1" Click="Profile_Click"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0" Padding="20,18">
                                 <StackPanel>
                                     <Border Style="{StaticResource IconBox}" HorizontalAlignment="Left" Background="#33260B"><TextBlock Text="&#xEC4A;" Style="{StaticResource Icon}" Foreground="#FBBF24"/></Border>
-                                    <TextBlock Text="Medio" FontSize="16" FontWeight="Bold" Margin="0,14,0,0"/>
+                                    <TextBlock Text="{local:Tr 'Medio'}" FontSize="16" FontWeight="Bold" Margin="0,14,0,0"/>
                                     <TextBlock x:Name="ProfMedium" Foreground="#FBBF24" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                     <TextBlock Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,8,0,16" Height="38"
-                                               Text="Incluye el básico y añade rendimiento, red y energía."/>
-                                    <Button Content="Seleccionar" Tag="2" Click="Profile_Click"/>
+                                               Text="{local:Tr 'Incluye el básico y añade rendimiento, red y energía.'}"/>
+                                    <Button Content="{local:Tr 'Seleccionar'}" Tag="2" Click="Profile_Click"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource CardBorder}" Padding="20,18">
                                 <StackPanel>
                                     <Border Style="{StaticResource IconBox}" HorizontalAlignment="Left" Background="#3A1518"><TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" Foreground="#F87171"/></Border>
-                                    <TextBlock Text="Avanzado" FontSize="16" FontWeight="Bold" Margin="0,14,0,0"/>
+                                    <TextBlock Text="{local:Tr 'Avanzado'}" FontSize="16" FontWeight="Bold" Margin="0,14,0,0"/>
                                     <TextBlock x:Name="ProfHigh" Foreground="#F87171" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"/>
                                     <TextBlock Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,8,0,16" Height="38"
-                                               Text="Todo, incluidos servicios y CPU al máximo. Solo si sabes qué dejas de tener."/>
-                                    <Button Content="Seleccionar" Tag="3" Click="Profile_Click"/>
+                                               Text="{local:Tr 'Todo, incluidos servicios y CPU al máximo. Solo si sabes qué dejas de tener.'}"/>
+                                    <Button Content="{local:Tr 'Seleccionar'}" Tag="3" Click="Profile_Click"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>
 
                         <!-- Perfiles propios -->
-                        <TextBlock Text="Mis perfiles" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold" Margin="2,22,0,4"/>
+                        <TextBlock Text="{local:Tr 'Mis perfiles'}" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold" Margin="2,22,0,4"/>
                         <TextBlock Foreground="{StaticResource Sub}" Margin="2,0,0,12" TextWrapping="Wrap"
-                                   Text="Guarda la selección actual con un nombre para volver a marcarla cuando quieras (por ejemplo «Gaming» o «Trabajo»)."/>
+                                   Text="{local:Tr 'Guarda la selección actual con un nombre para volver a marcarla cuando quieras (por ejemplo «Gaming» o «Trabajo»).'}"/>
                         <Border Style="{StaticResource CardBorder}" Padding="16,12" Margin="0,0,0,10">
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Click="SaveProfile_Click" Style="{StaticResource Primary}" Padding="16,8" Margin="10,0,0,0">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE74E;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Guardar selección"/>
+                                        <TextBlock Text="{local:Tr 'Guardar selección'}"/>
                                     </StackPanel>
                                 </Button>
                                 <Grid Height="40">
@@ -473,9 +474,9 @@
                                     <Border local:Motion.Stagger="True" Style="{StaticResource CardBorder}" Margin="0,0,10,10" Padding="16,14">
                                         <DockPanel>
                                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                                <Button Content="Marcar" Tag="{Binding}" Click="LoadProfile_Click" Padding="12,6" FontSize="12"/>
+                                                <Button Content="{local:Tr 'Marcar'}" Tag="{Binding}" Click="LoadProfile_Click" Padding="12,6" FontSize="12"/>
                                                 <Button Content="&#xE74D;" FontFamily="{StaticResource Icons}" Tag="{Binding}" Click="DeleteProfile_Click"
-                                                        Padding="10,6" Margin="6,0,0,0" ToolTip="Eliminar perfil"/>
+                                                        Padding="10,6" Margin="6,0,0,0" ToolTip="{local:Tr 'Eliminar perfil'}"/>
                                             </StackPanel>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
@@ -495,14 +496,14 @@
                         <DockPanel Margin="2,0,0,10">
                             <TextBlock x:Name="AnalysisStripHint" DockPanel.Dock="Right" Foreground="{StaticResource Muted}" FontSize="11.5" VerticalAlignment="Center"/>
                             <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" Foreground="#A78BFA" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <TextBlock Text="ANÁLISIS DE ESTA SECCIÓN" Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{local:Tr 'ANÁLISIS DE ESTA SECCIÓN'}" Style="{StaticResource Label}" VerticalAlignment="Center"/>
                         </DockPanel>
                         <UniformGrid x:Name="AnalysisStripButtons" Rows="1"/>
                     </StackPanel>
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,6,14">
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Button Content="Marcar todos" Click="SelectAllVisible_Click" Padding="12,6" FontSize="12"/>
-                            <Button Content="Desmarcar" Click="SelectNoneVisible_Click" Padding="12,6" FontSize="12" Margin="8,0,0,0"/>
+                            <Button Content="{local:Tr 'Marcar todos'}" Click="SelectAllVisible_Click" Padding="12,6" FontSize="12"/>
+                            <Button Content="{local:Tr 'Desmarcar'}" Click="SelectNoneVisible_Click" Padding="12,6" FontSize="12" Margin="8,0,0,0"/>
                         </StackPanel>
                         <TextBlock x:Name="ListCount" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                     </DockPanel>
@@ -550,11 +551,11 @@
                                                     <Border Background="{Binding StatusBg}" CornerRadius="8" Padding="10,3" HorizontalAlignment="Right">
                                                         <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="12" FontWeight="SemiBold"/>
                                                     </Border>
-                                                    <Button Style="{StaticResource Link}" Content="Deshacer" Visibility="{Binding UndoVisibility}"
+                                                    <Button Style="{StaticResource Link}" Content="{local:Tr 'Deshacer'}" Visibility="{Binding UndoVisibility}"
                                                             Tag="{Binding}" Click="UndoOne_Click" HorizontalAlignment="Right" Margin="0,6,4,0"/>
                                                 </StackPanel>
                                                 <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding IsSelected}" Margin="20,0,0,0" IsEnabled="{Binding IsAvailable}"
-                                                          VerticalAlignment="Center" ToolTip="Seleccionar para aplicar o deshacer"/>
+                                                          VerticalAlignment="Center" ToolTip="{local:Tr 'Seleccionar para aplicar o deshacer'}"/>
                                             </StackPanel>
                                         </Grid>
                                     </Border>
@@ -572,20 +573,20 @@
                                 <Button Style="{StaticResource Primary}" Click="ScanApps_Click" Padding="16,8">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE72C;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Buscar apps"/>
+                                        <TextBlock Text="{local:Tr 'Buscar apps'}"/>
                                     </StackPanel>
                                 </Button>
                                 <Button x:Name="AppsMarkRec" Click="AppsMarkRecommended_Click" Margin="10,0,0,0" Padding="14,8" IsEnabled="False"
-                                        ToolTip="Marca solo las que WinRaptor recomienda quitar a cualquiera">
+                                        ToolTip="{local:Tr 'Marca solo las que WinRaptor recomienda quitar a cualquiera'}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Marcar recomendadas"/>
+                                        <TextBlock Text="{local:Tr 'Marcar recomendadas'}"/>
                                     </StackPanel>
                                 </Button>
                                 <Button x:Name="AppsRemoveBtn" Click="RemoveApps_Click" Margin="10,0,0,0" Padding="14,8" IsEnabled="False">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE74D;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock x:Name="AppsRemoveText" Text="Desinstalar seleccionadas"/>
+                                        <TextBlock x:Name="AppsRemoveText" Text="{local:Tr 'Desinstalar seleccionadas'}"/>
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
@@ -596,14 +597,14 @@
                         <Border CornerRadius="14" Padding="16,12" Margin="0,0,10,12" Background="#0E2620" BorderBrush="#1F5C45" BorderThickness="1">
                             <DockPanel>
                                 <CheckBox x:Name="AppsDeprovision" DockPanel.Dock="Right" Style="{StaticResource Toggle}" IsChecked="True" VerticalAlignment="Center" Margin="16,0,0,0"
-                                          ToolTip="También las quita de la imagen de Windows, para que no vuelvan con las grandes actualizaciones ni en usuarios nuevos">
-                                    <TextBlock Text="Que no vuelvan a instalarse" Foreground="#CBD5E1" FontSize="12"/>
+                                          ToolTip="{local:Tr 'También las quita de la imagen de Windows, para que no vuelvan con las grandes actualizaciones ni en usuarios nuevos'}">
+                                    <TextBlock Text="{local:Tr 'Que no vuelvan a instalarse'}" Foreground="#CBD5E1" FontSize="12"/>
                                 </CheckBox>
                                 <TextBlock DockPanel.Dock="Left" Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#34D399" VerticalAlignment="Center"/>
                                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Lo necesario está protegido" FontWeight="SemiBold" Foreground="#A7F3D0"/>
+                                    <TextBlock Text="{local:Tr 'Lo necesario está protegido'}" FontWeight="SemiBold" Foreground="#A7F3D0"/>
                                     <TextBlock Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
-                                               Text="La Microsoft Store, winget, Seguridad de Windows, Fotos, Calculadora, Bloc de notas, Recortes, Paint, Edge, los códecs y los componentes del sistema no se pueden quitar desde aquí. Solo aparecen apps de una lista revisada y todas se reinstalan desde la Store."/>
+                                               Text="{local:Tr 'La Microsoft Store, winget, Seguridad de Windows, Fotos, Calculadora, Bloc de notas, Recortes, Paint, Edge, los códecs y los componentes del sistema no se pueden quitar desde aquí. Solo aparecen apps de una lista revisada y todas se reinstalan desde la Store.'}"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
@@ -612,8 +613,8 @@
                             <StackPanel Orientation="Horizontal">
                                 <Border Style="{StaticResource IconBox}" Background="#0F2E24"><TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" Foreground="#34D399"/></Border>
                                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="No queda ninguna app innecesaria" FontWeight="SemiBold" FontSize="14"/>
-                                    <TextBlock Text="Tu Windows ya está limpio de apps de serie que no hacen falta." Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{local:Tr 'No queda ninguna app innecesaria'}" FontWeight="SemiBold" FontSize="14"/>
+                                    <TextBlock Text="{local:Tr 'Tu Windows ya está limpio de apps de serie que no hacen falta.'}" Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -671,21 +672,21 @@
 
                         <!-- Quitadas con WinRaptor -->
                         <StackPanel x:Name="AppsRemovedBox" Visibility="Collapsed" Margin="0,10,10,0">
-                            <TextBlock Text="QUITADAS CON WINRAPTOR" Style="{StaticResource Label}" Margin="2,0,0,10"/>
+                            <TextBlock Text="{local:Tr 'QUITADAS CON WINRAPTOR'}" Style="{StaticResource Label}" Margin="2,0,0,10"/>
                             <ItemsControl x:Name="AppsRemoved">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <Border Style="{StaticResource CardBorder}" Margin="0,0,0,8" Padding="16,10">
                                             <DockPanel>
-                                                <Button DockPanel.Dock="Right" Tag="{Binding}" Click="ReinstallApp_Click" Padding="12,6" FontSize="12" ToolTip="Abre la app en la Microsoft Store para volver a instalarla">
+                                                <Button DockPanel.Dock="Right" Tag="{Binding}" Click="ReinstallApp_Click" Padding="12,6" FontSize="12" ToolTip="{local:Tr 'Abre la app en la Microsoft Store para volver a instalarla'}">
                                                     <StackPanel Orientation="Horizontal">
                                                         <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="11"/>
-                                                        <TextBlock Text="Reinstalar"/>
+                                                        <TextBlock Text="{local:Tr 'Reinstalar'}"/>
                                                     </StackPanel>
                                                 </Button>
                                                 <TextBlock Text="&#xE74D;" DockPanel.Dock="Left" FontFamily="{StaticResource Icons}" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                                 <TextBlock VerticalAlignment="Center" Margin="12,0,0,0">
-                                                    <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="   quitada el " Foreground="#64748B"/><Run Text="{Binding When, Mode=OneWay}" Foreground="#64748B"/>
+                                                    <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="{local:Tr '   quitada el '}" Foreground="#64748B"/><Run Text="{Binding When, Mode=OneWay}" Foreground="#64748B"/>
                                                 </TextBlock>
                                             </DockPanel>
                                         </Border>
@@ -697,8 +698,8 @@
                         <!-- Protegidas en este equipo -->
                         <Border x:Name="AppsProtectedBox" Style="{StaticResource CardBorder}" Margin="0,10,10,10" Visibility="Collapsed">
                             <StackPanel>
-                                <TextBlock Text="PROTEGIDAS EN TU EQUIPO" Style="{StaticResource Label}"/>
-                                <TextBlock Text="Estas apps y componentes son necesarios y WinRaptor nunca los quitará." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,10"/>
+                                <TextBlock Text="{local:Tr 'PROTEGIDAS EN TU EQUIPO'}" Style="{StaticResource Label}"/>
+                                <TextBlock Text="{local:Tr 'Estas apps y componentes son necesarios y WinRaptor nunca los quitará.'}" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,10"/>
                                 <ItemsControl x:Name="AppsProtected">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
@@ -725,7 +726,7 @@
                         <Button Click="AnalysisBack_Click" Padding="12,7" FontSize="12" HorizontalAlignment="Left">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE72B;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="11"/>
-                                <TextBlock x:Name="AnalysisBackText" Text="Volver"/>
+                                <TextBlock x:Name="AnalysisBackText" Text="{local:Tr 'Volver'}"/>
                             </StackPanel>
                         </Button>
                     </DockPanel>
@@ -733,36 +734,36 @@
                         <Button Tag="ping" Click="AnalysisTab_Click" Margin="0,0,10,0" Padding="16,14" HorizontalContentAlignment="Left">
                             <StackPanel>
                                 <TextBlock Text="&#xE701;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#67E8F9"/>
-                                <TextBlock Text="Latencia de red" FontSize="14" Margin="0,10,0,0"/>
-                                <TextBlock Text="Ping, jitter, pérdida y bufferbloat" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{local:Tr 'Latencia de red'}" FontSize="14" Margin="0,10,0,0"/>
+                                <TextBlock Text="{local:Tr 'Ping, jitter, pérdida y bufferbloat'}" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Button>
                         <Button Tag="dns" Click="AnalysisTab_Click" Margin="0,0,10,0" Padding="16,14" HorizontalContentAlignment="Left">
                             <StackPanel>
                                 <TextBlock Text="&#xE774;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#34D399"/>
-                                <TextBlock Text="DNS más rápido" FontSize="14" Margin="0,10,0,0"/>
-                                <TextBlock Text="Compara 7 DNS y aplica el mejor" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{local:Tr 'DNS más rápido'}" FontSize="14" Margin="0,10,0,0"/>
+                                <TextBlock Text="{local:Tr 'Compara 7 DNS y aplica el mejor'}" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Button>
                         <Button Tag="stutter" Click="AnalysisTab_Click" Margin="0,0,10,0" Padding="16,14" HorizontalContentAlignment="Left">
                             <StackPanel>
                                 <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#FBBF24"/>
-                                <TextBlock Text="Microtirones" FontSize="14" Margin="0,10,0,0"/>
-                                <TextBlock Text="Latencia del sistema y drivers (DPC)" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{local:Tr 'Microtirones'}" FontSize="14" Margin="0,10,0,0"/>
+                                <TextBlock Text="{local:Tr 'Latencia del sistema y drivers (DPC)'}" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Button>
                         <Button Tag="slow" Click="AnalysisTab_Click" Margin="0,0,10,0" Padding="16,14" HorizontalContentAlignment="Left">
                             <StackPanel>
                                 <TextBlock Text="&#xEC4A;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#F87171"/>
-                                <TextBlock Text="¿Por qué va lento?" FontSize="14" Margin="0,10,0,0"/>
-                                <TextBlock Text="Cuellos de botella y qué los causa" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{local:Tr '¿Por qué va lento?'}" FontSize="14" Margin="0,10,0,0"/>
+                                <TextBlock Text="{local:Tr 'Cuellos de botella y qué los causa'}" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Button>
                         <Button Tag="display" Click="AnalysisTab_Click" Padding="16,14" HorizontalContentAlignment="Left">
                             <StackPanel>
                                 <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#A78BFA"/>
-                                <TextBlock Text="Pantalla y gráficos" FontSize="14" Margin="0,10,0,0"/>
-                                <TextBlock Text="Hz, resolución, monitores y GPU" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{local:Tr 'Pantalla y gráficos'}" FontSize="14" Margin="0,10,0,0"/>
+                                <TextBlock Text="{local:Tr 'Hz, resolución, monitores y GPU'}" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
                             </StackPanel>
                         </Button>
                     </UniformGrid>
@@ -770,7 +771,7 @@
                         <StackPanel>
                             <Border x:Name="AnalysisIntro" Style="{StaticResource CardBorder}">
                                 <TextBlock Foreground="{StaticResource Sub}" TextWrapping="Wrap"
-                                           Text="Elige un análisis. Cada uno tarda entre 10 y 25 segundos y te explica qué ha encontrado y qué hacer."/>
+                                           Text="{local:Tr 'Elige un análisis. Cada uno tarda entre 10 y 25 segundos y te explica qué ha encontrado y qué hacer.'}"/>
                             </Border>
                             <StackPanel x:Name="AnalysisResult" Visibility="Collapsed">
                                 <!-- Veredicto -->
@@ -782,7 +783,7 @@
                                         <Button DockPanel.Dock="Right" Click="RerunAnalysis_Click" VerticalAlignment="Center" Padding="14,7">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE72C;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                                <TextBlock Text="Repetir"/>
+                                                <TextBlock Text="{local:Tr 'Repetir'}"/>
                                             </StackPanel>
                                         </Button>
                                         <StackPanel Margin="16,0,16,0" VerticalAlignment="Center">
@@ -816,15 +817,15 @@
                                         <DockPanel>
                                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                                 <Border Width="16" Height="3" CornerRadius="2" Background="{StaticResource AccentGrad}" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Medida" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
+                                                <TextBlock Text="{local:Tr 'Medida'}" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
                                                 <Line X1="0" X2="16" Y1="0" Y2="0" Stroke="#FBBF24" StrokeThickness="1.5" StrokeDashArray="2 2" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Límite" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
+                                                <TextBlock Text="{local:Tr 'Límite'}" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
                                                 <Ellipse Width="6" Height="6" Fill="#F87171" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Por encima" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,0,0"/>
+                                                <TextBlock Text="{local:Tr 'Por encima'}" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,0,0"/>
                                             </StackPanel>
                                             <StackPanel>
                                                 <TextBlock x:Name="ChartLabel" Style="{StaticResource Label}"/>
-                                                <TextBlock Text="Pasa el ratón por la gráfica para ver cada valor" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/>
+                                                <TextBlock Text="{local:Tr 'Pasa el ratón por la gráfica para ver cada valor'}" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </DockPanel>
                                         <local:LineChart x:Name="Chart" Height="210" Margin="0,10,0,0"/>
@@ -838,7 +839,7 @@
                                 </Border>
                                 <!-- Pantallas -->
                                 <StackPanel x:Name="MonitorsBox" Visibility="Collapsed" Margin="0,0,10,0">
-                                    <TextBlock Text="TUS PANTALLAS" Style="{StaticResource Label}" Margin="2,4,0,10"/>
+                                    <TextBlock Text="{local:Tr 'TUS PANTALLAS'}" Style="{StaticResource Label}" Margin="2,4,0,10"/>
                                     <ItemsControl x:Name="MonitorsList">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate><UniformGrid Columns="2" VerticalAlignment="Top"/></ItemsPanelTemplate>
@@ -849,7 +850,7 @@
                                                     <DockPanel>
                                                         <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Visibility="{Binding BoostVisibility}" Content="{Binding BoostText}"
                                                                 Tag="{Binding}" Click="BoostHz_Click" Padding="14,8" VerticalAlignment="Center" Margin="12,0,0,0"
-                                                                ToolTip="Sube la frecuencia al máximo que admite. Se revierte solo si no confirmas en 15 segundos."/>
+                                                                ToolTip="{local:Tr 'Sube la frecuencia al máximo que admite. Se revierte solo si no confirmas en 15 segundos.'}"/>
                                                         <Border DockPanel.Dock="Left" Style="{StaticResource IconBox}" Width="42" Height="42" VerticalAlignment="Top">
                                                             <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="18"/>
                                                         </Border>
@@ -870,17 +871,17 @@
                                         <Button x:Name="RestoreDnsButton" DockPanel.Dock="Right" Click="RestoreDns_Click" Padding="14,6">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE7A7;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                                <TextBlock Text="Restaurar DNS original"/>
+                                                <TextBlock Text="{local:Tr 'Restaurar DNS original'}"/>
                                             </StackPanel>
                                         </Button>
-                                        <TextBlock Text="SERVIDORES DNS (del más rápido al más lento)" Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{local:Tr 'SERVIDORES DNS (del más rápido al más lento)'}" Style="{StaticResource Label}" VerticalAlignment="Center"/>
                                     </DockPanel>
                                     <ItemsControl x:Name="DnsList">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Border local:Motion.Stagger="True" Style="{StaticResource CardBorder}" Margin="0,0,0,8" Padding="18,12">
                                                     <DockPanel>
-                                                        <Button DockPanel.Dock="Right" Visibility="{Binding UseVisibility}" Tag="{Binding}" Click="UseDns_Click" Padding="14,6" Margin="16,0,0,0" Content="Usar este DNS" VerticalAlignment="Center"/>
+                                                        <Button DockPanel.Dock="Right" Visibility="{Binding UseVisibility}" Tag="{Binding}" Click="UseDns_Click" Padding="14,6" Margin="16,0,0,0" Content="{local:Tr 'Usar este DNS'}" VerticalAlignment="Center"/>
                                                         <StackPanel DockPanel.Dock="Right" Width="110" VerticalAlignment="Center">
                                                             <TextBlock Text="{Binding MedianText}" Foreground="{Binding MedianBrush}" FontSize="16" FontWeight="Bold" HorizontalAlignment="Right"/>
                                                             <TextBlock Text="{Binding Reliability}" Foreground="{StaticResource Muted}" FontSize="11" HorizontalAlignment="Right"/>
@@ -889,10 +890,10 @@
                                                             <StackPanel Orientation="Horizontal">
                                                                 <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
                                                                 <Border Visibility="{Binding BestVisibility}" Background="#0F2E24" CornerRadius="6" Padding="7,1" Margin="10,0,0,0">
-                                                                    <TextBlock Text="Más rápido" Foreground="#34D399" FontSize="11" FontWeight="SemiBold"/>
+                                                                    <TextBlock Text="{local:Tr 'Más rápido'}" Foreground="#34D399" FontSize="11" FontWeight="SemiBold"/>
                                                                 </Border>
                                                                 <Border Visibility="{Binding CurrentVisibility}" Background="#0C2733" CornerRadius="6" Padding="7,1" Margin="8,0,0,0">
-                                                                    <TextBlock Text="En uso" Foreground="#67E8F9" FontSize="11" FontWeight="SemiBold"/>
+                                                                    <TextBlock Text="{local:Tr 'En uso'}" Foreground="#67E8F9" FontSize="11" FontWeight="SemiBold"/>
                                                                 </Border>
                                                             </StackPanel>
                                                             <TextBlock Foreground="{StaticResource Muted}" FontSize="11" Margin="0,3,0,0">
@@ -927,7 +928,7 @@
                                     </ItemsControl>
                                 </StackPanel>
                                 <!-- Hallazgos -->
-                                <TextBlock Text="QUÉ HE ENCONTRADO" Style="{StaticResource Label}" Margin="2,8,0,10"/>
+                                <TextBlock Text="{local:Tr 'QUÉ HE ENCONTRADO'}" Style="{StaticResource Label}" Margin="2,8,0,10"/>
                                 <ItemsControl x:Name="FindingsList" Margin="0,0,10,0">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -985,7 +986,7 @@
                                 </Grid.ColumnDefinitions>
                                 <!-- Juego destacado -->
                                 <StackPanel x:Name="FeatInfo" VerticalAlignment="Bottom" Margin="0,0,24,0">
-                                    <TextBlock x:Name="FeatLabel" Text="SEGUIR JUGANDO" FontSize="11" FontWeight="Bold" Foreground="#C4B5FD"/>
+                                    <TextBlock x:Name="FeatLabel" Text="{local:Tr 'SEGUIR JUGANDO'}" FontSize="11" FontWeight="Bold" Foreground="#C4B5FD"/>
                                     <Image x:Name="FeatLogo" MaxHeight="110" MaxWidth="380" HorizontalAlignment="Left" Margin="0,10,0,0" Stretch="Uniform"
                                            RenderOptions.BitmapScalingMode="HighQuality">
                                         <Image.Effect><DropShadowEffect Color="Black" BlurRadius="18" ShadowDepth="0" Opacity="0.7"/></Image.Effect>
@@ -998,12 +999,12 @@
                                         <Button x:Name="FeatPlay" Style="{StaticResource Primary}" Click="FeatPlay_Click" Padding="26,12" FontSize="15">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                                <TextBlock Text="Jugar"/>
+                                                <TextBlock Text="{local:Tr 'Jugar'}"/>
                                             </StackPanel>
                                         </Button>
                                         <Button x:Name="FeatOpen" Click="FeatOpen_Click" Margin="10,0,0,0" Padding="16,12" Background="#33FFFFFF" BorderBrush="#33FFFFFF"
-                                                ToolTip="Abre el juego sin activar el modo juego">
-                                            <TextBlock Text="Abrir sin modo juego"/>
+                                                ToolTip="{local:Tr 'Abre el juego sin activar el modo juego'}">
+                                            <TextBlock Text="{local:Tr 'Abrir sin modo juego'}"/>
                                         </Button>
                                     </StackPanel>
                                 </StackPanel>
@@ -1019,9 +1020,9 @@
                                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                                 <StackPanel Orientation="Horizontal">
                                                     <Ellipse x:Name="GameDot" Width="7" Height="7" Fill="#34D399" VerticalAlignment="Center" Margin="0,0,6,0" Visibility="Collapsed"/>
-                                                    <TextBlock x:Name="GameState" Text="MODO JUEGO" FontSize="10.5" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                                    <TextBlock x:Name="GameState" Text="{local:Tr 'MODO JUEGO'}" FontSize="10.5" FontWeight="Bold" Foreground="#A5B4FC"/>
                                                 </StackPanel>
-                                                <TextBlock x:Name="GameTitle" Text="Listo para activar" FontWeight="Bold" FontSize="15" Margin="0,1,0,0"/>
+                                                <TextBlock x:Name="GameTitle" Text="{local:Tr 'Listo para activar'}" FontWeight="Bold" FontSize="15" Margin="0,1,0,0"/>
                                             </StackPanel>
                                         </StackPanel>
                                         <TextBlock x:Name="GameSub" Foreground="#CBD5E1" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" LineHeight="17"/>
@@ -1034,18 +1035,18 @@
                                         <Button x:Name="GameStartBtn" Style="{StaticResource Primary}" Click="GameStart_Click" Padding="16,10" Margin="0,14,0,0" HorizontalAlignment="Stretch">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE945;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                                <TextBlock Text="Activar modo juego"/>
+                                                <TextBlock Text="{local:Tr 'Activar modo juego'}"/>
                                             </StackPanel>
                                         </Button>
                                         <Button x:Name="GameEndBtn" Click="GameEnd_Click" Padding="16,10" Margin="0,14,0,0" Visibility="Collapsed" Background="#33260B" BorderBrush="#6B5216">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE7A7;" FontFamily="{StaticResource Icons}" Foreground="#FBBF24" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                                <TextBlock Text="Terminar y restaurar" Foreground="#FBBF24"/>
+                                                <TextBlock Text="{local:Tr 'Terminar y restaurar'}" Foreground="#FBBF24"/>
                                             </StackPanel>
                                         </Button>
                                         <CheckBox x:Name="GameAutoMode" Style="{StaticResource Toggle}" IsChecked="True" Margin="0,12,0,0"
-                                                  ToolTip="Al pulsar «Jugar», primero activa el modo juego y después abre el juego">
-                                            <TextBlock Text="Activarlo solo al pulsar «Jugar»" Foreground="#CBD5E1" FontSize="12"/>
+                                                  ToolTip="{local:Tr 'Al pulsar «Jugar», primero activa el modo juego y después abre el juego'}">
+                                            <TextBlock Text="{local:Tr 'Activarlo solo al pulsar «Jugar»'}" Foreground="#CBD5E1" FontSize="12"/>
                                         </CheckBox>
                                     </StackPanel>
                                 </Border>
@@ -1058,18 +1059,18 @@
                                 <Grid Width="220" Height="36">
                                     <TextBox x:Name="GameSearch" Style="{StaticResource Search}" TextChanged="GameSearch_Changed"/>
                                     <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icons}" Foreground="{StaticResource Muted}" Margin="14,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                                    <TextBlock x:Name="GameSearchHint" Text="Buscar juego…" Foreground="{StaticResource Muted}" Margin="39,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                    <TextBlock x:Name="GameSearchHint" Text="{local:Tr 'Buscar juego…'}" Foreground="{StaticResource Muted}" Margin="39,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                                 </Grid>
-                                <Button Click="GameAdd_Click" Margin="10,0,0,0" Padding="12,8" FontSize="12" ToolTip="Añade un juego que no sea de Steam, Epic ni de la Microsoft Store (elige su .exe o su acceso directo)">
+                                <Button Click="GameAdd_Click" Margin="10,0,0,0" Padding="12,8" FontSize="12" ToolTip="{local:Tr 'Añade un juego que no sea de Steam, Epic ni de la Microsoft Store (elige su .exe o su acceso directo)'}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE710;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="11"/>
-                                        <TextBlock Text="Añadir juego"/>
+                                        <TextBlock Text="{local:Tr 'Añadir juego'}"/>
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="Tu biblioteca" FontFamily="{StaticResource Display}" FontSize="19" FontWeight="Bold"/>
-                                <TextBlock x:Name="GameLibHint" Text="Buscando tus juegos…" Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,2,0,0"/>
+                                <TextBlock Text="{local:Tr 'Tu biblioteca'}" FontFamily="{StaticResource Display}" FontSize="19" FontWeight="Bold"/>
+                                <TextBlock x:Name="GameLibHint" Text="{local:Tr 'Buscando tus juegos…'}" Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,2,0,0"/>
                             </StackPanel>
                         </DockPanel>
                         <WrapPanel x:Name="GameFilterBar" Margin="0,8,10,14"/>
@@ -1111,13 +1112,13 @@
                                                         <Border.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="16" ShadowDepth="0" Opacity="0.7"/></Border.Effect>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icons}" Foreground="White" VerticalAlignment="Center"/>
-                                                            <TextBlock Text="Jugar" Foreground="White" FontWeight="SemiBold" Margin="7,0,0,0"/>
+                                                            <TextBlock Text="{local:Tr 'Jugar'}" Foreground="White" FontWeight="SemiBold" Margin="7,0,0,0"/>
                                                         </StackPanel>
                                                     </Border>
                                                 </Border>
                                                 <Border x:Name="Ring" CornerRadius="12" BorderThickness="2" BorderBrush="#1FFFFFFF"/>
                                                 <Button Visibility="{Binding RemoveVisibility}" Style="{StaticResource Chrome}" Width="28" Height="28" Content="&#xE711;"
-                                                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="4" Tag="{Binding}" Click="GameRemove_Click" ToolTip="Quitar de la lista"/>
+                                                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="4" Tag="{Binding}" Click="GameRemove_Click" ToolTip="{local:Tr 'Quitar de la lista'}"/>
                                             </Grid>
                                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="2,9,0,0" TextTrimming="CharacterEllipsis"/>
                                             <TextBlock Text="{Binding LastPlayedText}" Foreground="{StaticResource Muted}" FontSize="11" Margin="2,2,0,0" TextTrimming="CharacterEllipsis"/>
@@ -1132,7 +1133,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <TextBlock x:Name="GameNoResults" Text="Ningún juego coincide con la búsqueda." Foreground="{StaticResource Muted}" Margin="2,0,0,16" Visibility="Collapsed"/>
+                        <TextBlock x:Name="GameNoResults" Text="{local:Tr 'Ningún juego coincide con la búsqueda.'}" Foreground="{StaticResource Muted}" Margin="2,0,0,16" Visibility="Collapsed"/>
 
                         <!-- Qué hará el modo juego (resumen y opciones) -->
                         <Border Style="{StaticResource CardBorder}" local:Motion.Hover="False" Margin="0,4,10,10" Padding="18,13">
@@ -1140,15 +1141,15 @@
                                 <Button DockPanel.Dock="Right" Click="GameOptToggle_Click" Padding="14,7" FontSize="12" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock x:Name="GameOptToggleIcon" Text="&#xE70D;" FontFamily="{StaticResource Icons}" FontSize="10" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock x:Name="GameOptToggleText" Text="Personalizar"/>
+                                        <TextBlock x:Name="GameOptToggleText" Text="{local:Tr 'Personalizar'}"/>
                                     </StackPanel>
                                 </Button>
                                 <Border DockPanel.Dock="Left" Style="{StaticResource IconBox}" Width="36" Height="36">
                                     <TextBlock Text="&#xE713;" Style="{StaticResource Icon}" FontSize="15"/>
                                 </Border>
                                 <StackPanel Margin="14,0,12,0" VerticalAlignment="Center">
-                                    <TextBlock Text="QUÉ HARÁ EL MODO JUEGO" Style="{StaticResource Label}"/>
-                                    <TextBlock x:Name="GameOptSummary" Text="Detectando…" Foreground="{StaticResource Sub}" FontSize="12.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{local:Tr 'QUÉ HARÁ EL MODO JUEGO'}" Style="{StaticResource Label}"/>
+                                    <TextBlock x:Name="GameOptSummary" Text="{local:Tr 'Detectando…'}" Foreground="{StaticResource Sub}" FontSize="12.5" Margin="0,3,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
@@ -1160,9 +1161,9 @@
                                 </Grid.ColumnDefinitions>
                                 <Border Style="{StaticResource CardBorder}" local:Motion.Hover="False" Margin="0,0,10,10" Padding="20,16" VerticalAlignment="Top">
                                     <StackPanel>
-                                        <TextBlock Text="CERRAR APPS EN SEGUNDO PLANO" Style="{StaticResource Label}"/>
-                                        <TextBlock Text="Liberan memoria y CPU. Las ventanas abiertas vienen sin marcar: actívalas solo si no las necesitas." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,12" TextWrapping="Wrap"/>
-                                        <TextBlock x:Name="GameAppsEmpty" Text="Detectando apps abiertas…" Foreground="{StaticResource Sub}" FontSize="12" Margin="0,0,0,8"/>
+                                        <TextBlock Text="{local:Tr 'CERRAR APPS EN SEGUNDO PLANO'}" Style="{StaticResource Label}"/>
+                                        <TextBlock Text="{local:Tr 'Liberan memoria y CPU. Las ventanas abiertas vienen sin marcar: actívalas solo si no las necesitas.'}" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,12" TextWrapping="Wrap"/>
+                                        <TextBlock x:Name="GameAppsEmpty" Text="{local:Tr 'Detectando apps abiertas…'}" Foreground="{StaticResource Sub}" FontSize="12" Margin="0,0,0,8"/>
                                         <ItemsControl x:Name="GameApps">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
@@ -1181,19 +1182,19 @@
                                         <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,11,0,0" Margin="0,4,0,0">
                                             <CheckBox x:Name="GameReopen" Style="{StaticResource Toggle}" IsChecked="True">
                                                 <StackPanel>
-                                                    <TextBlock Text="Volver a abrirlas al terminar" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
-                                                    <TextBlock Text="Solo las de segundo plano (OneDrive, Teams…), no las ventanas." Foreground="{StaticResource Muted}" FontSize="11"/>
+                                                    <TextBlock Text="{local:Tr 'Volver a abrirlas al terminar'}" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{local:Tr 'Solo las de segundo plano (OneDrive, Teams…), no las ventanas.'}" Foreground="{StaticResource Muted}" FontSize="11"/>
                                                 </StackPanel>
                                             </CheckBox>
                                         </Border>
-                                        <Button x:Name="GameRedetect" Style="{StaticResource Link}" Content="Volver a detectar apps abiertas" Click="GameDetect_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                                        <Button x:Name="GameRedetect" Style="{StaticResource Link}" Content="{local:Tr 'Volver a detectar apps abiertas'}" Click="GameDetect_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
                                     </StackPanel>
                                 </Border>
                                 <StackPanel Grid.Column="1">
                                     <Border Style="{StaticResource CardBorder}" local:Motion.Hover="False" Margin="0,0,10,10" Padding="20,16">
                                         <StackPanel>
-                                            <TextBlock Text="PAUSAR TAREAS DE FONDO" Style="{StaticResource Label}"/>
-                                            <TextBlock Text="Se detienen mientras juegas y vuelven a arrancar al terminar. No se desactiva nada." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,12" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{local:Tr 'PAUSAR TAREAS DE FONDO'}" Style="{StaticResource Label}"/>
+                                            <TextBlock Text="{local:Tr 'Se detienen mientras juegas y vuelven a arrancar al terminar. No se desactiva nada.'}" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,12" TextWrapping="Wrap"/>
                                             <ItemsControl x:Name="GameServices">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
@@ -1214,28 +1215,28 @@
                                     </Border>
                                     <Border Style="{StaticResource CardBorder}" local:Motion.Hover="False" Margin="0,0,10,10" Padding="20,16">
                                         <StackPanel>
-                                            <TextBlock Text="AJUSTES DE LA PARTIDA" Style="{StaticResource Label}" Margin="0,0,0,8"/>
+                                            <TextBlock Text="{local:Tr 'AJUSTES DE LA PARTIDA'}" Style="{StaticResource Label}" Margin="0,0,0,8"/>
                                             <CheckBox x:Name="GamePower" Style="{StaticResource Toggle}" IsChecked="True" Margin="0,6" Click="GameOpt_Changed">
                                                 <StackPanel>
-                                                    <TextBlock Text="Plan de energía de máximo rendimiento" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{local:Tr 'Plan de energía de máximo rendimiento'}" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
                                                     <TextBlock x:Name="GamePowerSub" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
                                                 </StackPanel>
                                             </CheckBox>
                                             <CheckBox x:Name="GameMem" Style="{StaticResource Toggle}" IsChecked="True" Margin="0,6" Click="GameOpt_Changed">
                                                 <StackPanel>
-                                                    <TextBlock Text="Liberar memoria en caché" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
-                                                    <TextBlock Text="Vacía la memoria «en espera» para que el juego tenga más RAM libre al cargar." Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="{local:Tr 'Liberar memoria en caché'}" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{local:Tr 'Vacía la memoria «en espera» para que el juego tenga más RAM libre al cargar.'}" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
                                                 </StackPanel>
                                             </CheckBox>
                                             <CheckBox x:Name="GameSilence" Style="{StaticResource Toggle}" IsChecked="True" Margin="0,6" Click="GameOpt_Changed">
                                                 <StackPanel>
-                                                    <TextBlock Text="Silenciar notificaciones" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
-                                                    <TextBlock x:Name="GameSilenceSub" Text="Nada de avisos a mitad de partida." Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
+                                                    <TextBlock Text="{local:Tr 'Silenciar notificaciones'}" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
+                                                    <TextBlock x:Name="GameSilenceSub" Text="{local:Tr 'Nada de avisos a mitad de partida.'}" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
                                                 </StackPanel>
                                             </CheckBox>
                                             <CheckBox x:Name="GameTimer" Style="{StaticResource Toggle}" IsChecked="True" Margin="0,6" Click="GameOpt_Changed">
                                                 <StackPanel>
-                                                    <TextBlock Text="Temporizador de alta precisión" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{local:Tr 'Temporizador de alta precisión'}" Foreground="{StaticResource Text}" FontWeight="SemiBold"/>
                                                     <TextBlock x:Name="GameTimerSub" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
                                                 </StackPanel>
                                             </CheckBox>
@@ -1247,7 +1248,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="18" Foreground="#34D399" VerticalAlignment="Center"/>
                                     <TextBlock Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="14,0,0,0" MaxWidth="880" VerticalAlignment="Center"
-                                               Text="Nunca se cierran tus juegos, Steam, Epic, Battle.net, Riot, Roblox, EA, Ubisoft, Xbox, Discord ni los programas de tus drivers. Al terminar, servicios, plan de energía y notificaciones vuelven exactamente a como estaban, aunque WinRaptor se cierre a mitad de la partida."/>
+                                               Text="{local:Tr 'Nunca se cierran tus juegos, Steam, Epic, Battle.net, Riot, Roblox, EA, Ubisoft, Xbox, Discord ni los programas de tus drivers. Al terminar, servicios, plan de energía y notificaciones vuelven exactamente a como estaban, aunque WinRaptor se cierre a mitad de la partida.'}"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -1279,11 +1280,11 @@
                                     </Path>
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock x:Name="TipsScore" Text="—" FontFamily="{StaticResource Display}" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="salud" Foreground="#A5B4FC" FontSize="11" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="{local:Tr 'salud'}" Foreground="#A5B4FC" FontSize="11" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Grid.Column="1" Margin="28,0,20,0" VerticalAlignment="Center">
-                                    <TextBlock Text="ASESOR WINRAPTOR" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="{local:Tr 'ASESOR WINRAPTOR'}" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
                                     <TextBlock x:Name="TipsTitle" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="TipsSummary" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                     <WrapPanel Margin="0,12,0,0">
@@ -1300,10 +1301,10 @@
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                                     <Button Style="{StaticResource Primary}" Click="TipsCheck_Click" Padding="20,11"
-                                            ToolTip="Hace un diagnóstico y comprueba el punto de restauración para afinar los consejos">
+                                            ToolTip="{local:Tr 'Hace un diagnóstico y comprueba el punto de restauración para afinar los consejos'}">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <TextBlock Text="Revisar mi PC"/>
+                                            <TextBlock Text="{local:Tr 'Revisar mi PC'}"/>
                                         </StackPanel>
                                     </Button>
                                     <TextBlock x:Name="TipsCheckedAt" Foreground="#8892B0" FontSize="11" HorizontalAlignment="Center" Margin="0,8,0,0"/>
@@ -1314,14 +1315,14 @@
                         <!-- Qué hacer ahora -->
                         <DockPanel Margin="2,4,10,10">
                             <Button x:Name="TipsRestoreHidden" DockPanel.Dock="Right" Style="{StaticResource Link}" Click="TipsShowHidden_Click" VerticalAlignment="Center"/>
-                            <TextBlock Text="QUÉ HACER AHORA" Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{local:Tr 'QUÉ HACER AHORA'}" Style="{StaticResource Label}" VerticalAlignment="Center"/>
                         </DockPanel>
                         <Border x:Name="TipsAllGood" Style="{StaticResource CardBorder}" Margin="0,0,10,10" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <Border Style="{StaticResource IconBox}" Background="#0F2E24"><TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" Foreground="#34D399"/></Border>
                                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="No hay nada urgente" FontWeight="SemiBold" FontSize="14"/>
-                                    <TextBlock Text="Tu PC está en buena forma. Abajo tienes sugerencias opcionales y los hábitos para mantenerlo así." Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{local:Tr 'No hay nada urgente'}" FontWeight="SemiBold" FontSize="14"/>
+                                    <TextBlock Text="{local:Tr 'Tu PC está en buena forma. Abajo tienes sugerencias opcionales y los hábitos para mantenerlo así.'}" Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -1332,8 +1333,8 @@
                                         <DockPanel>
                                             <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0">
                                                 <Button Visibility="{Binding ActionVisibility}" Content="{Binding ActionText}" Tag="{Binding}" Click="TipAction_Click" Padding="14,7" MinWidth="130"/>
-                                                <Button Style="{StaticResource Link}" Content="Ocultar" Tag="{Binding}" Click="TipDismiss_Click" HorizontalAlignment="Right" Margin="0,7,2,0"
-                                                        ToolTip="No volver a mostrar este consejo"/>
+                                                <Button Style="{StaticResource Link}" Content="{local:Tr 'Ocultar'}" Tag="{Binding}" Click="TipDismiss_Click" HorizontalAlignment="Right" Margin="0,7,2,0"
+                                                        ToolTip="{local:Tr 'No volver a mostrar este consejo'}"/>
                                             </StackPanel>
                                             <Border DockPanel.Dock="Left" Style="{StaticResource IconBox}" Background="{Binding Bg}" VerticalAlignment="Top">
                                                 <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" Foreground="{Binding Fg}"/>
@@ -1363,8 +1364,8 @@
                         <!-- Hábitos -->
                         <Border Style="{StaticResource CardBorder}" Margin="0,8,10,10" Padding="20,16">
                             <StackPanel>
-                                <TextBlock Text="HÁBITOS PARA QUE TU PC VAYA SIEMPRE BIEN" Style="{StaticResource Label}"/>
-                                <TextBlock Text="Si cumples estos siete, tu equipo se mantiene rápido sin esfuerzo." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,10"/>
+                                <TextBlock Text="{local:Tr 'HÁBITOS PARA QUE TU PC VAYA SIEMPRE BIEN'}" Style="{StaticResource Label}"/>
+                                <TextBlock Text="{local:Tr 'Si cumples estos siete, tu equipo se mantiene rápido sin esfuerzo.'}" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,10"/>
                                 <ItemsControl x:Name="HabitsList">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
@@ -1393,19 +1394,19 @@
                                 <Button Style="{StaticResource Primary}" Click="DriverScan_Click" Padding="16,8">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE72C;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Buscar actualizaciones"/>
+                                        <TextBlock Text="{local:Tr 'Buscar actualizaciones'}"/>
                                     </StackPanel>
                                 </Button>
                                 <Button x:Name="DriverInstallBtn" Click="DriverInstall_Click" Margin="10,0,0,0" Padding="16,8" IsEnabled="False">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock x:Name="DriverInstallText" Text="Instalar seleccionados"/>
+                                        <TextBlock x:Name="DriverInstallText" Text="{local:Tr 'Instalar seleccionados'}"/>
                                     </StackPanel>
                                 </Button>
-                                <Button Click="DriverRescan_Click" Margin="10,0,0,0" Padding="14,8" ToolTip="Vuelve a detectar el hardware, como «Buscar cambios de hardware» del Administrador de dispositivos">
+                                <Button Click="DriverRescan_Click" Margin="10,0,0,0" Padding="14,8" ToolTip="{local:Tr 'Vuelve a detectar el hardware, como «Buscar cambios de hardware» del Administrador de dispositivos'}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE772;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Detectar hardware"/>
+                                        <TextBlock Text="{local:Tr 'Detectar hardware'}"/>
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
@@ -1415,38 +1416,38 @@
                         <UniformGrid Columns="4" Margin="0,0,0,4">
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,10,10" Padding="18,14">
                                 <StackPanel>
-                                    <TextBlock Text="ACTUALIZACIONES" Style="{StaticResource Label}"/>
+                                    <TextBlock Text="{local:Tr 'ACTUALIZACIONES'}" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="DrvKpiUpdates" Text="—" FontFamily="{StaticResource Display}" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
-                                    <TextBlock Text="drivers nuevos en Windows Update" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{local:Tr 'drivers nuevos en Windows Update'}" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,10,10" Padding="18,14">
                                 <StackPanel>
-                                    <TextBlock Text="CON PROBLEMAS" Style="{StaticResource Label}"/>
+                                    <TextBlock Text="{local:Tr 'CON PROBLEMAS'}" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="DrvKpiProblems" Text="—" FontFamily="{StaticResource Display}" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
-                                    <TextBlock Text="dispositivos con error o sin driver" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{local:Tr 'dispositivos con error o sin driver'}" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,10,10" Padding="18,14">
                                 <StackPanel>
-                                    <TextBlock Text="ANTIGUOS" Style="{StaticResource Label}"/>
+                                    <TextBlock Text="{local:Tr 'ANTIGUOS'}" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="DrvKpiOld" Text="—" FontFamily="{StaticResource Display}" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
-                                    <TextBlock Text="drivers importantes con más de 3 años" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{local:Tr 'drivers importantes con más de 3 años'}" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,10,10" Padding="18,14">
                                 <StackPanel>
-                                    <TextBlock Text="DE FABRICANTES" Style="{StaticResource Label}"/>
+                                    <TextBlock Text="{local:Tr 'DE FABRICANTES'}" Style="{StaticResource Label}"/>
                                     <TextBlock x:Name="DrvKpiTotal" Text="—" FontFamily="{StaticResource Display}" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
-                                    <TextBlock x:Name="DrvKpiTotalSub" Text="drivers instalados" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="DrvKpiTotalSub" Text="{local:Tr 'drivers instalados'}" Foreground="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>
 
                         <!-- Actualizaciones oficiales -->
                         <DockPanel Margin="2,10,10,10">
-                            <TextBlock DockPanel.Dock="Right" Text="Oficiales, firmados por Microsoft y el fabricante" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center"/>
-                            <TextBlock Text="ACTUALIZACIONES DE DRIVERS" Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{local:Tr 'Oficiales, firmados por Microsoft y el fabricante'}" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center"/>
+                            <TextBlock Text="{local:Tr 'ACTUALIZACIONES DE DRIVERS'}" Style="{StaticResource Label}" VerticalAlignment="Center"/>
                         </DockPanel>
                         <Border x:Name="DrvSearching" Style="{StaticResource CardBorder}" Margin="0,0,10,10" Visibility="Collapsed">
                             <DockPanel>
@@ -1457,8 +1458,8 @@
                                     </Ellipse>
                                 </Grid>
                                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Buscando drivers nuevos en Windows Update…" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="DrvSearchHint" Text="La primera búsqueda puede tardar unos minutos. Mientras tanto puedes seguir usando WinRaptor." Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{local:Tr 'Buscando drivers nuevos en Windows Update…'}" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="DrvSearchHint" Text="{local:Tr 'La primera búsqueda puede tardar unos minutos. Mientras tanto puedes seguir usando WinRaptor.'}" Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
@@ -1466,8 +1467,8 @@
                             <StackPanel Orientation="Horizontal">
                                 <Border Style="{StaticResource IconBox}" Background="#0F2E24"><TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" Foreground="#34D399"/></Border>
                                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="Tus drivers están al día" FontWeight="SemiBold" FontSize="14"/>
-                                    <TextBlock Text="Windows Update no tiene drivers más nuevos para tu equipo." Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0"/>
+                                    <TextBlock Text="{local:Tr 'Tus drivers están al día'}" FontWeight="SemiBold" FontSize="14"/>
+                                    <TextBlock Text="{local:Tr 'Windows Update no tiene drivers más nuevos para tu equipo.'}" Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
@@ -1502,7 +1503,7 @@
 
                         <!-- Problemas -->
                         <StackPanel x:Name="DrvProblemsBox" Visibility="Collapsed" Margin="0,6,10,0">
-                            <TextBlock Text="DISPOSITIVOS CON PROBLEMAS" Style="{StaticResource Label}" Margin="2,6,0,10"/>
+                            <TextBlock Text="{local:Tr 'DISPOSITIVOS CON PROBLEMAS'}" Style="{StaticResource Label}" Margin="2,6,0,10"/>
                             <ItemsControl x:Name="DrvProblems">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -1525,7 +1526,7 @@
                         <!-- Instalados -->
                         <DockPanel Margin="2,16,10,10">
                             <TextBlock x:Name="DrvListHint" DockPanel.Dock="Right" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center"/>
-                            <TextBlock Text="DRIVERS DE FABRICANTES INSTALADOS" Style="{StaticResource Label}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{local:Tr 'DRIVERS DE FABRICANTES INSTALADOS'}" Style="{StaticResource Label}" VerticalAlignment="Center"/>
                         </DockPanel>
                         <ItemsControl x:Name="DrvList" Margin="0,0,10,0">
                             <ItemsControl.ItemTemplate>
@@ -1533,10 +1534,10 @@
                                     <Border local:Motion.Stagger="True" Style="{StaticResource CardBorder}" Margin="0,0,0,8" Padding="18,11">
                                         <DockPanel>
                                             <Button DockPanel.Dock="Right" Visibility="{Binding OldVisibility}" Tag="{Binding}" Click="DriverVendor_Click" Padding="12,6" FontSize="12"
-                                                    Margin="16,0,0,0" VerticalAlignment="Center" ToolTip="Abre la página oficial de drivers del fabricante">
+                                                    Margin="16,0,0,0" VerticalAlignment="Center" ToolTip="{local:Tr 'Abre la página oficial de drivers del fabricante'}">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE8A7;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="11"/>
-                                                    <TextBlock Text="Web del fabricante"/>
+                                                    <TextBlock Text="{local:Tr 'Web del fabricante'}"/>
                                                 </StackPanel>
                                             </Button>
                                             <StackPanel DockPanel.Dock="Right" Width="120" VerticalAlignment="Center">
@@ -1550,7 +1551,7 @@
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                                                     <Border Visibility="{Binding OldVisibility}" Background="#33260B" CornerRadius="6" Padding="7,1" Margin="10,0,0,0" VerticalAlignment="Center">
-                                                        <TextBlock Text="Antiguo" Foreground="#FBBF24" FontSize="10.5" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{local:Tr 'Antiguo'}" Foreground="#FBBF24" FontSize="10.5" FontWeight="SemiBold"/>
                                                     </Border>
                                                 </StackPanel>
                                                 <TextBlock Foreground="{StaticResource Muted}" FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis">
@@ -1579,14 +1580,14 @@
                             </Border.Background>
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="MeasureNow_Click" Padding="18,10" VerticalAlignment="Center" Margin="20,0,0,0"
-                                        ToolTip="Guarda una medición del sistema para compararla con las anteriores">
+                                        ToolTip="{local:Tr 'Guarda una medición del sistema para compararla con las anteriores'}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Medir ahora"/>
+                                        <TextBlock Text="{local:Tr 'Medir ahora'}"/>
                                     </StackPanel>
                                 </Button>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="DESDE QUE USAS WINRAPTOR" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="{local:Tr 'DESDE QUE USAS WINRAPTOR'}" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
                                     <TextBlock x:Name="BASince" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="BASummary" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
@@ -1616,12 +1617,12 @@
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel VerticalAlignment="Bottom">
-                                                    <TextBlock Text="ANTES" FontSize="9.5" FontWeight="Bold" Foreground="#4B5568"/>
+                                                    <TextBlock Text="{local:Tr 'ANTES'}" FontSize="9.5" FontWeight="Bold" Foreground="#4B5568"/>
                                                     <TextBlock Text="{Binding Before}" FontFamily="{StaticResource Display}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Muted}"/>
                                                 </StackPanel>
                                                 <TextBlock Grid.Column="1" Text="&#xE72A;" FontFamily="{StaticResource Icons}" Foreground="#4B5568" FontSize="12" VerticalAlignment="Bottom" Margin="12,0,12,6"/>
                                                 <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
-                                                    <TextBlock Text="AHORA" FontSize="9.5" FontWeight="Bold" Foreground="#A78BFA"/>
+                                                    <TextBlock Text="{local:Tr 'AHORA'}" FontSize="9.5" FontWeight="Bold" Foreground="#A78BFA"/>
                                                     <TextBlock Text="{Binding After}" FontFamily="{StaticResource Display}" FontSize="24" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
                                                 </StackPanel>
                                             </Grid>
@@ -1638,13 +1639,13 @@
                                 <DockPanel Margin="0,0,0,10">
                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                         <Border Width="16" Height="4" CornerRadius="2" Background="#4B5568" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Antes de WinRaptor" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
+                                        <TextBlock Text="{local:Tr 'Antes de WinRaptor'}" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
                                         <Border Width="16" Height="6" CornerRadius="3" Background="{StaticResource AccentGrad}" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Ahora" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,0,0"/>
+                                        <TextBlock Text="{local:Tr 'Ahora'}" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,0,0"/>
                                     </StackPanel>
                                     <StackPanel>
-                                        <TextBlock Text="OPTIMIZACIONES ACTIVAS POR CATEGORÍA" Style="{StaticResource Label}"/>
-                                        <TextBlock Text="Lo que ya traía Windows activado frente a lo que tienes hoy." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{local:Tr 'OPTIMIZACIONES ACTIVAS POR CATEGORÍA'}" Style="{StaticResource Label}"/>
+                                        <TextBlock Text="{local:Tr 'Lo que ya traía Windows activado frente a lo que tienes hoy.'}" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/>
                                     </StackPanel>
                                 </DockPanel>
                                 <local:CompareChart x:Name="BACompare"/>
@@ -1654,7 +1655,7 @@
                         <!-- Arranque -->
                         <Border x:Name="BABootCard" Style="{StaticResource CardBorder}" Margin="0,0,10,10" Padding="20,16,20,12" Visibility="Collapsed">
                             <StackPanel>
-                                <TextBlock Text="TIEMPO DE ARRANQUE DE WINDOWS (SEGUNDOS)" Style="{StaticResource Label}"/>
+                                <TextBlock Text="{local:Tr 'TIEMPO DE ARRANQUE DE WINDOWS (SEGUNDOS)'}" Style="{StaticResource Label}"/>
                                 <TextBlock x:Name="BABootHint" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/>
                                 <local:LineChart x:Name="BABoot" Height="190" Margin="0,10,0,0" Unit="s"/>
                             </StackPanel>
@@ -1663,7 +1664,7 @@
                         <!-- Mediciones -->
                         <Border Style="{StaticResource CardBorder}" Margin="0,0,10,10" Padding="20,16">
                             <StackPanel>
-                                <TextBlock Text="MEDICIONES DEL SISTEMA" Style="{StaticResource Label}"/>
+                                <TextBlock Text="{local:Tr 'MEDICIONES DEL SISTEMA'}" Style="{StaticResource Label}"/>
                                 <TextBlock x:Name="BAMeasureHint" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,12" TextWrapping="Wrap"/>
                                 <Grid Margin="0,0,0,6">
                                     <Grid.ColumnDefinitions>
@@ -1674,7 +1675,7 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock x:Name="BAColFirst" Grid.Column="1" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
                                     <TextBlock x:Name="BAColLast" Grid.Column="2" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
-                                    <TextBlock Grid.Column="3" Text="CAMBIO" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
+                                    <TextBlock Grid.Column="3" Text="{local:Tr 'CAMBIO'}" Style="{StaticResource Label}" HorizontalAlignment="Right"/>
                                 </Grid>
                                 <ItemsControl x:Name="BAMeasures">
                                     <ItemsControl.ItemTemplate>
@@ -1707,7 +1708,7 @@
                         <Button DockPanel.Dock="Left" Click="UndoLast_Click" Style="{StaticResource Primary}" Padding="16,8">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7A7;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Deshacer último cambio"/>
+                                <TextBlock Text="{local:Tr 'Deshacer último cambio'}"/>
                             </StackPanel>
                         </Button>
                         <TextBlock x:Name="HistorySummary" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="16,0,0,0" TextWrapping="Wrap"/>
@@ -1728,12 +1729,12 @@
                                             <DockPanel>
                                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                                     <Border Visibility="{Binding CurrentVisibility}" Background="#0F2E24" CornerRadius="8" Padding="10,3">
-                                                        <TextBlock Text="● Estado actual" Foreground="#34D399" FontSize="12" FontWeight="SemiBold"/>
+                                                        <TextBlock Text="{local:Tr '● Estado actual'}" Foreground="#34D399" FontSize="12" FontWeight="SemiBold"/>
                                                     </Border>
                                                     <Button Visibility="{Binding RestoreVisibility}" Tag="{Binding}" Click="RestoreHistory_Click" Padding="14,6">
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBlock Text="&#xE7A7;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                                            <TextBlock Text="Volver aquí"/>
+                                                            <TextBlock Text="{local:Tr 'Volver aquí'}"/>
                                                         </StackPanel>
                                                     </Button>
                                                 </StackPanel>
@@ -1762,7 +1763,7 @@
                         <Button DockPanel.Dock="Left" Click="RunDiag_Click" Style="{StaticResource Primary}" Padding="16,8">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Analizar el equipo"/>
+                                <TextBlock Text="{local:Tr 'Analizar el equipo'}"/>
                             </StackPanel>
                         </Button>
                         <TextBlock x:Name="DiagSummary" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="16,0,0,0"/>
@@ -1796,30 +1797,30 @@
                         <Button Click="RunVideo_Click" Style="{StaticResource Primary}" Padding="16,8" Margin="0,0,8,6">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Analizar pantalla"/>
+                                <TextBlock Text="{local:Tr 'Analizar pantalla'}"/>
                             </StackPanel>
                         </Button>
-                        <Button x:Name="VideoDays7" Tag="7" Click="VideoDays_Click" Padding="10,8" Margin="0,0,4,6" Content="7 días"/>
-                        <Button x:Name="VideoDays30" Tag="30" Click="VideoDays_Click" Padding="10,8" Margin="0,0,4,6" Content="30 días"/>
-                        <Button x:Name="VideoDays90" Tag="90" Click="VideoDays_Click" Padding="10,8" Margin="0,0,16,6" Content="90 días"/>
+                        <Button x:Name="VideoDays7" Tag="7" Click="VideoDays_Click" Padding="10,8" Margin="0,0,4,6" Content="{local:Tr '7 días'}"/>
+                        <Button x:Name="VideoDays30" Tag="30" Click="VideoDays_Click" Padding="10,8" Margin="0,0,4,6" Content="{local:Tr '30 días'}"/>
+                        <Button x:Name="VideoDays90" Tag="90" Click="VideoDays_Click" Padding="10,8" Margin="0,0,16,6" Content="{local:Tr '90 días'}"/>
                         <Button x:Name="VideoWatchBtn" Click="VideoWatch_Click" Padding="14,8" Margin="0,0,8,6"
-                                ToolTip="Vigila en tiempo real el driver de la gráfica, el escritorio y las pantallas mientras usas el PC.">
+                                ToolTip="{local:Tr 'Vigila en tiempo real el driver de la gráfica, el escritorio y las pantallas mientras usas el PC.'}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7B3;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock x:Name="VideoWatchText" Text="Vigilar en vivo"/>
+                                <TextBlock x:Name="VideoWatchText" Text="{local:Tr 'Vigilar en vivo'}"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="VideoMarkBtn" Click="VideoMark_Click" Padding="14,8" Margin="0,0,8,6" IsEnabled="False"
-                                ToolTip="Púlsalo (o Ctrl+Mayús+F12 desde cualquier juego o programa) justo cuando la pantalla se vaya a negro.">
+                                ToolTip="{local:Tr 'Púlsalo (o Ctrl+Mayús+F12 desde cualquier juego o programa) justo cuando la pantalla se vaya a negro.'}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7C1;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Pasó ahora"/>
+                                <TextBlock Text="{local:Tr 'Pasó ahora'}"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="VideoExportBtn" Click="VideoExport_Click" Padding="14,8" Margin="0,0,8,6" IsEnabled="False">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE74E;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Guardar informe"/>
+                                <TextBlock Text="{local:Tr 'Guardar informe'}"/>
                             </StackPanel>
                         </Button>
                     </WrapPanel>
@@ -1833,7 +1834,7 @@
                                         <TextBlock x:Name="VideoVerdictIcon" Style="{StaticResource Icon}" FontSize="20"/>
                                     </Border>
                                     <StackPanel Margin="16,0,0,0">
-                                        <TextBlock Text="CAUSA MÁS PROBABLE" Style="{StaticResource Label}"/>
+                                        <TextBlock Text="{local:Tr 'CAUSA MÁS PROBABLE'}" Style="{StaticResource Label}"/>
                                         <TextBlock x:Name="VideoVerdict" FontWeight="SemiBold" FontSize="17" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                         <TextBlock x:Name="VideoVerdictDetail" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,6,0,0"/>
                                         <ItemsControl x:Name="VideoSteps" Margin="0,12,0,0">
@@ -1855,7 +1856,7 @@
                                         <TextBlock x:Name="VideoLiveStatus" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                     </DockPanel>
                                     <TextBlock Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="20,4,0,0"
-                                               Text="Usa el PC con normalidad. Cuando la pantalla se vaya a negro, pulsa «Pasó ahora» o Ctrl+Mayús+F12 (funciona dentro de juegos) y WinRaptor te dice qué lo causó."/>
+                                               Text="{local:Tr 'Usa el PC con normalidad. Cuando la pantalla se vaya a negro, pulsa «Pasó ahora» o Ctrl+Mayús+F12 (funciona dentro de juegos) y WinRaptor te dice qué lo causó.'}"/>
                                     <Border x:Name="VideoMarkCard" Background="#1A1F2A" CornerRadius="10" Padding="14,10" Margin="20,12,0,0" Visibility="Collapsed">
                                         <StackPanel>
                                             <TextBlock x:Name="VideoMarkTitle" FontWeight="SemiBold" TextWrapping="Wrap"/>
@@ -1866,7 +1867,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <TextBlock x:Name="VideoFindingsLabel" Text="COMPROBACIONES" Style="{StaticResource Label}" Margin="2,4,0,8" Visibility="Collapsed"/>
+                            <TextBlock x:Name="VideoFindingsLabel" Text="{local:Tr 'COMPROBACIONES'}" Style="{StaticResource Label}" Margin="2,4,0,8" Visibility="Collapsed"/>
                             <ItemsControl x:Name="VideoFindings">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -1901,7 +1902,7 @@
                         <Button DockPanel.Dock="Left" Click="LoadStartup_Click" Padding="14,7">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE72C;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Actualizar lista"/>
+                                <TextBlock Text="{local:Tr 'Actualizar lista'}"/>
                             </StackPanel>
                         </Button>
                         <TextBlock x:Name="StartupSummary" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="16,0,0,0"/>
@@ -1939,13 +1940,13 @@
                             <Button Click="ScanUpgrades_Click" Padding="14,7">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE72C;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <TextBlock Text="Buscar actualizaciones"/>
+                                    <TextBlock Text="{local:Tr 'Buscar actualizaciones'}"/>
                                 </StackPanel>
                             </Button>
                             <Button Click="RunUpgrades_Click" Style="{StaticResource Primary}" Padding="16,7" Margin="10,0,0,0">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <TextBlock Text="Actualizar seleccionados"/>
+                                    <TextBlock Text="{local:Tr 'Actualizar seleccionados'}"/>
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -1977,9 +1978,9 @@
                 <!-- ===== Herramientas ===== -->
                 <ScrollViewer x:Name="ToolsPanel" Grid.Row="2" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="32,0,26,14">
                     <StackPanel>
-                        <TextBlock Text="MANTENIMIENTO" Style="{StaticResource Label}" Margin="2,0,0,10"/>
+                        <TextBlock Text="{local:Tr 'MANTENIMIENTO'}" Style="{StaticResource Label}" Margin="2,0,0,10"/>
                         <UniformGrid Columns="2" x:Name="ToolsGrid" VerticalAlignment="Top"/>
-                        <TextBlock Text="ACCESOS RÁPIDOS" Style="{StaticResource Label}" Margin="2,14,0,10"/>
+                        <TextBlock Text="{local:Tr 'ACCESOS RÁPIDOS'}" Style="{StaticResource Label}" Margin="2,14,0,10"/>
                         <UniformGrid Columns="4" x:Name="ShortcutsGrid" VerticalAlignment="Top"/>
                     </StackPanel>
                 </ScrollViewer>
@@ -1987,41 +1988,41 @@
                 <!-- ===== Registro ===== -->
                 <DockPanel x:Name="LogPanel" Grid.Row="2" Visibility="Collapsed" Margin="32,0,32,14">
                     <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                        <Button x:Name="LogScopeSession" Tag="session" Click="LogScope_Click" Padding="12,6" Margin="0,0,6,6" Content="Esta sesión"/>
-                        <Button x:Name="LogScopeAll" Tag="all" Click="LogScope_Click" Padding="12,6" Margin="0,0,18,6" Content="Historial completo"/>
-                        <Button x:Name="LogLevelAll" Tag="all" Click="LogLevel_Click" Padding="12,6" Margin="0,0,6,6" Content="Todo"/>
-                        <Button x:Name="LogLevelWarn" Tag="warn" Click="LogLevel_Click" Padding="12,6" Margin="0,0,6,6" Content="Avisos y errores"/>
-                        <Button x:Name="LogLevelError" Tag="error" Click="LogLevel_Click" Padding="12,6" Margin="0,0,18,6" Content="Solo errores"/>
+                        <Button x:Name="LogScopeSession" Tag="session" Click="LogScope_Click" Padding="12,6" Margin="0,0,6,6" Content="{local:Tr 'Esta sesión'}"/>
+                        <Button x:Name="LogScopeAll" Tag="all" Click="LogScope_Click" Padding="12,6" Margin="0,0,18,6" Content="{local:Tr 'Historial completo'}"/>
+                        <Button x:Name="LogLevelAll" Tag="all" Click="LogLevel_Click" Padding="12,6" Margin="0,0,6,6" Content="{local:Tr 'Todo'}"/>
+                        <Button x:Name="LogLevelWarn" Tag="warn" Click="LogLevel_Click" Padding="12,6" Margin="0,0,6,6" Content="{local:Tr 'Avisos y errores'}"/>
+                        <Button x:Name="LogLevelError" Tag="error" Click="LogLevel_Click" Padding="12,6" Margin="0,0,18,6" Content="{local:Tr 'Solo errores'}"/>
                         <Grid Width="220" Height="34" Margin="0,0,0,6">
                             <TextBox x:Name="LogSearch" Style="{StaticResource Search}" TextChanged="LogSearch_Changed"/>
                             <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icons}" Foreground="{StaticResource Muted}" Margin="14,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                            <TextBlock x:Name="LogSearchHint" Text="Buscar en el registro…" Foreground="{StaticResource Muted}" Margin="39,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            <TextBlock x:Name="LogSearchHint" Text="{local:Tr 'Buscar en el registro…'}" Foreground="{StaticResource Muted}" Margin="39,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                         </Grid>
                     </WrapPanel>
                     <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
                         <Button Click="LogCopy_Click" Padding="12,6" Margin="0,0,6,6">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8C8;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Copiar"/>
+                                <TextBlock Text="{local:Tr 'Copiar'}"/>
                             </StackPanel>
                         </Button>
                         <Button Click="OpenLog_Click" Padding="12,6" Margin="0,0,6,6">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE8E5;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Abrir archivo"/>
+                                <TextBlock Text="{local:Tr 'Abrir archivo'}"/>
                             </StackPanel>
                         </Button>
                         <Button Click="LogFolder_Click" Padding="12,6" Margin="0,0,6,6">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE838;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Abrir carpeta"/>
+                                <TextBlock Text="{local:Tr 'Abrir carpeta'}"/>
                             </StackPanel>
                         </Button>
                         <Button Click="SupportReport_Click" Style="{StaticResource Primary}" Padding="12,6" Margin="0,0,6,6"
-                                ToolTip="Guarda en el Escritorio un archivo con tu equipo, diagnósticos y registro para pedir ayuda.">
+                                ToolTip="{local:Tr 'Guarda en el Escritorio un archivo con tu equipo, diagnósticos y registro para pedir ayuda.'}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE9F9;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Informe para soporte"/>
+                                <TextBlock Text="{local:Tr 'Informe para soporte'}"/>
                             </StackPanel>
                         </Button>
                         <TextBlock x:Name="LogCount" Foreground="{StaticResource Sub}" VerticalAlignment="Center" Margin="10,0,0,6"/>
@@ -2119,17 +2120,17 @@
                     </Border.Effect>
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Button Click="UndoLast_Click" Margin="0,0,10,0" ToolTip="Vuelve al estado anterior al último cambio">
+                            <Button Click="UndoLast_Click" Margin="0,0,10,0" ToolTip="{local:Tr 'Vuelve al estado anterior al último cambio'}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE7A7;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <TextBlock Text="Deshacer último"/>
+                                    <TextBlock Text="{local:Tr 'Deshacer último'}"/>
                                 </StackPanel>
                             </Button>
-                            <Button Content="Deshacer seleccionados" Click="UndoSelected_Click"/>
+                            <Button Content="{local:Tr 'Deshacer seleccionados'}" Click="UndoSelected_Click"/>
                             <Button Style="{StaticResource Primary}" Click="Apply_Click" Margin="10,0,0,0" Padding="22,10">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <TextBlock Text="Aplicar seleccionados"/>
+                                    <TextBlock Text="{local:Tr 'Aplicar seleccionados'}"/>
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -2137,11 +2138,11 @@
                             <TextBlock x:Name="SelectionCount" Text="0" FontWeight="Bold" Foreground="#C4B5FD" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <StackPanel VerticalAlignment="Center" Margin="12,0,0,0">
-                            <TextBlock x:Name="SelectionText" FontWeight="SemiBold" Text="Ningún ajuste seleccionado"/>
+                            <TextBlock x:Name="SelectionText" FontWeight="SemiBold" Text="{local:Tr 'Ningún ajuste seleccionado'}"/>
                             <CheckBox x:Name="RestorePointCheck" Style="{StaticResource Toggle}" IsChecked="True" Margin="0,6,0,0"
                                       RenderTransformOrigin="0,0.5">
                                 <CheckBox.LayoutTransform><ScaleTransform ScaleX="0.8" ScaleY="0.8"/></CheckBox.LayoutTransform>
-                                <TextBlock Text="Crear punto de restauración antes de aplicar" FontSize="15"/>
+                                <TextBlock Text="{local:Tr 'Crear punto de restauración antes de aplicar'}" FontSize="15"/>
                             </CheckBox>
                         </StackPanel>
                     </DockPanel>
@@ -2218,7 +2219,7 @@
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Grid>
                     </Grid>
-                    <TextBlock x:Name="BusyText" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold" Text="Trabajando…" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+                    <TextBlock x:Name="BusyText" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold" Text="{local:Tr 'Trabajando…'}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
                     <TextBlock x:Name="BusyDetail" Foreground="{StaticResource Sub}" Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="384" HorizontalAlignment="Center" TextAlignment="Center" MinHeight="19"/>
 
                     <!-- Sin total conocido: barra indeterminada -->
@@ -2304,12 +2305,12 @@
                         </Border.Background>
                         <StackPanel>
                             <DockPanel>
-                                <Button DockPanel.Dock="Right" Style="{StaticResource Chrome}" Content="&#xE8BB;" Click="PreviewCancel_Click" ToolTip="Cerrar sin cambiar nada" VerticalAlignment="Top" Margin="0,-8,-12,0"/>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource Chrome}" Content="&#xE8BB;" Click="PreviewCancel_Click" ToolTip="{local:Tr 'Cerrar sin cambiar nada'}" VerticalAlignment="Top" Margin="0,-8,-12,0"/>
                                 <Border DockPanel.Dock="Left" Width="48" Height="48" CornerRadius="14" Background="{StaticResource AccentGrad}" VerticalAlignment="Center">
                                     <TextBlock Text="&#xE7B3;" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                                 <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="VISTA PREVIA DE CAMBIOS" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="{local:Tr 'VISTA PREVIA DE CAMBIOS'}" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
                                     <TextBlock x:Name="PreviewTitle" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </DockPanel>
@@ -2328,7 +2329,7 @@
                                     <TextBlock x:Name="PvActive" Foreground="#67E8F9" FontSize="12" FontWeight="SemiBold"/>
                                 </Border>
                                 <Border Background="#0F2E24" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
-                                    <TextBlock Text="✓ Todo se puede deshacer" Foreground="#34D399" FontSize="12" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{local:Tr '✓ Todo se puede deshacer'}" Foreground="#34D399" FontSize="12" FontWeight="SemiBold"/>
                                 </Border>
                             </WrapPanel>
                             <Border x:Name="PvBreaksBox" Background="#2A1F0C" BorderBrush="#6B5216" BorderThickness="1" CornerRadius="10" Padding="12,8" Margin="0,6,0,0">
@@ -2359,7 +2360,7 @@
                                                         <StackPanel>
                                                             <DockPanel>
                                                                 <CheckBox DockPanel.Dock="Right" Style="{StaticResource Toggle}" IsChecked="{Binding Include}" VerticalAlignment="Top" Margin="14,0,0,0"
-                                                                          ToolTip="Incluir este cambio"/>
+                                                                          ToolTip="{local:Tr 'Incluir este cambio'}"/>
                                                                 <StackPanel>
                                                                     <WrapPanel>
                                                                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13.5" Margin="0,0,8,0" VerticalAlignment="Center"/>
@@ -2370,7 +2371,7 @@
                                                                             <TextBlock Text="{Binding RestartText}" Foreground="{StaticResource Sub}" FontSize="10.5"/>
                                                                         </Border>
                                                                         <Border Visibility="{Binding KernelVisibility}" Background="#33260B" CornerRadius="6" Padding="7,1" VerticalAlignment="Center">
-                                                                            <TextBlock Text="Núcleo de Windows" Foreground="#FBBF24" FontSize="10.5" FontWeight="SemiBold"/>
+                                                                            <TextBlock Text="{local:Tr 'Núcleo de Windows'}" Foreground="#FBBF24" FontSize="10.5" FontWeight="SemiBold"/>
                                                                         </Border>
                                                                     </WrapPanel>
                                                                     <TextBlock Text="{Binding Desc}" Foreground="{StaticResource Sub}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
@@ -2403,25 +2404,25 @@
                     <Border Grid.Row="2" Padding="28,14" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" CornerRadius="0,0,18,18" Background="#0F131B">
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Content="Cancelar" Click="PreviewCancel_Click" Padding="16,9"/>
+                                <Button Content="{local:Tr 'Cancelar'}" Click="PreviewCancel_Click" Padding="16,9"/>
                                 <Button x:Name="PreviewMarkBtn" Click="PreviewMark_Click" Margin="10,0,0,0" Padding="16,9"
-                                        ToolTip="Solo los marca en cada sección para que los revises; no cambia nada todavía">
+                                        ToolTip="{local:Tr 'Solo los marca en cada sección para que los revises; no cambia nada todavía'}">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE73A;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock Text="Solo marcar"/>
+                                        <TextBlock Text="{local:Tr 'Solo marcar'}"/>
                                     </StackPanel>
                                 </Button>
                                 <Button x:Name="PreviewApplyBtn" Style="{StaticResource Primary}" Click="PreviewApply_Click" Margin="10,0,0,0" Padding="20,9">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBlock x:Name="PreviewApplyText" Text="Aplicar"/>
+                                        <TextBlock x:Name="PreviewApplyText" Text="{local:Tr 'Aplicar'}"/>
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Button Style="{StaticResource Link}" Content="Incluir todos" Click="PreviewAll_Click"/>
+                                <Button Style="{StaticResource Link}" Content="{local:Tr 'Incluir todos'}" Click="PreviewAll_Click"/>
                                 <TextBlock Text="·" Foreground="{StaticResource Muted}" Margin="8,0"/>
-                                <Button Style="{StaticResource Link}" Content="Quitar todos" Click="PreviewNone_Click"/>
+                                <Button Style="{StaticResource Link}" Content="{local:Tr 'Quitar todos'}" Click="PreviewNone_Click"/>
                             </StackPanel>
                         </DockPanel>
                     </Border>
@@ -2444,8 +2445,8 @@
                         <Border x:Name="HzBar" CornerRadius="2" Background="{StaticResource AccentGrad}" HorizontalAlignment="Left" Width="400"/>
                     </Grid>
                     <DockPanel Margin="0,20,0,0" LastChildFill="False">
-                        <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="HzKeep_Click" Padding="20,10" Content="Mantener"/>
-                        <Button DockPanel.Dock="Right" Click="HzRevert_Click" Padding="18,10" Margin="0,0,10,0" Content="Volver atrás"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="HzKeep_Click" Padding="20,10" Content="{local:Tr 'Mantener'}"/>
+                        <Button DockPanel.Dock="Right" Click="HzRevert_Click" Padding="18,10" Margin="0,0,10,0" Content="{local:Tr 'Volver atrás'}"/>
                     </DockPanel>
                 </StackPanel>
             </Border>
@@ -2472,7 +2473,7 @@
                             </Border>
                         </Grid>
                         <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="REINICIO NECESARIO" FontSize="11" FontWeight="Bold" Foreground="#FBBF24"/>
+                            <TextBlock Text="{local:Tr 'REINICIO NECESARIO'}" FontSize="11" FontWeight="Bold" Foreground="#FBBF24"/>
                             <TextBlock x:Name="RebootTitle" FontFamily="{StaticResource Display}" FontSize="21" FontWeight="Bold" Margin="0,2,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
@@ -2499,12 +2500,12 @@
                         <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="RebootNow_Click" Padding="18,10">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE7E8;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Reiniciar ahora"/>
+                                <TextBlock Text="{local:Tr 'Reiniciar ahora'}"/>
                             </StackPanel>
                         </Button>
-                        <Button DockPanel.Dock="Right" Click="RebootLater_Click" Content="Más tarde" Margin="0,0,10,0" Padding="18,10"/>
+                        <Button DockPanel.Dock="Right" Click="RebootLater_Click" Content="{local:Tr 'Más tarde'}" Margin="0,0,10,0" Padding="18,10"/>
                     </DockPanel>
-                    <TextBlock Text="Guarda lo que tengas abierto: al pulsar «Reiniciar ahora» Windows se reinicia en 10 segundos." Foreground="{StaticResource Muted}"
+                    <TextBlock Text="{local:Tr 'Guarda lo que tengas abierto: al pulsar «Reiniciar ahora» Windows se reinicia en 10 segundos.'}" Foreground="{StaticResource Muted}"
                                FontSize="11" Margin="0,12,0,0" TextWrapping="Wrap" HorizontalAlignment="Right" TextAlignment="Right"/>
                 </StackPanel>
             </Border>
@@ -2554,7 +2555,7 @@
                             <Border.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="10" ShadowDepth="0" Opacity="0.8"/></Border.Effect>
                         </Border>
                     </Grid>
-                    <TextBlock x:Name="SplashStatus" Text="Iniciando…" Foreground="{StaticResource Sub}" FontSize="12" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                    <TextBlock x:Name="SplashStatus" Text="{local:Tr 'Iniciando…'}" Foreground="{StaticResource Sub}" FontSize="12" HorizontalAlignment="Center" Margin="0,12,0,0"/>
                 </StackPanel>
             </StackPanel>
         </Grid>

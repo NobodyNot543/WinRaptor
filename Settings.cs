@@ -70,9 +70,9 @@ public static class Impact
 
     public static string Label(ImpactKind k) => k switch
     {
-        ImpactKind.Kernel => "Núcleo de Windows",
-        ImpactKind.Services => "Servicios",
-        ImpactKind.System => "Sistema",
+        ImpactKind.Kernel => L.T("Núcleo de Windows"),
+        ImpactKind.Services => L.T("Servicios"),
+        ImpactKind.System => L.T("Sistema"),
         _ => ""
     };
 }

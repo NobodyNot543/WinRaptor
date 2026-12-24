@@ -89,14 +89,20 @@ public sealed class TweakEngine
     {
         Directory.CreateDirectory(DataDir);
         using var s = typeof(TweakEngine).Assembly.GetManifestResourceStream("WinPulse.tweaks.json")
-                      ?? throw new InvalidOperationException("Falta el catálogo de ajustes.");
+                      ?? throw new InvalidOperationException(L.T("Falta el catálogo de ajustes."));
         Tweaks = JsonSerializer.Deserialize<List<Tweak>>(s, JsonOpts) ?? new();
+        foreach (var t in Tweaks)
+        {
+            t.Title = L.T(t.Title);
+            t.Desc = L.T(t.Desc);
+            t.Breaks = t.Breaks.Select(L.T).ToList();
+        }
         try
         {
             if (File.Exists(StatePath))
                 State = JsonSerializer.Deserialize<AppState>(File.ReadAllText(StatePath), JsonOpts) ?? new();
         }
-        catch (Exception ex) { Log.Write("No se pudo leer el estado guardado: " + ex.Message); }
+        catch (Exception ex) { Log.Write(L.T("No se pudo leer el estado guardado: ") + ex.Message); }
     }
 
     void SaveState()
@@ -159,17 +165,17 @@ public sealed class TweakEngine
             foreach (var op in t.Apply)
             {
                 try { RunOp(op, rec.Backups); succeeded++; }
-                catch (Exception ex) { ok = false; Log.Write($"  [{t.Id}] {op.K} falló: {ex.Message}"); }
+                catch (Exception ex) { ok = false; Log.Write(L.F("  [{0}] {1} falló: {2}", t.Id, op.K, ex.Message)); }
             }
             if (succeeded == 0 && rec.Backups.Count == 0)
             {
                 // No se cambió nada: no se marca como aplicado.
-                Log.Write("No se pudo aplicar: " + t.Title);
+                Log.Write(L.T("No se pudo aplicar: ") + t.Title);
                 return false;
             }
             State.Applied[t.Id] = rec;
             SaveState();
-            Log.Write((ok ? "Aplicado: " : "Aplicado con errores: ") + t.Title);
+            Log.Write((ok ? L.T("Aplicado: ") : L.T("Aplicado con errores: ")) + t.Title);
             return ok;
         }
     }
@@ -184,17 +190,17 @@ public sealed class TweakEngine
                 for (int i = rec.Backups.Count - 1; i >= 0; i--)
                 {
                     try { Restore(rec.Backups[i]); }
-                    catch (Exception ex) { ok = false; Log.Write($"  [{t.Id}] restaurar falló: {ex.Message}"); }
+                    catch (Exception ex) { ok = false; Log.Write(L.F("  [{0}] restaurar falló: {1}", t.Id, ex.Message)); }
                 }
             }
             foreach (var op in t.Revert)
             {
                 try { RunOp(op, null); }
-                catch (Exception ex) { ok = false; Log.Write($"  [{t.Id}] deshacer {op.K} falló: {ex.Message}"); }
+                catch (Exception ex) { ok = false; Log.Write(L.F("  [{0}] deshacer {1} falló: {2}", t.Id, op.K, ex.Message)); }
             }
             State.Applied.Remove(t.Id);
             SaveState();
-            Log.Write((ok ? "Deshecho: " : "Deshecho con errores: ") + t.Title);
+            Log.Write((ok ? L.T("Deshecho: ") : L.T("Deshecho con errores: ")) + t.Title);
             return ok;
         }
     }
@@ -213,7 +219,7 @@ public sealed class TweakEngine
                 break;
             case "iface":
                 var paths = InterfacePaths();
-                if (paths.Count == 0) throw new Exception("no hay adaptadores de red con IP");
+                if (paths.Count == 0) throw new Exception(L.T("no hay adaptadores de red con IP"));
                 foreach (var p in paths)
                 {
                     BackupReg("HKLM", p, op.Name!, backups);
@@ -234,10 +240,10 @@ public sealed class TweakEngine
                 break;
             case "run":
                 var (code, output) = Shell.Run(op.Cmd!);
-                if (code != 0) throw new Exception($"código {code}: {output.Trim()}");
+                if (code != 0) throw new Exception(L.F("código {0}: {1}", code, output.Trim()));
                 break;
             default:
-                throw new NotSupportedException("operación desconocida: " + op.K);
+                throw new NotSupportedException(L.T("operación desconocida: ") + op.K);
         }
     }
 
@@ -333,7 +339,7 @@ static class Reg
         "HKLM" => RegistryHive.LocalMachine,
         "HKCR" => RegistryHive.ClassesRoot,
         "HKU" => RegistryHive.Users,
-        _ => throw new ArgumentException("rama desconocida: " + hive)
+        _ => throw new ArgumentException(L.T("rama desconocida: ") + hive)
     }, RegistryView.Registry64);
 
     static int ToDword(JsonElement v) => unchecked((int)(uint)v.GetInt64());
@@ -341,14 +347,14 @@ static class Reg
     public static void Set(string hive, string path, string name, string type, JsonElement v)
     {
         using var b = Base(hive);
-        using var k = b.CreateSubKey(path, true) ?? throw new Exception("no se pudo abrir " + path);
+        using var k = b.CreateSubKey(path, true) ?? throw new Exception(L.T("no se pudo abrir ") + path);
         switch (type.ToUpperInvariant())
         {
             case "DWORD": k.SetValue(name, ToDword(v), RegistryValueKind.DWord); break;
             case "QWORD": k.SetValue(name, v.GetInt64(), RegistryValueKind.QWord); break;
             case "SZ": k.SetValue(name, v.GetString() ?? "", RegistryValueKind.String); break;
             case "EXPAND_SZ": k.SetValue(name, v.GetString() ?? "", RegistryValueKind.ExpandString); break;
-            default: throw new NotSupportedException("tipo de valor: " + type);
+            default: throw new NotSupportedException(L.T("tipo de valor: ") + type);
         }
     }
 
@@ -462,13 +468,13 @@ static class Services
     public static int ModeToStart(string mode) => mode switch
     {
         "auto" => 2, "demand" => 3, "disabled" => 4,
-        _ => throw new ArgumentException("modo de servicio: " + mode)
+        _ => throw new ArgumentException(L.T("modo de servicio: ") + mode)
     };
 
     public static (int start, bool delayed) GetStart(string name)
     {
         using var b = Reg.Base("HKLM");
-        using var k = b.OpenSubKey(Root + name) ?? throw new Exception($"el servicio {name} no existe en este equipo");
+        using var k = b.OpenSubKey(Root + name) ?? throw new Exception(L.F("el servicio {0} no existe en este equipo", name));
         int start = k.GetValue("Start") is int s ? s : 3;
         bool delayed = k.GetValue("DelayedAutostart") is int d && d == 1;
         return (start, delayed);
@@ -492,7 +498,7 @@ static class Services
         string? mode = start switch { 2 => delayed ? "delayed-auto" : "auto", 3 => "demand", 4 => "disabled", _ => null };
         if (mode is not null && Shell.Run($"sc config \"{name}\" start= {mode}").code == 0) return;
         using var b = Reg.Base("HKLM");
-        using var k = b.OpenSubKey(Root + name, true) ?? throw new Exception($"el servicio {name} no existe");
+        using var k = b.OpenSubKey(Root + name, true) ?? throw new Exception(L.F("el servicio {0} no existe", name));
         k.SetValue("Start", start, RegistryValueKind.DWord);
     }
 }
@@ -508,7 +514,7 @@ static class Power
     {
         var (code, output) = Shell.Run($"powercfg /query SCHEME_CURRENT {sub} {setting}");
         var m = Hex.Matches(output);
-        if (code != 0 || m.Count < 2) throw new Exception("powercfg no devolvió el valor de " + setting);
+        if (code != 0 || m.Count < 2) throw new Exception(L.T("powercfg no devolvió el valor de ") + setting);
         // Las dos últimas cifras hex son el índice AC y el DC, en ese orden.
         return Convert.ToInt64(m[^2].Groups[1].Value, 16);
     }
@@ -549,7 +555,7 @@ public static class Shell
             RedirectStandardOutput = true, RedirectStandardError = true,
             StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8
         };
-        using var p = Process.Start(psi) ?? throw new Exception("no se pudo iniciar PowerShell");
+        using var p = Process.Start(psi) ?? throw new Exception(L.T("no se pudo iniciar PowerShell"));
         p.OutputDataReceived += (_, e) => { if (!string.IsNullOrWhiteSpace(e.Data)) onLine(e.Data.Trim()); };
         p.ErrorDataReceived += (_, e) => { if (!string.IsNullOrWhiteSpace(e.Data)) onLine("ERR|" + e.Data.Trim()); };
         p.BeginOutputReadLine();
@@ -571,13 +577,13 @@ public static class Shell
             RedirectStandardOutput = true, RedirectStandardError = true,
             StandardOutputEncoding = enc, StandardErrorEncoding = enc
         };
-        using var p = Process.Start(psi) ?? throw new Exception("no se pudo iniciar " + file);
+        using var p = Process.Start(psi) ?? throw new Exception(L.T("no se pudo iniciar ") + file);
         var so = p.StandardOutput.ReadToEndAsync();
         var se = p.StandardError.ReadToEndAsync();
         if (!p.WaitForExit(timeoutMs))
         {
             try { p.Kill(true); } catch { }
-            return (-1, "tiempo de espera agotado");
+            return (-1, L.T("tiempo de espera agotado"));
         }
         // sfc/DISM escriben UTF-16: se quitan los nulos para que se lea.
         return (p.ExitCode, (so.Result + se.Result).Replace("\0", ""));
@@ -608,11 +614,15 @@ public static class Log
     public static void Warn(string message) => Write(LogLevel.Warn, message);
     public static void Error(string message) => Write(LogLevel.Error, message);
 
+    /// <summary>Los mensajes que empiezan por «Error» o «No se pudo» (en el idioma actual) se clasifican solos.</summary>
+    public static LogLevel LevelOf(string message) =>
+        L.StartsLike(message, "Error") ? LogLevel.Error
+        : L.StartsLike(message, "No se pudo") ? LogLevel.Warn : LogLevel.Info;
+
     public static void Write(LogLevel level, string message)
     {
         // Los mensajes antiguos que empiezan por «Error» se clasifican solos.
-        if (level == LogLevel.Info && (message.StartsWith("Error", StringComparison.OrdinalIgnoreCase) || message.StartsWith("No se pudo", StringComparison.OrdinalIgnoreCase)))
-            level = message.StartsWith("Error", StringComparison.OrdinalIgnoreCase) ? LogLevel.Error : LogLevel.Warn;
+        if (level == LogLevel.Info) level = LevelOf(message);
         var line = new LogLine(DateTime.Now, level, message);
         lock (Lock)
         {

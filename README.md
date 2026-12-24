@@ -30,6 +30,12 @@ Descarga **`WinRaptor.exe`** de la [última versión](https://github.com/NobodyN
 Es un único archivo que funciona en cualquier Windows 10/11 x64 sin instalar nada más.
 Antes de abrirlo en Windows 11, lee [cómo desactivar Control inteligente de aplicaciones](#antes-de-abrirlo-desactivar-control-inteligente-de-aplicaciones).
 
+## Idiomas · Languages · Языки · Tillar
+
+Español, English, Русский y Oʻzbekcha. La primera vez se usa el idioma de Windows (o inglés si no está traducido) y se cambia con los botones **ES · EN · RU · UZ** que hay bajo tu perfil; la app se reinicia para aplicarlo.
+
+Para añadir un idioma: copia `Lang/en.json`, traduce los valores (las claves son el texto en español y los marcadores `{0}` se conservan) y regístralo en `L.Languages`, en `Localization.cs`.
+
 ## Índice
 
 - [Descargar](#descargar)

@@ -46,17 +46,17 @@ public sealed class TweakVM : Observable
 
     public string Title => T.Title;
     public string Desc => T.Desc;
-    public string RiskText => T.Profile switch { "high" => "Avanzado", "medium" => "Medio", _ => "Básico" };
+    public string RiskText => T.Profile switch { "high" => L.T("Avanzado"), "medium" => L.T("Medio"), _ => L.T("Básico") };
     public Brush RiskBg => T.Profile switch { "high" => Palette.HighBg, "medium" => Palette.MediumBg, _ => Palette.BasicBg };
     public Brush RiskFg => T.Profile switch { "high" => Palette.HighFg, "medium" => Palette.MediumFg, _ => Palette.BasicFg };
     public string RestartText => T.Restart switch
     {
-        "reboot" => "Requiere reiniciar",
-        "session" => "Reiniciar Explorador",
+        "reboot" => L.T("Requiere reiniciar"),
+        "session" => L.T("Reiniciar Explorador"),
         _ => ""
     };
     public Visibility RestartVisibility => T.Restart.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
-    public string BreaksText => T.Breaks.Count == 0 ? "" : "Puede afectar a: " + string.Join(", ", T.Breaks);
+    public string BreaksText => T.Breaks.Count == 0 ? "" : L.T("Puede afectar a: ") + string.Join(", ", T.Breaks);
     public Visibility BreaksVisibility => T.Breaks.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
 
     bool _selected;
@@ -76,7 +76,7 @@ public sealed class TweakVM : Observable
         On(nameof(StatusText)); On(nameof(StatusBrush)); On(nameof(StatusBg)); On(nameof(UndoVisibility));
     }
 
-    public string StatusText => !_available ? "No disponible" : _applied ? (_undoable ? "● Aplicado" : "● Ya activo") : "○ Sin aplicar";
+    public string StatusText => !_available ? L.T("No disponible") : _applied ? (_undoable ? L.T("● Aplicado") : L.T("● Ya activo")) : L.T("○ Sin aplicar");
     public Brush StatusBrush => !_available ? Palette.Idle : _applied ? (_undoable ? Palette.Ok : Palette.Native) : Palette.Idle;
     public Brush StatusBg => !_available ? Palette.IdleBg : _applied ? (_undoable ? Palette.OkBg : Palette.NativeBg) : Palette.IdleBg;
     public Visibility UndoVisibility => _undoable ? Visibility.Visible : Visibility.Collapsed;
@@ -114,7 +114,7 @@ public sealed class VideoEventVM
 {
     public VideoEvent E { get; }
     public VideoEventVM(VideoEvent e) => E = e;
-    public string When => E.At.Date == DateTime.Today ? $"Hoy {E.At:HH:mm:ss}" : E.At.ToString("dd/MM HH:mm");
+    public string When => E.At.Date == DateTime.Today ? L.F("Hoy {0:HH:mm:ss}", E.At) : E.At.ToString("dd/MM HH:mm");
     public string KindName => E.KindName;
     public string Title => E.Title;
     public string Detail => E.Detail;
@@ -139,11 +139,11 @@ public sealed class HistoryVM
     public bool IsCurrent { get; }
     public HistoryVM(HistoryEntry e, bool current) { E = e; IsCurrent = current; }
     public string Title => E.Title;
-    public string When => E.At.Date == DateTime.Today ? $"Hoy, {E.At:HH:mm}" : E.At.ToString("dd/MM/yyyy HH:mm");
+    public string When => E.At.Date == DateTime.Today ? L.F("Hoy, {0:HH:mm}", E.At) : E.At.ToString("dd/MM/yyyy HH:mm");
     public string Detail => E.Detail;
     public Visibility CurrentVisibility => IsCurrent ? Visibility.Visible : Visibility.Collapsed;
     public Visibility RestoreVisibility => IsCurrent ? Visibility.Collapsed : Visibility.Visible;
-    public string Glyph => E.Title.StartsWith("Vuelta") ? "" : E.Applied.Count == 0 && E.Title.StartsWith("Antes") ? "" : "";
+    public string Glyph => L.StartsAs(E.Title, "Vuelta a «{0}» ({1:HH:mm})") ? "" : E.Applied.Count == 0 && (L.StartsAs(E.Title, "Antes de aplicar") || L.StartsAs(E.Title, "Antes de usar WinRaptor")) ? "" : "";
 }
 
 public sealed class MetricVM
@@ -180,8 +180,8 @@ public sealed class DnsRowVM
     public string Name => R.Provider.Name;
     public string Ips => R.Provider.Secondary.Length > 0 ? $"{R.Provider.Primary} · {R.Provider.Secondary}" : R.Provider.Primary;
     public string Note => R.Provider.Note;
-    public string MedianText => R.Median < double.MaxValue ? $"{R.Median:0} ms" : "sin respuesta";
-    public string Reliability => R.Failed == 0 ? "sin fallos" : $"{R.Failed} de {R.Total} fallos";
+    public string MedianText => R.Median < double.MaxValue ? L.F("{0:0} ms", R.Median) : L.T("sin respuesta");
+    public string Reliability => R.Failed == 0 ? L.T("sin fallos") : L.F("{0} de {1} fallos", R.Failed, R.Total);
     public Brush MedianBrush => R.Median == double.MaxValue ? Palette.HighFg : IsBest ? Palette.BasicFg : Palette.B("#F1F5F9");
     public Visibility BestVisibility => IsBest ? Visibility.Visible : Visibility.Collapsed;
     public Visibility CurrentVisibility => R.IsCurrent ? Visibility.Visible : Visibility.Collapsed;

@@ -27,9 +27,9 @@ public partial class MainWindow
     async void RunVideo_Click(object sender, RoutedEventArgs e)
     {
         VideoReport? report = null;
-        await RunBusy("Analizando la pantalla…", async progress =>
+        await RunBusy(L.T("Analizando la pantalla…"), async progress =>
         {
-            progress("Buscando reinicios del driver, errores de la GPU y cortes de señal");
+            progress(L.T("Buscando reinicios del driver, errores de la GPU y cortes de señal"));
             report = await Task.Run(() => VideoDiag.Run(_videoDays, progress));
         });
         if (report is null) return;
@@ -52,13 +52,13 @@ public partial class MainWindow
         VideoFindings.ItemsSource = r.Findings.Select(f => new VideoFindingVM(f)).ToList();
         VideoEventsLabel.Visibility = Visibility.Visible;
         VideoEventsLabel.Text = r.Events.Count == 0
-            ? $"HISTORIAL DE EVENTOS DE VÍDEO · NINGUNO EN {r.Days} DÍAS"
-            : $"HISTORIAL DE EVENTOS DE VÍDEO · {r.Events.Count} EN {r.Days} DÍAS";
+            ? L.F("HISTORIAL DE EVENTOS DE VÍDEO · NINGUNO EN {0} DÍAS", r.Days)
+            : L.F("HISTORIAL DE EVENTOS DE VÍDEO · {0} EN {1} DÍAS", r.Events.Count, r.Days);
         VideoEvents.ItemsSource = r.Events.Select(ev => new VideoEventVM(ev)).ToList();
         VideoExportBtn.IsEnabled = true;
 
         int bad = r.Findings.Count(f => f.Level == Severity.Bad), warn = r.Findings.Count(f => f.Level == Severity.Warn);
-        VideoSummary.Text = $"Analizado {r.At:HH:mm} · últimos {r.Days} días · {bad} problemas · {warn} avisos · {r.Events.Count} eventos de vídeo";
+        VideoSummary.Text = L.F("Analizado {0:HH:mm} · últimos {1} días · {2} problemas · {3} avisos · {4} eventos de vídeo", r.At, r.Days, bad, warn, r.Events.Count);
         Motion.RevealChildren(VideoFindings, 40);
         VideoScroll.ScrollToTop();
     }
@@ -73,7 +73,7 @@ public partial class MainWindow
     {
         SetChip(_videoDays switch { 7 => VideoDays7, 90 => VideoDays90, _ => VideoDays30 }, VideoDays7, VideoDays30, VideoDays90);
         if (_videoReport is null && _videoWatcher is null && VideoSummary.Text.Length == 0)
-            VideoSummary.Text = "Pulsa «Analizar pantalla» para revisar lo que Windows registró. Si el problema aparece de vez en cuando, activa «Vigilar en vivo» y marca el momento cuando ocurra.";
+            VideoSummary.Text = L.T("Pulsa «Analizar pantalla» para revisar lo que Windows registró. Si el problema aparece de vez en cuando, activa «Vigilar en vivo» y marca el momento cuando ocurra.");
     }
 
     void SetChip(Button active, params Button[] group)
@@ -85,7 +85,7 @@ public partial class MainWindow
 
     void VideoWatch_Click(object sender, RoutedEventArgs e)
     {
-        if (_videoWatcher is not null) { StopVideoWatch(); ShowToast("Vigilancia de pantalla detenida."); return; }
+        if (_videoWatcher is not null) { StopVideoWatch(); ShowToast(L.T("Vigilancia de pantalla detenida.")); return; }
         try
         {
             _videoWatcher = new VideoWatcher();
@@ -93,8 +93,8 @@ public partial class MainWindow
         }
         catch (Exception ex)
         {
-            Log.Error("Pantalla: no se pudo iniciar la vigilancia: " + ex.Message);
-            ShowToast("No se pudo iniciar la vigilancia: " + ex.Message);
+            Log.Error(L.T("Pantalla: no se pudo iniciar la vigilancia: ") + ex.Message);
+            ShowToast(L.T("No se pudo iniciar la vigilancia: ") + ex.Message);
             return;
         }
         _liveEvents.Clear();
@@ -104,10 +104,10 @@ public partial class MainWindow
         VideoMarkCard.Visibility = Visibility.Collapsed;
         VideoMarkBtn.IsEnabled = true;
         VideoMarkBtn.Style = (Style)FindResource("Primary");
-        VideoWatchText.Text = "Detener vigilancia";
+        VideoWatchText.Text = L.T("Detener vigilancia");
         bool hotkey = RegisterMarkHotkey();
-        VideoLiveStatus.Text = $"Vigilando desde las {_videoWatcher.Started:HH:mm}" + (hotkey ? " · Ctrl+Mayús+F12 marca el momento" : " · el atajo Ctrl+Mayús+F12 lo usa otro programa");
-        Log.Write("Pantalla: vigilancia en vivo iniciada");
+        VideoLiveStatus.Text = L.F("Vigilando desde las {0:HH:mm}", _videoWatcher.Started) + (hotkey ? L.T(" · Ctrl+Mayús+F12 marca el momento") : L.T(" · el atajo Ctrl+Mayús+F12 lo usa otro programa"));
+        Log.Write(L.T("Pantalla: vigilancia en vivo iniciada"));
         VideoScroll.ScrollToTop();
     }
 
@@ -119,9 +119,9 @@ public partial class MainWindow
         UnregisterMarkHotkey();
         VideoMarkBtn.IsEnabled = false;
         VideoMarkBtn.ClearValue(StyleProperty);
-        VideoWatchText.Text = "Vigilar en vivo";
-        VideoLiveStatus.Text = $"Vigilancia detenida · {_liveRaw.Count(x => x.Kind != VideoKind.Mark)} eventos detectados";
-        Log.Write("Pantalla: vigilancia en vivo detenida");
+        VideoWatchText.Text = L.T("Vigilar en vivo");
+        VideoLiveStatus.Text = L.F("Vigilancia detenida · {0} eventos detectados", _liveRaw.Count(x => x.Kind != VideoKind.Mark));
+        Log.Write(L.T("Pantalla: vigilancia en vivo detenida"));
     }
 
     void OnLiveVideoEvent(VideoEvent ev)
@@ -131,7 +131,7 @@ public partial class MainWindow
         while (_liveEvents.Count > 200) _liveEvents.RemoveAt(_liveEvents.Count - 1);
         if (ev.Kind != VideoKind.Mark)
         {
-            Log.Warn($"Pantalla: {ev.KindName} · {ev.Title}{(ev.Detail.Length > 0 ? " · " + ev.Detail : "")}");
+            Log.Warn(L.F("Pantalla: {0} · {1}{2}", ev.KindName, ev.Title, ev.Detail.Length > 0 ? " · " + ev.Detail : ""));
             // Si ya había un momento marcado hace poco, el evento puede llegar después: se vuelve a explicar.
             var lastMark = _liveRaw.LastOrDefault(x => x.Kind == VideoKind.Mark);
             if (lastMark is not null && (ev.At - lastMark.At).TotalSeconds is > -90 and < 30) ExplainLastMark();
@@ -143,12 +143,12 @@ public partial class MainWindow
     async Task MarkVideoMomentAsync()
     {
         if (_videoWatcher is null) return;
-        var mark = new VideoEvent(DateTime.Now, VideoKind.Mark, "Tú", "Marcaste que la pantalla falló", "");
+        var mark = new VideoEvent(DateTime.Now, VideoKind.Mark, L.T("Tú"), L.T("Marcaste que la pantalla falló"), "");
         OnLiveVideoEvent(mark);
-        Log.Write("Pantalla: el usuario marcó un fallo de pantalla");
+        Log.Write(L.T("Pantalla: el usuario marcó un fallo de pantalla"));
         VideoMarkCard.Visibility = Visibility.Visible;
-        VideoMarkTitle.Text = $"Momento marcado a las {mark.At:HH:mm:ss} · comprobando…";
-        VideoMarkDetail.Text = "Windows tarda unos segundos en anotar los fallos del driver.";
+        VideoMarkTitle.Text = L.F("Momento marcado a las {0:HH:mm:ss} · comprobando…", mark.At);
+        VideoMarkDetail.Text = L.T("Windows tarda unos segundos en anotar los fallos del driver.");
         await Task.Delay(6000);
         ExplainLastMark();
         ShowToast(VideoMarkTitle.Text);
@@ -165,7 +165,7 @@ public partial class MainWindow
         VideoMarkTitle.Text = $"{mark.At:HH:mm:ss} · {title}";
         VideoMarkDetail.Text = detail;
         VideoMarkTitle.Foreground = new VideoFindingVM(new VideoFinding(level, "", "")).IconFg;
-        Log.Write(level >= Severity.Warn ? LogLevel.Warn : LogLevel.Info, $"Pantalla: momento {mark.At:HH:mm:ss} → {title}");
+        Log.Write(level >= Severity.Warn ? LogLevel.Warn : LogLevel.Info, L.F("Pantalla: momento {0:HH:mm:ss} → {1}", mark.At, title));
     }
 
     bool RegisterMarkHotkey()
@@ -201,7 +201,7 @@ public partial class MainWindow
         var text = new StringBuilder(_videoReport.ToText());
         if (_liveRaw.Count > 0)
         {
-            text.AppendLine().AppendLine("Vigilancia en vivo:");
+            text.AppendLine().AppendLine(L.T("Vigilancia en vivo:"));
             foreach (var ev in _liveRaw) text.AppendLine($"  {ev.At:dd/MM/yyyy HH:mm:ss}  {ev.KindName,-22} {ev.Title}{(ev.Detail.Length > 0 ? " — " + ev.Detail : "")}");
         }
         SaveToDesktop($"WinRaptor-pantalla-{DateTime.Now:yyyyMMdd-HHmm}.txt", text.ToString());
@@ -216,15 +216,15 @@ public partial class MainWindow
             if (action.StartsWith("tweak:"))
             {
                 var t = _all.FirstOrDefault(v => v.T.Id == action[6..]);
-                if (t is null) { ShowToast("Ese ajuste no está disponible en esta versión."); return; }
-                if (t.IsApplied) { ShowToast($"«{t.Title}» ya está aplicado."); return; }
+                if (t is null) { ShowToast(L.T("Ese ajuste no está disponible en esta versión.")); return; }
+                if (t.IsApplied) { ShowToast(L.F("«{0}» ya está aplicado.", t.Title)); return; }
                 await ApplyTweaksAsync(new List<TweakVM> { t });
                 return;
             }
             if (Directory.Exists(action)) { Process.Start(new ProcessStartInfo("explorer.exe", $"\"{action}\"") { UseShellExecute = true }); return; }
             Shortcuts.Open(action);
         }
-        catch (Exception ex) { Log.Error($"Pantalla: no se pudo abrir {action}: {ex.Message}"); ShowToast("No se pudo abrir: " + ex.Message); }
+        catch (Exception ex) { Log.Error(L.F("Pantalla: no se pudo abrir {0}: {1}", action, ex.Message)); ShowToast(L.T("No se pudo abrir: ") + ex.Message); }
     }
 
     void SaveToDesktop(string fileName, string content)
@@ -233,11 +233,11 @@ public partial class MainWindow
         {
             var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), fileName);
             File.WriteAllText(path, content, new UTF8Encoding(true));
-            Log.Write("Informe guardado: " + path);
-            ShowToast($"Guardado en el Escritorio: {fileName}");
+            Log.Write(L.T("Informe guardado: ") + path);
+            ShowToast(L.F("Guardado en el Escritorio: {0}", fileName));
             Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"") { UseShellExecute = true });
         }
-        catch (Exception ex) { Log.Error("No se pudo guardar el informe: " + ex.Message); ShowToast("No se pudo guardar: " + ex.Message); }
+        catch (Exception ex) { Log.Error(L.T("No se pudo guardar el informe: ") + ex.Message); ShowToast(L.T("No se pudo guardar: ") + ex.Message); }
     }
 
     // ---------- Registro de actividad ----------
@@ -254,8 +254,9 @@ public partial class MainWindow
     }
 
     static LogLevel LevelOf(string fileLine) =>
-        fileLine.Contains("] ERROR: ") || fileLine.Contains("] Error") ? LogLevel.Error
-        : fileLine.Contains("] AVISO: ") || fileLine.Contains("] No se pudo") ? LogLevel.Warn : LogLevel.Info;
+        fileLine.Contains("] ERROR: ") ? LogLevel.Error
+        : fileLine.Contains("] AVISO: ") ? LogLevel.Warn
+        : Log.LevelOf(fileLine[(fileLine.IndexOf("] ", StringComparison.Ordinal) + 2)..]);
 
     void OnLogLine(LogLine line)
     {
@@ -284,9 +285,9 @@ public partial class MainWindow
             warns = all.Count(x => x.Level == LogLevel.Warn);
             lines = all.Where(x => LogPasses(x.Level, x.Text)).Select(x => x.Text).ToList();
         }
-        LogBox.Text = lines.Count == 0 ? "(nada que mostrar con este filtro)" : string.Join(Environment.NewLine, lines) + Environment.NewLine;
+        LogBox.Text = lines.Count == 0 ? L.T("(nada que mostrar con este filtro)") : string.Join(Environment.NewLine, lines) + Environment.NewLine;
         LogBox.ScrollToEnd();
-        LogCount.Text = $"{lines.Count} líneas · {errors} errores · {warns} avisos";
+        LogCount.Text = L.F("{0} líneas · {1} errores · {2} avisos", lines.Count, errors, warns);
     }
 
     void LogScope_Click(object sender, RoutedEventArgs e)
@@ -309,46 +310,46 @@ public partial class MainWindow
 
     void LogCopy_Click(object sender, RoutedEventArgs e)
     {
-        try { Clipboard.SetText(LogBox.Text); ShowToast("Registro copiado al portapapeles."); }
-        catch (Exception ex) { ShowToast("No se pudo copiar: " + ex.Message); }
+        try { Clipboard.SetText(LogBox.Text); ShowToast(L.T("Registro copiado al portapapeles.")); }
+        catch (Exception ex) { ShowToast(L.T("No se pudo copiar: ") + ex.Message); }
     }
 
     void LogFolder_Click(object sender, RoutedEventArgs e)
     {
         try { Process.Start(new ProcessStartInfo("explorer.exe", $"\"{TweakEngine.DataDir}\"") { UseShellExecute = true }); }
-        catch (Exception ex) { ShowToast("No se pudo abrir la carpeta: " + ex.Message); }
+        catch (Exception ex) { ShowToast(L.T("No se pudo abrir la carpeta: ") + ex.Message); }
     }
 
     async void SupportReport_Click(object sender, RoutedEventArgs e)
     {
         string text = "";
-        await RunBusy("Preparando el informe para soporte…", async progress =>
+        await RunBusy(L.T("Preparando el informe para soporte…"), async progress =>
         {
-            progress("Reuniendo datos del equipo, diagnósticos y registro");
+            progress(L.T("Reuniendo datos del equipo, diagnósticos y registro"));
             var diag = _insights.Diag;
             var video = _videoReport;
             text = await Task.Run(() =>
             {
                 var sb = new StringBuilder();
-                sb.AppendLine($"WinRaptor {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)} · Informe para soporte · {DateTime.Now:dd/MM/yyyy HH:mm}");
+                sb.AppendLine(L.F("WinRaptor {0} · Informe para soporte · {1:dd/MM/yyyy HH:mm}", typeof(MainWindow).Assembly.GetName().Version?.ToString(3), DateTime.Now));
                 sb.AppendLine(new string('=', 64));
                 try
                 {
                     var i = SystemTools.SystemInfo();
-                    sb.AppendLine($"Sistema: {i.Os} · {i.Build}");
-                    sb.AppendLine($"CPU: {i.Cpu} · {i.Threads}");
-                    sb.AppendLine($"RAM: {i.Ram} ({i.RamPct:0} %) · Disco: {i.Disk} · Encendido: {i.Uptime}");
+                    sb.AppendLine(L.F("Sistema: {0} · {1}", i.Os, i.Build));
+                    sb.AppendLine(L.F("CPU: {0} · {1}", i.Cpu, i.Threads));
+                    sb.AppendLine(L.F("RAM: {0} ({1:0} %) · Disco: {2} · Encendido: {3}", i.Ram, i.RamPct, i.Disk, i.Uptime));
                 }
-                catch (Exception ex) { sb.AppendLine("Sistema: no disponible (" + ex.Message + ")"); }
-                sb.AppendLine($"Ajustes aplicados: {_all.Count(v => v.IsApplied)} de {_all.Count}");
+                catch (Exception ex) { sb.AppendLine(L.T("Sistema: no disponible (") + ex.Message + ")"); }
+                sb.AppendLine(L.F("Ajustes aplicados: {0} de {1}", _all.Count(v => v.IsApplied), _all.Count));
 
-                sb.AppendLine().AppendLine(diag.Count == 0 ? "Diagnóstico: no se ha ejecutado." : $"Diagnóstico ({_insights.DiagAt:dd/MM HH:mm}):");
+                sb.AppendLine().AppendLine(diag.Count == 0 ? L.T("Diagnóstico: no se ha ejecutado.") : L.F("Diagnóstico ({0:dd/MM HH:mm}):", _insights.DiagAt));
                 foreach (var d in diag) sb.AppendLine($"  [{VideoDiag.LevelName(d.Level)}] {d.Title}: {d.Detail}");
 
                 sb.AppendLine();
-                sb.AppendLine(video is null ? "Problemas de pantalla: no se ha analizado." : video.ToText());
+                sb.AppendLine(video is null ? L.T("Problemas de pantalla: no se ha analizado.") : video.ToText());
 
-                sb.AppendLine().AppendLine("Registro de actividad (últimas 800 líneas):");
+                sb.AppendLine().AppendLine(L.T("Registro de actividad (últimas 800 líneas):"));
                 foreach (var l in Log.Tail(800)) sb.AppendLine("  " + l);
                 return sb.ToString();
             });
