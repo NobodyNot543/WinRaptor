@@ -17,7 +17,7 @@ public sealed class GameAppVM : Observable
     public int Count { get; init; }
     public double MemMb { get; init; }
     public bool Background { get; init; }
-    public string Meta => $"{(Count > 1 ? $"{Count} procesos · " : "")}{MemMb:0} MB{(Note.Length > 0 ? " · " + Note : "")}";
+    public string Meta => $"{(Count > 1 ? L.F("{0} procesos · ", Count) : "")}{MemMb:0} MB{(Note.Length > 0 ? " · " + Note : "")}";
     bool _sel;
     public bool IsSelected { get => _sel; set { if (_sel == value) return; _sel = value; On(); } }
 }
@@ -29,7 +29,7 @@ public sealed class GameServiceVM : Observable
     public string Label { get; init; } = "";
     public string Desc { get; init; } = "";
     public bool Running { get; init; }
-    public string State => Running ? "En marcha" : "Ya detenido";
+    public string State => Running ? L.T("En marcha") : L.T("Ya detenido");
     public Brush StateFg => Running ? Palette.MediumFg : Palette.Idle;
     public bool CanChange => Running;
     bool _sel;
@@ -76,16 +76,16 @@ public static class GameMode
     // Apps en segundo plano conocidas: (proceso, nombre, ¿marcada por defecto?, nota)
     static readonly (string Proc, string Name, bool Def, string Note)[] Known =
     {
-        ("OneDrive", "OneDrive", true, "sincroniza archivos en segundo plano"),
-        ("ms-teams", "Microsoft Teams", true, ""), ("Teams", "Microsoft Teams (clásico)", true, ""),
-        ("Skype", "Skype", true, ""), ("PhoneExperienceHost", "Vínculo móvil", true, ""), ("YourPhone", "Vínculo móvil", true, ""),
-        ("Widgets", "Widgets", true, "noticias de la barra de tareas"), ("Copilot", "Copilot", true, ""),
-        ("CCXProcess", "Adobe Creative Cloud", true, ""), ("Creative Cloud", "Adobe Creative Cloud", true, ""), ("AdobeIPCBroker", "Adobe (servicio)", true, ""),
-        ("GoogleDriveFS", "Google Drive", true, "sincroniza archivos"), ("Dropbox", "Dropbox", true, "sincroniza archivos"),
-        ("Microsoft.Photos", "Fotos", true, ""), ("Cortana", "Cortana", true, ""), ("olk", "Outlook", true, ""),
-        ("Spotify", "Spotify", false, "por si escuchas música"), ("WhatsApp", "WhatsApp", false, ""), ("Telegram", "Telegram", false, ""),
-        ("msedge", "Microsoft Edge", false, "se cerrarán sus pestañas"), ("chrome", "Google Chrome", false, "se cerrarán sus pestañas"),
-        ("firefox", "Firefox", false, "se cerrarán sus pestañas"), ("brave", "Brave", false, "se cerrarán sus pestañas"), ("opera", "Opera", false, "se cerrarán sus pestañas"),
+        ("OneDrive", "OneDrive", true, L.T("sincroniza archivos en segundo plano")),
+        ("ms-teams", "Microsoft Teams", true, ""), ("Teams", L.T("Microsoft Teams (clásico)"), true, ""),
+        ("Skype", "Skype", true, ""), ("PhoneExperienceHost", L.T("Vínculo móvil"), true, ""), ("YourPhone", L.T("Vínculo móvil"), true, ""),
+        (L.T("Widgets"), L.T("Widgets"), true, L.T("noticias de la barra de tareas")), ("Copilot", "Copilot", true, ""),
+        ("CCXProcess", "Adobe Creative Cloud", true, ""), ("Creative Cloud", "Adobe Creative Cloud", true, ""), ("AdobeIPCBroker", L.T("Adobe (servicio)"), true, ""),
+        ("GoogleDriveFS", "Google Drive", true, L.T("sincroniza archivos")), ("Dropbox", "Dropbox", true, L.T("sincroniza archivos")),
+        ("Microsoft.Photos", L.T("Fotos"), true, ""), ("Cortana", "Cortana", true, ""), ("olk", "Outlook", true, ""),
+        ("Spotify", "Spotify", false, L.T("por si escuchas música")), ("WhatsApp", "WhatsApp", false, ""), ("Telegram", "Telegram", false, ""),
+        ("msedge", "Microsoft Edge", false, L.T("se cerrarán sus pestañas")), ("chrome", "Google Chrome", false, L.T("se cerrarán sus pestañas")),
+        ("firefox", "Firefox", false, L.T("se cerrarán sus pestañas")), ("brave", "Brave", false, L.T("se cerrarán sus pestañas")), ("opera", "Opera", false, L.T("se cerrarán sus pestañas")),
     };
 
     // Nunca se cierran: el sistema, WinRaptor, lanzadores de juegos, chat de voz, drivers y herramientas de juego.
@@ -103,15 +103,15 @@ public static class GameMode
 
     static readonly (string Name, string Label, string Desc, bool Def)[] Svcs =
     {
-        ("WSearch", "Indexación de búsqueda", "Escanea el disco en segundo plano para la búsqueda de Windows.", true),
-        ("wuauserv", "Windows Update", "Evita que descargue o instale actualizaciones a mitad de partida.", true),
-        ("UsoSvc", "Orquestador de actualizaciones", "Lanza las comprobaciones de Windows Update.", true),
-        ("DoSvc", "Optimización de distribución", "Comparte actualizaciones con otros equipos usando tu conexión.", true),
-        ("BITS", "Transferencia en segundo plano", "Descargas de Windows y de algunas apps.", true),
-        ("SysMain", "SysMain (Superfetch)", "Precarga programas en memoria y usa el disco.", true),
-        ("DiagTrack", "Telemetría", "Envía datos de uso a Microsoft.", true),
-        ("Spooler", "Cola de impresión", "Solo hace falta para imprimir.", true),
-        ("WerSvc", "Informe de errores", "Recoge y envía informes de cuelgues.", true),
+        ("WSearch", L.T("Indexación de búsqueda"), L.T("Escanea el disco en segundo plano para la búsqueda de Windows."), true),
+        ("wuauserv", "Windows Update", L.T("Evita que descargue o instale actualizaciones a mitad de partida."), true),
+        ("UsoSvc", L.T("Orquestador de actualizaciones"), L.T("Lanza las comprobaciones de Windows Update."), true),
+        ("DoSvc", L.T("Optimización de distribución"), L.T("Comparte actualizaciones con otros equipos usando tu conexión."), true),
+        ("BITS", L.T("Transferencia en segundo plano"), L.T("Descargas de Windows y de algunas apps."), true),
+        ("SysMain", "SysMain (Superfetch)", L.T("Precarga programas en memoria y usa el disco."), true),
+        ("DiagTrack", L.T("Telemetría"), L.T("Envía datos de uso a Microsoft."), true),
+        ("Spooler", L.T("Cola de impresión"), L.T("Solo hace falta para imprimir."), true),
+        ("WerSvc", L.T("Informe de errores"), L.T("Recoge y envía informes de cuelgues."), true),
     };
 
     /// <summary>Apps abiertas que se pueden cerrar: las conocidas en segundo plano y las ventanas abiertas (estas sin marcar).</summary>
@@ -135,7 +135,7 @@ public static class GameMode
             string name = g.Key;
             try { var d = g.First().MainModule?.FileVersionInfo.FileDescription; if (!string.IsNullOrWhiteSpace(d)) name = d!; } catch { }
             var all = procs.Where(p => p.ProcessName.Equals(g.Key, StringComparison.OrdinalIgnoreCase)).ToList();
-            result.Add(new GameAppVM { Process = g.Key, Name = name, Note = "ventana abierta", Count = all.Count, MemMb = all.Sum(Mem), IsSelected = false });
+            result.Add(new GameAppVM { Process = g.Key, Name = name, Note = L.T("ventana abierta"), Count = all.Count, MemMb = all.Sum(Mem), IsSelected = false });
         }
         return result.OrderByDescending(a => a.IsSelected).ThenByDescending(a => a.MemMb).ToList();
     }
@@ -168,8 +168,8 @@ public static class GameMode
             var g = m.Groups[1].Value.ToLowerInvariant(); var name = m.Groups[2].Value.Trim();
             if (m.Groups[3].Success && m.Groups[3].Value.Contains('*')) { active = g; activeName = name; }
             var n = name.ToLowerInvariant();
-            int rank = g == "e9a42b02-d5df-448d-aa00-03f14749eb61" || n.Contains("máximo") || n.Contains("maximo") || n.Contains("ultimate") ? 2
-                     : g == "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c" || n.Contains("alto rendimiento") || n.Contains("high performance") ? 1 : 0;
+            int rank = g == "e9a42b02-d5df-448d-aa00-03f14749eb61" || n.Contains("máximo") || n.Contains("maximo") || n.Contains("ultimate") || n.Contains("максимальн") ? 2
+                     : g == "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c" || n.Contains("alto rendimiento") || n.Contains("high performance") || n.Contains("высокая производительность") ? 1 : 0;
             if (rank > bestRank) { bestRank = rank; best = g; bestName = name; }
             if (m.Groups[3].Success && m.Groups[3].Value.Contains('*')) activeRank = rank;
         }
@@ -250,7 +250,7 @@ public static class GameMode
             }
             if (path is not null && a.Background) s.ClosedPaths.Add(path);
             s.ClosedNames.Add(a.Name);
-            step("Cerrada: " + a.Name, true);
+            step(L.T("Cerrada: ") + a.Name, true);
             s.Save();
         }
 
@@ -260,7 +260,7 @@ public static class GameMode
             var (_, outp) = Shell.PowerShell($"Stop-Service -Name '{sv.Name}' -Force -ErrorAction SilentlyContinue; (Get-Service -Name '{sv.Name}').Status", 60_000);
             bool ok = outp.Contains("Stopped");
             if (ok) s.StoppedServices.Add(sv.Name);
-            step("Pausado: " + sv.Label, ok);
+            step(L.T("Pausado: ") + sv.Label, ok);
             s.Save();
         }
 
@@ -273,9 +273,9 @@ public static class GameMode
                 Shell.Run($"powercfg /setactive {best}");
                 s.PrevPowerScheme = active;
                 s.PowerSchemeName = bestName;
-                step("Plan de energía: " + bestName, true);
+                step(L.T("Plan de energía: ") + bestName, true);
             }
-            else step("Plan de energía: ya estaba al máximo", true);
+            else step(L.T("Plan de energía: ya estaba al máximo"), true);
             s.Save();
         }
 
@@ -290,7 +290,7 @@ public static class GameMode
                 s.ToastsChanged = true;
                 k.SetValue("ToastEnabled", 0, RegistryValueKind.DWord);
             }
-            step("Notificaciones silenciadas", true);
+            step(L.T("Notificaciones silenciadas"), true);
             s.Save();
         }
 
@@ -299,14 +299,14 @@ public static class GameMode
         {
             SetTimer(true);
             s.Timer = true;
-            step("Temporizador de alta precisión (0,5 ms)", true);
+            step(L.T("Temporizador de alta precisión (0,5 ms)"), true);
         }
 
         // Memoria (al final, cuando ya se cerró todo)
         if (o.FreeMemory)
         {
             s.FreedMb = PurgeStandby();
-            step($"Memoria en caché liberada ({s.FreedMb:0} MB)", true);
+            step(L.F("Memoria en caché liberada ({0:0} MB)", s.FreedMb), true);
         }
         s.Save();
         return s;
@@ -314,8 +314,8 @@ public static class GameMode
 
     public static void End(GameSession s, Action<string, bool> step)
     {
-        if (s.Timer) { SetTimer(false); step("Temporizador normal", true); }
-        if (s.PrevPowerScheme is not null) { Shell.Run($"powercfg /setactive {s.PrevPowerScheme}"); step("Plan de energía anterior", true); }
+        if (s.Timer) { SetTimer(false); step(L.T("Temporizador normal"), true); }
+        if (s.PrevPowerScheme is not null) { Shell.Run($"powercfg /setactive {s.PrevPowerScheme}"); step(L.T("Plan de energía anterior"), true); }
         if (s.ToastsChanged)
         {
             try
@@ -324,19 +324,19 @@ public static class GameMode
                 if (s.PrevToast is int v) k.SetValue("ToastEnabled", v, RegistryValueKind.DWord); else k.DeleteValue("ToastEnabled", false);
             }
             catch { }
-            step("Notificaciones activadas", true);
+            step(L.T("Notificaciones activadas"), true);
         }
         foreach (var name in s.StoppedServices)
         {
             var (_, outp) = Shell.PowerShell($"Start-Service -Name '{name}' -ErrorAction SilentlyContinue; (Get-Service -Name '{name}').Status", 60_000);
-            step("Reanudado: " + name, outp.Contains("Running") || outp.Contains("StartPending"));
+            step(L.T("Reanudado: ") + name, outp.Contains("Running") || outp.Contains("StartPending"));
         }
         if (s.Reopen)
             foreach (var path in s.ClosedPaths.Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 // A través del Explorador, para que se abran como usuario normal y no como administrador.
-                try { System.Diagnostics.Process.Start(new ProcessStartInfo("explorer.exe", $"\"{path}\"") { UseShellExecute = false }); step("Abierta de nuevo: " + Path.GetFileNameWithoutExtension(path), true); }
-                catch { step("No se pudo abrir: " + Path.GetFileNameWithoutExtension(path), false); }
+                try { System.Diagnostics.Process.Start(new ProcessStartInfo("explorer.exe", $"\"{path}\"") { UseShellExecute = false }); step(L.T("Abierta de nuevo: ") + Path.GetFileNameWithoutExtension(path), true); }
+                catch { step(L.T("No se pudo abrir: ") + Path.GetFileNameWithoutExtension(path), false); }
             }
         GameSession.Clear();
     }

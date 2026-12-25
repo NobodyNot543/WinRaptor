@@ -15,91 +15,91 @@ public static class Diagnostics
     public static List<DiagResult> Run()
     {
         var r = new List<DiagResult>();
-        Safe(r, "Disco del sistema", () =>
+        Safe(r, L.T("Disco del sistema"), () =>
         {
             var d = new DriveInfo(Path.GetPathRoot(Environment.SystemDirectory)!);
             double freePct = (double)d.AvailableFreeSpace / d.TotalSize * 100, freeGb = d.AvailableFreeSpace / 1073741824.0;
             return freePct < 8
-                ? new(Severity.Bad, "Disco del sistema casi lleno", $"Solo quedan {freeGb:0.0} GB libres ({freePct:0} %).", "Usa «Limpiar temporales», vacía la papelera o desinstala programas. Windows necesita al menos un 10 % libre.")
+                ? new(Severity.Bad, L.T("Disco del sistema casi lleno"), L.F("Solo quedan {0:0.0} GB libres ({1:0} %).", freeGb, freePct), L.T("Usa «Limpiar temporales», vacía la papelera o desinstala programas. Windows necesita al menos un 10 % libre."))
                 : freePct < 15
-                    ? new(Severity.Warn, "Poco espacio en el disco del sistema", $"{freeGb:0} GB libres ({freePct:0} %).", "Conviene liberar espacio antes de la próxima actualización grande de Windows.")
-                    : new(Severity.Ok, "Espacio en disco correcto", $"{freeGb:0} GB libres ({freePct:0} %).");
+                    ? new(Severity.Warn, L.T("Poco espacio en el disco del sistema"), L.F("{0:0} GB libres ({1:0} %).", freeGb, freePct), L.T("Conviene liberar espacio antes de la próxima actualización grande de Windows."))
+                    : new(Severity.Ok, L.T("Espacio en disco correcto"), L.F("{0:0} GB libres ({1:0} %).", freeGb, freePct));
         });
 
-        Safe(r, "Memoria", () =>
+        Safe(r, L.T("Memoria"), () =>
         {
             var i = SystemTools.SystemInfo();
             return i.RamPct >= 90
-                ? new(Severity.Bad, "Memoria casi agotada", $"{i.Ram} en uso ({i.RamPct:0} %).", "Cierra programas, revisa los programas de inicio o amplía la RAM.")
+                ? new(Severity.Bad, L.T("Memoria casi agotada"), L.F("{0} en uso ({1:0} %).", i.Ram, i.RamPct), L.T("Cierra programas, revisa los programas de inicio o amplía la RAM."))
                 : i.RamPct >= 80
-                    ? new(Severity.Warn, "Uso de memoria alto", $"{i.Ram} en uso ({i.RamPct:0} %).", "Revisa qué programas consumen más en el Administrador de tareas.")
-                    : new(Severity.Ok, "Uso de memoria normal", $"{i.Ram} en uso ({i.RamPct:0} %).");
+                    ? new(Severity.Warn, L.T("Uso de memoria alto"), L.F("{0} en uso ({1:0} %).", i.Ram, i.RamPct), L.T("Revisa qué programas consumen más en el Administrador de tareas."))
+                    : new(Severity.Ok, L.T("Uso de memoria normal"), L.F("{0} en uso ({1:0} %).", i.Ram, i.RamPct));
         });
 
-        Safe(r, "Tiempo encendido", () =>
+        Safe(r, L.T("Tiempo encendido"), () =>
         {
             var up = TimeSpan.FromMilliseconds(Environment.TickCount64);
             return up.TotalDays >= 7
-                ? new(Severity.Warn, "Muchos días sin reiniciar", $"El equipo lleva {(int)up.TotalDays} días encendido.", "Reiniciar libera memoria y termina de instalar actualizaciones. Con el inicio rápido activo, «Apagar» no cuenta como reinicio.")
-                : new(Severity.Ok, "Reiniciado recientemente", $"Encendido desde hace {(int)up.TotalDays} d {up.Hours} h.");
+                ? new(Severity.Warn, L.T("Muchos días sin reiniciar"), L.F("El equipo lleva {0} días encendido.", (int)up.TotalDays), L.T("Reiniciar libera memoria y termina de instalar actualizaciones. Con el inicio rápido activo, «Apagar» no cuenta como reinicio."))
+                : new(Severity.Ok, L.T("Reiniciado recientemente"), L.F("Encendido desde hace {0} d {1} h.", (int)up.TotalDays, up.Hours));
         });
 
-        Safe(r, "Reinicio pendiente", () =>
+        Safe(r, L.T("Reinicio pendiente"), () =>
         {
             using var lm = Reg.Base("HKLM");
             bool pending = lm.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired") is not null
                         || lm.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending") is not null;
             return pending
-                ? new(Severity.Warn, "Hay un reinicio pendiente", "Windows Update o una instalación necesitan reiniciar para terminar.", "Reinicia cuando puedas.")
-                : new(Severity.Ok, "Sin reinicios pendientes", "No hay actualizaciones esperando a reiniciar.");
+                ? new(Severity.Warn, L.T("Hay un reinicio pendiente"), L.T("Windows Update o una instalación necesitan reiniciar para terminar."), L.T("Reinicia cuando puedas."))
+                : new(Severity.Ok, L.T("Sin reinicios pendientes"), L.T("No hay actualizaciones esperando a reiniciar."));
         });
 
-        Safe(r, "Apagados inesperados", () =>
+        Safe(r, L.T("Apagados inesperados"), () =>
         {
             var (_, o) = Shell.PowerShell("try { @(Get-WinEvent -FilterHashtable @{LogName='System'; Id=41; StartTime=(Get-Date).AddDays(-30)} -ErrorAction Stop).Count } catch { 0 }");
             int n = int.TryParse(o.Trim().Split('\n').LastOrDefault()?.Trim(), out var c) ? c : 0;
             return n >= 3
-                ? new(Severity.Bad, "Apagados o reinicios inesperados", $"{n} apagados bruscos en los últimos 30 días (evento Kernel-Power 41).", "Suele deberse a la fuente de alimentación, temperatura, overclock inestable o drivers. Revisa también las pantallas azules.")
+                ? new(Severity.Bad, L.T("Apagados o reinicios inesperados"), L.F("{0} apagados bruscos en los últimos 30 días (evento Kernel-Power 41).", n), L.T("Suele deberse a la fuente de alimentación, temperatura, overclock inestable o drivers. Revisa también las pantallas azules."))
                 : n > 0
-                    ? new(Severity.Warn, "Algún apagado inesperado", $"{n} en los últimos 30 días.", "Si no fue un corte de luz o un apagado forzado tuyo, vigílalo.")
-                    : new(Severity.Ok, "Sin apagados inesperados", "Ninguno en los últimos 30 días.");
+                    ? new(Severity.Warn, L.T("Algún apagado inesperado"), L.F("{0} en los últimos 30 días.", n), L.T("Si no fue un corte de luz o un apagado forzado tuyo, vigílalo."))
+                    : new(Severity.Ok, L.T("Sin apagados inesperados"), L.T("Ninguno en los últimos 30 días."));
         });
 
-        Safe(r, "Salud de los discos", () =>
+        Safe(r, L.T("Salud de los discos"), () =>
         {
             var (_, o) = Shell.PowerShell("Get-PhysicalDisk | ForEach-Object { \"$($_.FriendlyName)|$($_.HealthStatus)|$($_.MediaType)\" }");
             var disks = o.Split('\n').Select(l => l.Trim().Split('|')).Where(p => p.Length == 3).ToList();
-            if (disks.Count == 0) return new(Severity.Info, "Salud de los discos", "No se pudo leer el estado SMART.");
+            if (disks.Count == 0) return new(Severity.Info, L.T("Salud de los discos"), L.T("No se pudo leer el estado SMART."));
             var bad = disks.Where(p => !p[1].Equals("Healthy", StringComparison.OrdinalIgnoreCase)).ToList();
-            var list = string.Join(" · ", disks.Select(p => $"{p[0]} ({p[2]}): {(p[1] == "Healthy" ? "bien" : p[1])}"));
+            var list = string.Join(" · ", disks.Select(p => $"{p[0]} ({p[2]}): {(p[1] == "Healthy" ? L.T("bien") : p[1])}"));
             return bad.Count > 0
-                ? new(Severity.Bad, "Un disco informa de problemas", list, "Haz copia de seguridad cuanto antes y comprueba el disco con la herramienta del fabricante.")
-                : new(Severity.Ok, "Discos en buen estado", list);
+                ? new(Severity.Bad, L.T("Un disco informa de problemas"), list, L.T("Haz copia de seguridad cuanto antes y comprueba el disco con la herramienta del fabricante."))
+                : new(Severity.Ok, L.T("Discos en buen estado"), list);
         });
 
-        Safe(r, "Controladores de red", () =>
+        Safe(r, L.T("Controladores de red"), () =>
         {
             var (_, o) = Shell.PowerShell(
                 "Get-CimInstance Win32_PnPSignedDriver -Filter \"DeviceClass='NET'\" | Where-Object { $_.DriverDate -and $_.DeviceName -notmatch 'WAN Miniport|Virtual|Bluetooth|Microsoft|Hyper-V|TAP|Loopback' } | " +
                 "ForEach-Object { \"$($_.DeviceName)|$($_.DriverDate.ToString('yyyy-MM-dd'))\" }");
             var nics = o.Split('\n').Select(l => l.Trim().Split('|')).Where(p => p.Length == 2 && DateTime.TryParse(p[1], out _))
                         .Select(p => (name: p[0], date: DateTime.Parse(p[1]))).ToList();
-            if (nics.Count == 0) return new(Severity.Info, "Controladores de red", "No se encontraron adaptadores físicos.");
+            if (nics.Count == 0) return new(Severity.Info, L.T("Controladores de red"), L.T("No se encontraron adaptadores físicos."));
             var old = nics.Where(n => n.date < DateTime.Now.AddYears(-3)).ToList();
             return old.Count > 0
-                ? new(Severity.Warn, "Controlador de red muy antiguo", string.Join(" · ", old.Select(n => $"{n.name}: {n.date:yyyy}")), "Descarga el driver más reciente de la web del fabricante de la placa o del adaptador.")
-                : new(Severity.Ok, "Controladores de red al día", string.Join(" · ", nics.Select(n => $"{n.name}: {n.date:yyyy}")));
+                ? new(Severity.Warn, L.T("Controlador de red muy antiguo"), string.Join(" · ", old.Select(n => $"{n.name}: {n.date:yyyy}")), L.T("Descarga el driver más reciente de la web del fabricante de la placa o del adaptador."))
+                : new(Severity.Ok, L.T("Controladores de red al día"), string.Join(" · ", nics.Select(n => $"{n.name}: {n.date:yyyy}")));
         });
 
-        Safe(r, "Programas de inicio", () =>
+        Safe(r, L.T("Programas de inicio"), () =>
         {
             int n = Startup.List().Count(e => e.Enabled);
             return n > 12
-                ? new(Severity.Warn, "Muchos programas al iniciar", $"{n} programas arrancan con Windows.", "Desactiva los que no necesites en «Programas de inicio».")
-                : new(Severity.Ok, "Programas de inicio razonables", $"{n} programas arrancan con Windows.");
+                ? new(Severity.Warn, L.T("Muchos programas al iniciar"), L.F("{0} programas arrancan con Windows.", n), L.T("Desactiva los que no necesites en «Programas de inicio»."))
+                : new(Severity.Ok, L.T("Programas de inicio razonables"), L.F("{0} programas arrancan con Windows.", n));
         });
 
-        Safe(r, "Archivos temporales", () =>
+        Safe(r, L.T("Archivos temporales"), () =>
         {
             long size = 0;
             var opts = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
@@ -107,28 +107,28 @@ public static class Diagnostics
                 foreach (var f in Directory.EnumerateFiles(d, "*", opts)) { try { size += new FileInfo(f).Length; } catch { } }
             double mb = size / 1048576.0;
             return mb > 2048
-                ? new(Severity.Warn, "Muchos archivos temporales", $"{mb / 1024:0.0} GB en carpetas temporales.", "Usa «Limpiar temporales» en Herramientas.")
-                : new(Severity.Ok, "Temporales bajo control", $"{mb:0} MB en carpetas temporales.");
+                ? new(Severity.Warn, L.T("Muchos archivos temporales"), L.F("{0:0.0} GB en carpetas temporales.", mb / 1024), L.T("Usa «Limpiar temporales» en Herramientas."))
+                : new(Severity.Ok, L.T("Temporales bajo control"), L.F("{0:0} MB en carpetas temporales.", mb));
         });
 
-        Safe(r, "Plan de energía", () =>
+        Safe(r, L.T("Plan de energía"), () =>
         {
             var (_, o) = Shell.Run("powercfg /getactivescheme");
             var m = Regex.Match(o, @"\((.+)\)");
             var name = m.Success ? m.Groups[1].Value : o.Trim();
             bool saver = o.Contains("a1841308-3541-4fab-bc81-f71556f20b4a", StringComparison.OrdinalIgnoreCase);
             return saver
-                ? new(Severity.Warn, "Plan «Economizador» activo", name, "Limita mucho la CPU. Cambia a Equilibrado o Alto rendimiento en «CPU y energía».")
-                : new(Severity.Ok, "Plan de energía activo", name);
+                ? new(Severity.Warn, L.T("Plan «Economizador» activo"), name, L.T("Limita mucho la CPU. Cambia a Equilibrado o Alto rendimiento en «CPU y energía»."))
+                : new(Severity.Ok, L.T("Plan de energía activo"), name);
         });
 
-        Safe(r, "Firewall", () =>
+        Safe(r, L.T("Firewall"), () =>
         {
             var (_, o) = Shell.PowerShell("(Get-NetFirewallProfile | Where-Object { -not $_.Enabled }).Name -join ', '");
             var off = o.Trim();
             return off.Length > 0
-                ? new(Severity.Bad, "Firewall desactivado", $"Perfiles sin firewall: {off}.", "Actívalo con «Asegurar el firewall activo» en Seguridad.")
-                : new(Severity.Ok, "Firewall activo", "Todos los perfiles de red están protegidos.");
+                ? new(Severity.Bad, L.T("Firewall desactivado"), L.F("Perfiles sin firewall: {0}.", off), L.T("Actívalo con «Asegurar el firewall activo» en Seguridad."))
+                : new(Severity.Ok, L.T("Firewall activo"), L.T("Todos los perfiles de red están protegidos."));
         });
 
         return r.OrderByDescending(x => x.Level).ToList();
@@ -137,7 +137,7 @@ public static class Diagnostics
     static void Safe(List<DiagResult> r, string what, Func<DiagResult> f)
     {
         try { r.Add(f()); }
-        catch (Exception ex) { r.Add(new(Severity.Info, what, "No se pudo comprobar: " + ex.Message)); }
+        catch (Exception ex) { r.Add(new(Severity.Info, what, L.T("No se pudo comprobar: ") + ex.Message)); }
     }
 }
 
@@ -181,11 +181,11 @@ public static class Startup
                 list.Add(Make(Path.GetFileName(f), f, location, hive, "StartupFolder"));
         }
 
-        FromRun("HKCU", @"Software\Microsoft\Windows\CurrentVersion\Run", "Run", "Usuario");
-        FromRun("HKLM", @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "Run", "Todos los usuarios");
-        FromRun("HKLM", @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run", "Run32", "Todos los usuarios (32 bits)");
-        FromFolder(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "HKCU", "Carpeta Inicio");
-        FromFolder(Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), "HKLM", "Carpeta Inicio común");
+        FromRun("HKCU", @"Software\Microsoft\Windows\CurrentVersion\Run", "Run", L.T("Usuario"));
+        FromRun("HKLM", @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "Run", L.T("Todos los usuarios"));
+        FromRun("HKLM", @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run", "Run32", L.T("Todos los usuarios (32 bits)"));
+        FromFolder(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "HKCU", L.T("Carpeta Inicio"));
+        FromFolder(Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), "HKLM", L.T("Carpeta Inicio común"));
         return list.OrderBy(e => e.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
 
@@ -210,7 +210,7 @@ public static class Startup
         using var b = Reg.Base(e.ApprovedHive);
         using var k = b.CreateSubKey(e.ApprovedKey, true)!;
         k.SetValue(e.Name, data, RegistryValueKind.Binary);
-        Log.Write($"Inicio: {(enabled ? "habilitado" : "deshabilitado")} {e.Name}");
+        Log.Write(L.F("Inicio: {0} {1}", enabled ? L.T("habilitado") : L.T("deshabilitado"), e.Name));
     }
 }
 
@@ -263,12 +263,12 @@ public static class Winget
 
     public static string Upgrade(UpgradeItem item)
     {
-        if (!SafeId.IsMatch(item.Id)) return $"Identificador no válido: {item.Id}";
+        if (!SafeId.IsMatch(item.Id)) return L.F("Identificador no válido: {0}", item.Id);
         var (code, output) = Shell.Run(
             $"winget upgrade --id \"{item.Id}\" --exact --silent --accept-source-agreements --accept-package-agreements --disable-interactivity",
             1_800_000);
         var tail = output.Split('\n').Select(l => l.Trim()).LastOrDefault(l => l.Length > 0) ?? "";
-        return code == 0 ? $"Actualizado: {item.Name}" : $"No se pudo actualizar {item.Name} (código {code}). {tail}";
+        return code == 0 ? L.F("Actualizado: {0}", item.Name) : L.F("No se pudo actualizar {0} (código {1}). {2}", item.Name, code, tail);
     }
 }
 
@@ -279,7 +279,7 @@ public sealed class UserProfile
     public string Name { get; set; } = "";
     public List<string> Tweaks { get; set; } = new();
     public DateTime Created { get; set; } = DateTime.Now;
-    public string Summary => $"{Tweaks.Count} ajustes · creado el {Created:d}";
+    public string Summary => L.F("{0} ajustes · creado el {1:d}", Tweaks.Count, Created);
 }
 
 public static class Profiles
@@ -350,19 +350,19 @@ public static class Shortcuts
 {
     public static readonly (string Glyph, string Title, string Desc, string Target)[] All =
     {
-        ("", "Configuración de sonido", "Elige la salida, ajusta el volumen y abre el mezclador de volumen.", "ms-settings:sound"),
-        ("", "Micrófono", "Elige el dispositivo de entrada y ajusta el volumen y la prueba del micrófono.", "ms-settings:sound"),
-        ("", "Permisos del micrófono", "Controla qué aplicaciones pueden usar el micrófono.", "ms-settings:privacy-microphone"),
-        ("", "Permisos de cámara", "Controla qué aplicaciones pueden usar la cámara.", "ms-settings:privacy-webcam"),
-        ("", "Dispositivos de audio", "Abre los dispositivos conectados para revisar drivers y estado.", "devmgmt.msc"),
-        ("", "Configuración de gráficos", "Preferencias de GPU por aplicación y HAGS.", "ms-settings:display-advancedgraphics"),
-        ("", "Panel de control de NVIDIA", "Ajustes del driver de NVIDIA (si está instalado).", @"shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel"),
-        ("", "AMD Software", "Centro de control de Radeon (si está instalado).", @"shell:AppsFolder\AdvancedMicroDevicesInc-2.AMDRadeonSoftware_0a9w5gt2pkcy4!App"),
-        ("", "Opciones de rendimiento", "Efectos visuales y memoria virtual de Windows.", "SystemPropertiesPerformance.exe"),
-        ("", "Opciones de energía", "Planes de energía y configuración avanzada.", "powercfg.cpl"),
-        ("", "Administrador de dispositivos", "Drivers y hardware del equipo.", "devmgmt.msc"),
-        ("", "Monitor de recursos", "CPU, disco, red y memoria por proceso en detalle.", "resmon.exe"),
-        ("", "Monitor de confiabilidad", "Historial de fallos y errores del sistema.", "perfmon.exe /rel"),
+        ("", L.T("Configuración de sonido"), L.T("Elige la salida, ajusta el volumen y abre el mezclador de volumen."), "ms-settings:sound"),
+        ("", L.T("Micrófono"), L.T("Elige el dispositivo de entrada y ajusta el volumen y la prueba del micrófono."), "ms-settings:sound"),
+        ("", L.T("Permisos del micrófono"), L.T("Controla qué aplicaciones pueden usar el micrófono."), "ms-settings:privacy-microphone"),
+        ("", L.T("Permisos de cámara"), L.T("Controla qué aplicaciones pueden usar la cámara."), "ms-settings:privacy-webcam"),
+        ("", L.T("Dispositivos de audio"), L.T("Abre los dispositivos conectados para revisar drivers y estado."), "devmgmt.msc"),
+        ("", L.T("Configuración de gráficos"), L.T("Preferencias de GPU por aplicación y HAGS."), "ms-settings:display-advancedgraphics"),
+        ("", L.T("Panel de control de NVIDIA"), L.T("Ajustes del driver de NVIDIA (si está instalado)."), @"shell:AppsFolder\NVIDIACorp.NVIDIAControlPanel_56jybvy8sckqj!NVIDIACorp.NVIDIAControlPanel"),
+        ("", "AMD Software", L.T("Centro de control de Radeon (si está instalado)."), @"shell:AppsFolder\AdvancedMicroDevicesInc-2.AMDRadeonSoftware_0a9w5gt2pkcy4!App"),
+        ("", L.T("Opciones de rendimiento"), L.T("Efectos visuales y memoria virtual de Windows."), "SystemPropertiesPerformance.exe"),
+        ("", L.T("Opciones de energía"), L.T("Planes de energía y configuración avanzada."), "powercfg.cpl"),
+        ("", L.T("Administrador de dispositivos"), L.T("Drivers y hardware del equipo."), "devmgmt.msc"),
+        ("", L.T("Monitor de recursos"), L.T("CPU, disco, red y memoria por proceso en detalle."), "resmon.exe"),
+        ("", L.T("Monitor de confiabilidad"), L.T("Historial de fallos y errores del sistema."), "perfmon.exe /rel"),
     };
 
     public static void Open(string target)
@@ -377,6 +377,6 @@ public static class Shortcuts
         }
         psi.UseShellExecute = true;
         System.Diagnostics.Process.Start(psi);
-        Log.Write("Abierto: " + target);
+        Log.Write(L.T("Abierto: ") + target);
     }
 }

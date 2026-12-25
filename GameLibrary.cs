@@ -129,11 +129,11 @@ public sealed class GameCardVM
     static string Ago(DateTime d)
     {
         var t = DateTime.Now - d;
-        if (t.TotalHours < 1) return "Jugado hace un momento";
-        if (t.TotalDays < 1) return $"Jugado hace {(int)t.TotalHours} h";
-        if (t.TotalDays < 2) return "Jugado ayer";
-        if (t.TotalDays < 60) return $"Jugado hace {(int)t.TotalDays} días";
-        return $"Jugado el {d:dd/MM/yyyy}";
+        if (t.TotalHours < 1) return L.T("Jugado hace un momento");
+        if (t.TotalDays < 1) return L.F("Jugado hace {0} h", (int)t.TotalHours);
+        if (t.TotalDays < 2) return L.T("Jugado ayer");
+        if (t.TotalDays < 60) return L.F("Jugado hace {0} días", (int)t.TotalDays);
+        return L.F("Jugado el {0:dd/MM/yyyy}", d);
     }
 }
 
@@ -169,11 +169,11 @@ public static class GameLibrary
     public static List<GameEntry> Scan()
     {
         var list = new List<GameEntry>();
-        try { list.AddRange(Steam()); } catch (Exception ex) { Log.Write("Biblioteca Steam: " + ex.Message); }
-        try { list.AddRange(Epic()); } catch (Exception ex) { Log.Write("Biblioteca Epic: " + ex.Message); }
-        try { list.AddRange(StoreGames()); } catch (Exception ex) { Log.Write("Juegos de la Store: " + ex.Message); }
+        try { list.AddRange(Steam()); } catch (Exception ex) { Log.Write(L.T("Biblioteca Steam: ") + ex.Message); }
+        try { list.AddRange(Epic()); } catch (Exception ex) { Log.Write(L.T("Biblioteca Epic: ") + ex.Message); }
+        try { list.AddRange(StoreGames()); } catch (Exception ex) { Log.Write(L.T("Juegos de la Store: ") + ex.Message); }
         foreach (var c in LoadStore().Custom.Where(c => File.Exists(c.Exe)))
-            list.Add(new GameEntry { Id = "custom:" + c.Exe, Title = c.Title, Source = "Añadido por ti", Launch = c.Exe, Icon = c.Exe, Custom = true });
+            list.Add(new GameEntry { Id = "custom:" + c.Exe, Title = c.Title, Source = L.T("Añadido por ti"), Launch = c.Exe, Icon = c.Exe, Custom = true });
         return list.GroupBy(g => g.Id).Select(g => g.First())
                    .OrderByDescending(g => g.LastPlayed ?? DateTime.MinValue).ThenBy(g => g.Title).ToList();
     }

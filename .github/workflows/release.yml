@@ -53,6 +53,7 @@ jobs:
           dotnet publish WinPulse.csproj -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
           -p:DebugType=none -p:Version=${{ steps.ver.outputs.version }}
+          -p:UpdateRepository=${{ github.repository }}
           -o out
 
       - name: Crear la Release

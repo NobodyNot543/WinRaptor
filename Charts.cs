@@ -115,15 +115,15 @@ public class LineChart : FrameworkElement
         _pts.Clear();
         if (v.Count < 2)
         {
-            var t = Ink.Fmt(this, "Recogiendo datos…", 11, Ink.Muted);
+            var t = Ink.Fmt(this, L.T("Recogiendo datos…"), 11, Ink.Muted);
             dc.DrawText(t, new Point(plot.Left + (plot.Width - t.Width) / 2, plot.Top + (plot.Height - t.Height) / 2));
             return;
         }
         if (Compact)
         {
-            var a = Ink.Fmt(this, Capacity > 0 ? $"hace {v.Count - 1} s" : "inicio", 9, Ink.Muted);
+            var a = Ink.Fmt(this, Capacity > 0 ? L.F("hace {0} s", v.Count - 1) : L.T("inicio"), 9, Ink.Muted);
             dc.DrawText(a, new Point(plot.Left, plot.Bottom + 3));
-            var b = Ink.Fmt(this, "ahora", 9, Ink.Muted);
+            var b = Ink.Fmt(this, L.T("ahora"), 9, Ink.Muted);
             dc.DrawText(b, new Point(plot.Right - b.Width, plot.Bottom + 3));
         }
 
@@ -160,7 +160,7 @@ public class LineChart : FrameworkElement
             dc.DrawLine(Ink.P(Ink.Amber, 1.2, 4, 4), new Point(plot.Left, ty), new Point(plot.Right, ty));
             if (!Compact)
             {
-                var t = Ink.Fmt(this, "límite " + F(Threshold), 10, Ink.Amber, true);
+                var t = Ink.Fmt(this, L.T("límite ") + F(Threshold), 10, Ink.Amber, true);
                 var r = new Rect(plot.Left + 6, ty - t.Height - 5, t.Width + 10, t.Height + 2);
                 dc.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(220, 20, 24, 33)), null, r, 4, 4);
                 dc.DrawText(t, new Point(r.Left + 5, r.Top + 1));
@@ -190,7 +190,7 @@ public class LineChart : FrameworkElement
             var mp = _pts[mi];
             dc.DrawEllipse(new SolidColorBrush(Ink.A(ColorA, 60)), null, mp, 8, 8);
             dc.DrawEllipse(Brushes.White, new Pen(new SolidColorBrush(ColorA), 2), mp, 3.5, 3.5);
-            var t = Ink.Fmt(this, "máx " + F(v[mi]), 10, Ink.Text, true);
+            var t = Ink.Fmt(this, L.T("máx ") + F(v[mi]), 10, Ink.Text, true);
             double tx = Math.Clamp(mp.X - t.Width / 2, plot.Left, plot.Right - t.Width);
             double ty = mp.Y - t.Height - 10 < 0 ? mp.Y + 10 : mp.Y - t.Height - 10;
             dc.DrawText(t, new Point(tx, ty));
@@ -207,9 +207,9 @@ public class LineChart : FrameworkElement
         }
         if (!Compact)
         {
-            var a = Ink.Fmt(this, "inicio", 10, Ink.Muted);
+            var a = Ink.Fmt(this, L.T("inicio"), 10, Ink.Muted);
             dc.DrawText(a, new Point(plot.Left, plot.Bottom + 6));
-            var b = Ink.Fmt(this, $"{v.Count} muestras", 10, Ink.Muted);
+            var b = Ink.Fmt(this, L.F("{0} muestras", v.Count), 10, Ink.Muted);
             dc.DrawText(b, new Point(plot.Right - b.Width, plot.Bottom + 6));
         }
 
@@ -222,7 +222,7 @@ public class LineChart : FrameworkElement
             dc.DrawEllipse(Brushes.White, new Pen(new SolidColorBrush(ColorB), 2), p, 4, 4);
 
             var t1 = Ink.Fmt(this, F(v[_hover]), 13, Ink.Text, true);
-            var t2 = Ink.Fmt(this, Capacity > 0 ? $"hace {v.Count - 1 - _hover} s" : $"muestra {_hover + 1}", 10, Ink.Sub);
+            var t2 = Ink.Fmt(this, Capacity > 0 ? L.F("hace {0} s", v.Count - 1 - _hover) : L.F("muestra {0}", _hover + 1), 10, Ink.Sub);
             double bw = Math.Max(t1.Width, t2.Width) + 20, bh = t1.Height + t2.Height + 12;
             double bx = p.X + 14 + bw > W ? p.X - 14 - bw : p.X + 14;
             double by = Math.Clamp(p.Y - bh / 2, 0, Math.Max(0, H - bh));

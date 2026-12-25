@@ -9,13 +9,19 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>WinRaptor</AssemblyName>
     <RootNamespace>WinPulse</RootNamespace>
-    <Version>2.7.0</Version>
+    <Version>2.8.0</Version>
     <Product>WinRaptor Optimizer</Product>
     <AssemblyTitle>WinRaptor Optimizer</AssemblyTitle>
     <Company>WinRaptor</Company>
     <Description>WinRaptor Optimizer</Description>
     <ApplicationIcon>WinRaptor.ico</ApplicationIcon>
+    <!-- Repositorio del que la app descarga sus actualizaciones. La Action de publicación pone el suyo. -->
+    <UpdateRepository Condition="'$(UpdateRepository)' == ''">NobodyNot543/WinRaptor</UpdateRepository>
   </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="UpdateRepository" Value="$(UpdateRepository)" />
+  </ItemGroup>
 
   <ItemGroup>
     <Resource Include="WinRaptor.ico" />
@@ -30,6 +36,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="tweaks.json" LogicalName="WinPulse.tweaks.json" />
+    <EmbeddedResource Include="Lang\*.json" LogicalName="WinPulse.Lang.%(Filename).json" />
   </ItemGroup>
 
 </Project>

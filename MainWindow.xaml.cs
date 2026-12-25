@@ -13,30 +13,30 @@ public partial class MainWindow : Window
 {
     static readonly (string Key, string Name, string Glyph, string Hint)[] Sections =
     {
-        ("inicio", "Inicio", "\uE80F", "Estado del equipo y perfiles recomendados."),
-        ("consejos", "Consejos", "\uE82F", "Qué conviene hacer para que tu PC vaya siempre lo mejor posible, según tus diagnósticos y análisis."),
-        ("juego", "Modo juego", "\uE7FC", "Deja tu PC listo para jugar: cierra lo que sobra, pausa tareas de fondo y lo restaura todo al terminar."),
-        ("sistema", "Sistema", "\uE770", "Arranque, actualizaciones y comportamiento general de Windows."),
-        ("rendimiento", "Rendimiento", "\uEC4A", "Juegos, gráficos y prioridad de los programas en primer plano."),
-        ("graficos", "Gráficos", "\uE7F4", "Tus pantallas, la frecuencia (Hz), la tarjeta gráfica y los ajustes de imagen para juegos."),
-        ("cpu", "CPU y energía", "\uE945", "Plan de energía y ahorro de los componentes con el equipo enchufado."),
-        ("red", "Red y latencia", "\uE701", "Ajustes de TCP/IP y respuesta del ratón."),
-        ("servicios", "Servicios", "\uE713", "Servicios que puedes desactivar. Al deshacer vuelven a su modo de inicio original."),
-        ("privacidad", "Privacidad", "\uE72E", "Telemetría, publicidad, IA integrada y permisos de las apps."),
-        ("personalizacion", "Personalización", "\uE771", "Aspecto del Explorador, la barra de tareas y el menú Inicio."),
-        ("seguridad", "Seguridad", "\uEA18", "Ajustes que refuerzan la protección del equipo."),
-        ("reparacion", "Reparación", "\uE7BA", "Desbloquea herramientas de Windows que un virus o una política hayan deshabilitado."),
-        ("historial", "Historial de cambios", "", "Cada cambio guarda un punto. Un clic en «Volver aquí» deja el equipo como estaba en ese momento."),
-        ("antesdespues", "Antes y después", "\uE8AB", "Compara tu equipo antes de WinRaptor con cómo está ahora: ajustes, programas de inicio, arranque y mediciones."),
-        ("diagnostico", "Diagnóstico", "\uE9D9", "Revisa el estado del equipo y te dice qué conviene arreglar."),
-        ("pantalla", "Problemas de pantalla", "", "Averigua por qué la pantalla se va a negro un instante o parpadea: driver de la gráfica, escritorio de Windows o la señal del cable y el monitor."),
-        ("arranque", "Programas de inicio", "\uE7E8", "Elige qué programas arrancan con Windows. Igual que el Administrador de tareas: no se borra nada."),
-        ("programas", "Actualizar programas", "\uE896", "Programas instalados con una versión nueva disponible en winget."),
-        ("drivers", "Drivers", "\uE772", "Comprueba tus drivers e instala los nuevos oficiales de Windows Update en un clic."),
-        ("sonido", "Sonido y micrófono", "\uE767", "Accesos rápidos a sonido, micrófono y permisos de privacidad de Windows."),
-        ("apps", "Quitar apps de Microsoft", "\uE71D", "Desinstala las apps de Microsoft y de serie que no usas. La Microsoft Store y todo lo necesario están protegidos."),
-        ("herramientas", "Herramientas", "\uE90F", "Mantenimiento puntual y accesos rápidos a la configuración de Windows."),
-        ("registro", "Actividad", "\uE81C", "Todo lo que WinRaptor ha hecho en esta sesión."),
+        ("inicio", L.T("Inicio"), "\uE80F", L.T("Estado del equipo y perfiles recomendados.")),
+        ("consejos", L.T("Consejos"), "\uE82F", L.T("Qué conviene hacer para que tu PC vaya siempre lo mejor posible, según tus diagnósticos y análisis.")),
+        ("juego", L.T("Modo juego"), "\uE7FC", L.T("Deja tu PC listo para jugar: cierra lo que sobra, pausa tareas de fondo y lo restaura todo al terminar.")),
+        ("sistema", L.T("Sistema"), "\uE770", L.T("Arranque, actualizaciones y comportamiento general de Windows.")),
+        ("rendimiento", L.T("Rendimiento"), "\uEC4A", L.T("Juegos, gráficos y prioridad de los programas en primer plano.")),
+        ("graficos", L.T("Gráficos"), "\uE7F4", L.T("Tus pantallas, la frecuencia (Hz), la tarjeta gráfica y los ajustes de imagen para juegos.")),
+        ("cpu", L.T("CPU y energía"), "\uE945", L.T("Plan de energía y ahorro de los componentes con el equipo enchufado.")),
+        ("red", L.T("Red y latencia"), "\uE701", L.T("Ajustes de TCP/IP y respuesta del ratón.")),
+        ("servicios", L.T("Servicios"), "\uE713", L.T("Servicios que puedes desactivar. Al deshacer vuelven a su modo de inicio original.")),
+        ("privacidad", L.T("Privacidad"), "\uE72E", L.T("Telemetría, publicidad, IA integrada y permisos de las apps.")),
+        ("personalizacion", L.T("Personalización"), "\uE771", L.T("Aspecto del Explorador, la barra de tareas y el menú Inicio.")),
+        ("seguridad", L.T("Seguridad"), "\uEA18", L.T("Ajustes que refuerzan la protección del equipo.")),
+        ("reparacion", L.T("Reparación"), "\uE7BA", L.T("Desbloquea herramientas de Windows que un virus o una política hayan deshabilitado.")),
+        ("historial", L.T("Historial de cambios"), "", L.T("Cada cambio guarda un punto. Un clic en «Volver aquí» deja el equipo como estaba en ese momento.")),
+        ("antesdespues", L.T("Antes y después"), "\uE8AB", L.T("Compara tu equipo antes de WinRaptor con cómo está ahora: ajustes, programas de inicio, arranque y mediciones.")),
+        ("diagnostico", L.T("Diagnóstico"), "\uE9D9", L.T("Revisa el estado del equipo y te dice qué conviene arreglar.")),
+        ("pantalla", L.T("Problemas de pantalla"), "", L.T("Averigua por qué la pantalla se va a negro un instante o parpadea: driver de la gráfica, escritorio de Windows o la señal del cable y el monitor.")),
+        ("arranque", L.T("Programas de inicio"), "\uE7E8", L.T("Elige qué programas arrancan con Windows. Igual que el Administrador de tareas: no se borra nada.")),
+        ("programas", L.T("Actualizar programas"), "\uE896", L.T("Programas instalados con una versión nueva disponible en winget.")),
+        ("drivers", L.T("Drivers"), "\uE772", L.T("Comprueba tus drivers e instala los nuevos oficiales de Windows Update en un clic.")),
+        ("sonido", L.T("Sonido y micrófono"), "\uE767", L.T("Accesos rápidos a sonido, micrófono y permisos de privacidad de Windows.")),
+        ("apps", L.T("Quitar apps de Microsoft"), "\uE71D", L.T("Desinstala las apps de Microsoft y de serie que no usas. La Microsoft Store y todo lo necesario están protegidos.")),
+        ("herramientas", L.T("Herramientas"), "\uE90F", L.T("Mantenimiento puntual y accesos rápidos a la configuración de Windows.")),
+        ("registro", L.T("Actividad"), "\uE81C", L.T("Todo lo que WinRaptor ha hecho en esta sesión.")),
     };
 
     readonly TweakEngine _engine;
@@ -45,10 +45,45 @@ public partial class MainWindow : Window
     readonly ObservableCollection<UserProfile> _profiles = new(Profiles.Load());
     readonly List<HistoryEntry> _history = History.Load();
     string _section = "inicio";
-    bool _appsScanned, _diagRan, _startupLoaded, _upgradesScanned;
+    bool _appsScanned, _startupLoaded;
 
     FrameworkElement[] AllPanels => new FrameworkElement[]
         { HomePanel, TweaksPanel, AppsPanel, ToolsPanel, LogPanel, DiagPanel, VideoPanel, StartupPanel, UpgradesPanel, HistoryPanel, AnalysisPanel, BeforeAfterPanel, DriversPanel, TipsPanel, GamePanel };
+
+    /// <summary>Selector de idioma bajo el perfil. Los textos se resuelven al arrancar, así que cambiarlo reinicia la app.</summary>
+    void BuildLanguageBar()
+    {
+        foreach (var lang in L.Languages)
+        {
+            var current = lang.Code == L.Code;
+            var b = new Button
+            {
+                Content = lang.Code.ToUpperInvariant(), ToolTip = lang.Name, Margin = new Thickness(5, 0, 5, 0),
+                Style = (Style)FindResource("Link"), FontSize = 10.5,
+            };
+            if (!current) b.Foreground = new SolidColorBrush(Color.FromRgb(0x4B, 0x55, 0x68));
+            b.Click += (_, _) => { if (!current) ChangeLanguage(lang.Code); };
+            LanguageBar.Children.Add(b);
+        }
+    }
+
+    void ChangeLanguage(string code)
+    {
+        if (_game?.Active == true)
+        {
+            ShowToast(L.T("Termina el modo juego antes de cambiar de idioma."));
+            return;
+        }
+        if (MessageBox.Show(this, L.T("WinRaptor se reiniciará para cambiar el idioma. ¿Continuar?"), L.T("Idioma"),
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        try
+        {
+            L.Save(code);
+            Process.Start(new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = true });
+            Application.Current.Shutdown();
+        }
+        catch (Exception ex) { Log.Error(L.T("Error: ") + ex.Message); }
+    }
 
     public MainWindow()
     {
@@ -65,10 +100,10 @@ public partial class MainWindow : Window
             Close();
         };
         // Nada empieza solo: cada sección espera a que el usuario pulse su botón.
-        DiagSummary.Text = "Pulsa «Analizar el equipo» para revisar disco, memoria, drivers, eventos y seguridad.";
-        UpgradesSummary.Text = "Pulsa «Buscar actualizaciones» para ver qué programas tienen versión nueva.";
-        AppsSummary.Text = "Pulsa «Buscar apps» para ver qué apps preinstaladas tienes.";
-        DriverSummary.Text = "Pulsa «Buscar actualizaciones» para revisar tus drivers y buscar nuevos en Windows Update.";
+        DiagSummary.Text = L.T("Pulsa «Analizar el equipo» para revisar disco, memoria, drivers, eventos y seguridad.");
+        UpgradesSummary.Text = L.T("Pulsa «Buscar actualizaciones» para ver qué programas tienen versión nueva.");
+        AppsSummary.Text = L.T("Pulsa «Buscar apps» para ver qué apps preinstaladas tienes.");
+        DriverSummary.Text = L.T("Pulsa «Buscar actualizaciones» para revisar tus drivers y buscar nuevos en Windows Update.");
         // Al arrancar, ningún campo de texto debe hacer que Inicio se desplace hasta él.
         HomePanel.RequestBringIntoView += (_, e) => { if (!_userScrolledHome && e.TargetObject is TextBox) e.Handled = true; };
         HomePanel.PreviewMouseDown += (_, _) => _userScrolledHome = true;
@@ -91,11 +126,12 @@ public partial class MainWindow : Window
         NavList.ItemsSource = navView;
         MyProfilesList.ItemsSource = _profiles;
         BuildShortcuts();
-        VersionText.Text = $"v{typeof(MainWindow).Assembly.GetName().Version?.ToString(3)} · {_all.Count} ajustes";
-        ProfBasic.Text = $"{_all.Count(v => v.T.Rank <= 1)} ajustes";
-        ProfMedium.Text = $"{_all.Count(v => v.T.Rank <= 2)} ajustes";
-        ProfHigh.Text = $"{_all.Count} ajustes";
+        VersionText.Text = L.F("v{0} · {1} ajustes", typeof(MainWindow).Assembly.GetName().Version?.ToString(3), _all.Count);
+        ProfBasic.Text = L.F("{0} ajustes", _all.Count(v => v.T.Rank <= 1));
+        ProfMedium.Text = L.F("{0} ajustes", _all.Count(v => v.T.Rank <= 2));
+        ProfHigh.Text = L.F("{0} ajustes", _all.Count);
         BuildTools();
+        BuildLanguageBar();
         NavList.SelectedIndex = 0;
 
         SourceInitialized += (_, _) => ApplyWindowEffects();
@@ -109,11 +145,11 @@ public partial class MainWindow : Window
         {
             var sw = Stopwatch.StartNew();
             StartSplash();
-            SplashStep("Leyendo tu equipo…", 0.25);
+            SplashStep(L.T("Leyendo tu equipo…"), 0.25);
             await LoadSystemInfoAsync(animate: false);
-            SplashStep($"Comprobando {_all.Count} ajustes…", 0.6);
+            SplashStep(L.F("Comprobando {0} ajustes…", _all.Count), 0.6);
             await RefreshStatusAsync();
-            SplashStep("Preparando el historial…", 0.88);
+            SplashStep(L.T("Preparando el historial…"), 0.88);
             await Task.Run(InitHistory);
             ShowHistory();
             SplashStep($"{UserInfo.Greeting()}, {UserInfo.FirstName(_userName)}", 1);
@@ -123,12 +159,12 @@ public partial class MainWindow : Window
             StartLiveMonitor();
             UpdateRebootChip();
             UpdateGameUI();
-            if (_game?.Active == true) ShowToast("El modo juego seguía activo. Entra en «Modo juego» y pulsa «Terminar y restaurar» para dejar tu PC como estaba.");
+            if (_game?.Active == true) ShowToast(L.T("El modo juego seguía activo. Entra en «Modo juego» y pulsa «Terminar y restaurar» para dejar tu PC como estaba."));
             System.Windows.Input.Keyboard.ClearFocus();
             HomePanel.ScrollToTop();
             _ = CheckForUpdatesAsync(manual: false);
             int act = _all.Count(v => v.IsApplied);
-            _ = Task.Run(() => { try { Snapshots.TakeIfOlder(TimeSpan.FromHours(6), "Al abrir WinRaptor", act); } catch (Exception ex) { Log.Write("Medición automática: " + ex.Message); } });
+            _ = Task.Run(() => { try { Snapshots.TakeIfOlder(TimeSpan.FromHours(6), L.T("Al abrir WinRaptor"), act); } catch (Exception ex) { Log.Write(L.T("Medición automática: ") + ex.Message); } });
         };
     }
 
@@ -141,23 +177,23 @@ public partial class MainWindow : Window
         if (_updating) return;
         try
         {
-            if (manual) ShowToast("Buscando actualizaciones…");
+            if (manual) ShowToast(L.T("Buscando actualizaciones…"));
             _update = await Updater.CheckAsync();
             if (_update is null)
             {
                 UpdateChip.Visibility = Visibility.Collapsed;
-                if (manual) ShowToast($"Ya tienes la última versión (v{Updater.Current.ToString(3)}).");
+                if (manual) ShowToast(L.F("Ya tienes la última versión (v{0}).", Updater.Current.ToString(3)));
                 return;
             }
-            UpdateChipText.Text = $"Actualizar a v{_update.Version.ToString(3)}";
+            UpdateChipText.Text = L.F("Actualizar a v{0}", _update.Version.ToString(3));
             UpdateChip.Visibility = Visibility.Visible;
-            Log.Write($"Hay una versión nueva: {_update.Tag}.");
+            Log.Write(L.F("Hay una versión nueva: {0}.", _update.Tag));
             if (manual) UpdateChip_Click(UpdateChip, null!);
         }
         catch (Exception ex)
         {
-            Log.Write("Actualizaciones: " + ex.Message);
-            if (manual) ShowToast("No se pudo comprobar si hay actualizaciones. Revisa tu conexión.");
+            Log.Write(L.T("Actualizaciones: ") + ex.Message);
+            if (manual) ShowToast(L.T("No se pudo comprobar si hay actualizaciones. Revisa tu conexión."));
         }
     }
 
@@ -168,30 +204,30 @@ public partial class MainWindow : Window
         if (_update is not { } r || _updating) return;
         if (_game?.Active == true)
         {
-            ShowToast("Termina el modo juego antes de actualizar, para que tu PC quede como estaba.");
+            ShowToast(L.T("Termina el modo juego antes de actualizar, para que tu PC quede como estaba."));
             return;
         }
         var notes = r.Notes.Trim();
         if (notes.Length > 900) notes = notes[..900] + "…";
-        var msg = $"Hay una versión nueva de WinRaptor: v{r.Version.ToString(3)} (tienes v{Updater.Current.ToString(3)}).\n\n" +
+        var msg = L.F("Hay una versión nueva de WinRaptor: v{0} (tienes v{1}).\n\n", r.Version.ToString(3), Updater.Current.ToString(3)) +
                   (notes.Length > 0 ? "Novedades:\n" + notes + "\n\n" : "") +
-                  "Se descargará e instalará ahora y WinRaptor se volverá a abrir.\n" +
-                  "Tus ajustes aplicados, historial, perfiles y preferencias se conservan.\n\n¿Actualizar?";
-        if (MessageBox.Show(this, msg, "Actualizar WinRaptor", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                  L.T("Se descargará e instalará ahora y WinRaptor se volverá a abrir.\n") +
+                  L.T("Tus ajustes aplicados, historial, perfiles y preferencias se conservan.\n\n¿Actualizar?");
+        if (MessageBox.Show(this, msg, L.T("Actualizar WinRaptor"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _updating = true;
         UpdateChip.IsEnabled = false;
         try
         {
-            var progress = new Progress<double>(p => UpdateChipText.Text = $"Descargando… {p:P0}");
+            var progress = new Progress<double>(p => UpdateChipText.Text = L.F("Descargando… {0:P0}", p));
             await Updater.InstallAsync(r, progress);
             Application.Current.Shutdown();
         }
         catch (Exception ex)
         {
-            Log.Write("Error al actualizar: " + ex.Message);
-            UpdateChipText.Text = $"Actualizar a v{r.Version.ToString(3)}";
-            MessageBox.Show(this, "No se pudo actualizar:\n" + ex.Message + "\n\nTu versión actual sigue intacta.", "WinRaptor",
+            Log.Write(L.T("Error al actualizar: ") + ex.Message);
+            UpdateChipText.Text = L.F("Actualizar a v{0}", r.Version.ToString(3));
+            MessageBox.Show(this, L.T("No se pudo actualizar:\n") + ex.Message + L.T("\n\nTu versión actual sigue intacta."), "WinRaptor",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally
@@ -204,9 +240,9 @@ public partial class MainWindow : Window
     static string GroupOf(string key) => key switch
     {
         "inicio" or "consejos" or "juego" => "",
-        "sistema" or "rendimiento" or "graficos" or "cpu" or "red" or "servicios" or "privacidad" or "personalizacion" or "seguridad" or "reparacion" => "OPTIMIZAR",
-        "analisis" or "antesdespues" or "historial" or "diagnostico" or "pantalla" => "ANALIZAR",
-        _ => "MANTENIMIENTO"
+        "sistema" or "rendimiento" or "graficos" or "cpu" or "red" or "servicios" or "privacidad" or "personalizacion" or "seguridad" or "reparacion" => L.T("OPTIMIZAR"),
+        "analisis" or "antesdespues" or "historial" or "diagnostico" or "pantalla" => L.T("ANALIZAR"),
+        _ => L.T("MANTENIMIENTO")
     };
 
     // ---------- Usuario ----------
@@ -218,7 +254,7 @@ public partial class MainWindow : Window
     {
         _userName = UserInfo.DisplayName();
         UserNameText.Text = _userName;
-        UserCard.ToolTip = $"{_userName} · {Environment.UserDomainName}\\{Environment.UserName} · equipo {Environment.MachineName}";
+        UserCard.ToolTip = L.F("{0} · {1}\\{2} · equipo {3}", _userName, Environment.UserDomainName, Environment.UserName, Environment.MachineName);
         AvatarInitials.Text = UserInfo.Initials(_userName);
         if (UserInfo.PicturePath() is not { } pic) return;
         try
@@ -233,7 +269,7 @@ public partial class MainWindow : Window
             AvatarCircle.Fill = new ImageBrush(bi) { Stretch = Stretch.UniformToFill };
             AvatarInitials.Visibility = Visibility.Collapsed;
         }
-        catch (Exception ex) { Log.Write("No se pudo cargar la foto de la cuenta: " + ex.Message); }
+        catch (Exception ex) { Log.Write(L.T("No se pudo cargar la foto de la cuenta: ") + ex.Message); }
     }
 
     // ---------- Pantalla de carga ----------
@@ -356,10 +392,10 @@ public partial class MainWindow : Window
         {
             CpuLiveText.Text = $"{cpu:0}%";
             CpuLiveText.Foreground = cpu >= 90 ? Palette.HighFg : cpu >= 70 ? Palette.MediumFg : (Brush)FindResource("Text");
-            CpuLiveSub.Text = $"media {_cpuLive.Average():0}% · máx {_cpuLive.Max():0}%";
+            CpuLiveSub.Text = L.F("media {0:0}% · máx {1:0}%", _cpuLive.Average(), _cpuLive.Max());
             RamLiveText.Text = $"{ram:0}%";
             RamLiveText.Foreground = ram >= 90 ? Palette.HighFg : ram >= 80 ? Palette.MediumFg : (Brush)FindResource("Text");
-            RamLiveSub.Text = $"{used:0.0} de {total:0} GB";
+            RamLiveSub.Text = L.F("{0:0.0} de {1:0} GB", used, total);
             CpuLive.SetData(_cpuLive.ToList(), false);
             RamLive.SetData(_ramLive.ToList(), false);
         }
@@ -576,7 +612,7 @@ public partial class MainWindow : Window
     {
         TweakList.ItemsSource = list;
         int active = list.Count(v => v.IsApplied);
-        ListCount.Text = $"{list.Count} ajustes · {active} activos";
+        ListCount.Text = L.F("{0} ajustes · {1} activos", list.Count, active);
     }
 
     void Search_TextChanged(object sender, TextChangedEventArgs e)
@@ -602,8 +638,8 @@ public partial class MainWindow : Window
         foreach (var p in AllPanels) p.Visibility = p == TweaksPanel ? Visibility.Visible : Visibility.Collapsed;
         ActionBar.Visibility = Visibility.Visible;
         ShowTweaks(results);
-        SectionTitle.Text = "Resultados";
-        SectionHint.Text = $"{results.Count} ajustes coinciden con «{q}».";
+        SectionTitle.Text = L.T("Resultados");
+        SectionHint.Text = L.F("{0} ajustes coinciden con «{1}».", results.Count, q);
     }
 
     static string NormalizeSearch(string value)
@@ -642,11 +678,11 @@ public partial class MainWindow : Window
         UpdateProfileBadge();
         HeroTitle.Text = frac switch
         {
-            >= 0.85 => "Tu equipo está muy bien optimizado",
-            >= 0.5 => "Buen punto de partida, aún hay margen",
-            _ => "Hay bastante que optimizar"
+            >= 0.85 => L.T("Tu equipo está muy bien optimizado"),
+            >= 0.5 => L.T("Buen punto de partida, aún hay margen"),
+            _ => L.T("Hay bastante que optimizar")
         };
-        AppliedSummary.Text = $"{active} de {_all.Count} optimizaciones activas · {mine} aplicadas con WinRaptor · {_all.Count - active} disponibles";
+        AppliedSummary.Text = L.F("{0} de {1} optimizaciones activas · {2} aplicadas con WinRaptor · {3} disponibles", active, _all.Count, mine, _all.Count - active);
     }
 
     void SetArc(double frac)
@@ -665,7 +701,7 @@ public partial class MainWindow : Window
         int n = _all.Count(v => v.IsSelected);
         int pending = _all.Count(v => v.IsSelected && !v.IsApplied);
         SelectionCount.Text = n.ToString();
-        SelectionText.Text = n == 0 ? "Ningún ajuste seleccionado" : $"{n} seleccionados · {pending} pendientes de aplicar";
+        SelectionText.Text = n == 0 ? L.T("Ningún ajuste seleccionado") : L.F("{0} seleccionados · {1} pendientes de aplicar", n, pending);
     }
 
     void LoadSystemInfo() => _ = LoadSystemInfoAsync(animate: true);
@@ -689,14 +725,14 @@ public partial class MainWindow : Window
             var i = await Task.Run(SystemTools.SystemInfo);
             _sys = i;
             OsText.Text = i.Os;
-            OsSub.Text = $"{i.Build} · encendido {i.Uptime}";
+            OsSub.Text = L.F("{0} · encendido {1}", i.Build, i.Uptime);
             CpuText.Text = i.Cpu;
             CpuSub.Text = i.Threads;
             RamText.Text = $"{i.Ram}  ·  {i.RamPct:0}%";
             DiskText.Text = i.Disk;
             if (animate) AnimateSysBars();
         }
-        catch (Exception ex) { Log.Write("No se pudo leer la información del equipo: " + ex.Message); }
+        catch (Exception ex) { Log.Write(L.T("No se pudo leer la información del equipo: ") + ex.Message); }
     }
 
     // ---------- Selección ----------
@@ -706,11 +742,11 @@ public partial class MainWindow : Window
         int level = int.Parse((string)((Button)sender).Tag);
         _settings.LastProfile = null; // perfil de WinRaptor: se detecta por nivel
         _settings.Save();
-        string name = level switch { 3 => "Avanzado", 2 => "Medio", _ => "Básico" };
+        string name = level switch { 3 => L.T("Avanzado"), 2 => L.T("Medio"), _ => L.T("Básico") };
         var set = _all.Where(v => v.T.Rank <= level && v.IsAvailable).ToList();
         var todo = set.Where(v => !v.IsApplied).ToList();
-        Log.Write($"Vista previa del perfil {name}: {todo.Count} cambios.");
-        await PreviewAndRunAsync($"Perfil {name}", todo, set.Count - todo.Count);
+        Log.Write(L.F("Vista previa del perfil {0}: {1} cambios.", name, todo.Count));
+        await PreviewAndRunAsync(L.F("Perfil {0}", name), todo, set.Count - todo.Count);
     }
 
     void SelectAllVisible_Click(object sender, RoutedEventArgs e)
@@ -746,9 +782,9 @@ public partial class MainWindow : Window
         for (int lvl = 3; lvl >= 1; lvl--)
         {
             double c = Cov(_all.Where(v => v.T.Rank <= lvl));
-            if (c >= 0.9) return (lvl switch { 3 => "Avanzado", 2 => "Medio", _ => "Básico" }, lvl switch { 3 => "high", 2 => "medium", _ => "basic" }, c);
+            if (c >= 0.9) return (lvl switch { 3 => L.T("Avanzado"), 2 => L.T("Medio"), _ => L.T("Básico") }, lvl switch { 3 => "high", 2 => "medium", _ => "basic" }, c);
         }
-        return ("Personalizado", "none", Cov(_all.Where(v => v.T.Rank <= 1)));
+        return (L.T("Personalizado"), "none", Cov(_all.Where(v => v.T.Rank <= 1)));
     }
 
     void UpdateProfileBadge()
@@ -767,12 +803,12 @@ public partial class MainWindow : Window
         ProfileDot.Fill = fg;
         ProfileChip.Background = bg;
         ProfileChip.ToolTip = key == "none"
-            ? "Tus ajustes no coinciden con ningún perfil: es una combinación propia."
-            : $"Perfil activo: {name} ({cov:P0} de sus ajustes aplicados). Pulsa para ver los perfiles.";
+            ? L.T("Tus ajustes no coinciden con ningún perfil: es una combinación propia.")
+            : L.F("Perfil activo: {0} ({1:P0} de sus ajustes aplicados). Pulsa para ver los perfiles.", name, cov);
         HeroProfileName.Text = name;
         HeroProfileName.Foreground = fg;
         HeroProfileDot.Fill = fg;
-        HeroProfileCov.Text = key == "none" ? "combinación propia" : $"{cov:P0} de sus ajustes";
+        HeroProfileCov.Text = key == "none" ? L.T("combinación propia") : L.F("{0:P0} de sus ajustes", cov);
         HeroProfile.Background = bg;
         HeroProfile.BorderBrush = Palette.B(border);
     }
@@ -820,13 +856,13 @@ public partial class MainWindow : Window
             .OrderBy(x => x.K == ImpactKind.Kernel ? 0 : x.K == ImpactKind.Services ? 1 : 2).ToList();
         if (reasons.Count == 0) return;
         int kernel = reasons.Count(x => x.K == ImpactKind.Kernel);
-        RebootTitle.Text = kernel > 0 ? "Hay cambios en el núcleo de Windows" : "Algunos cambios se completan al reiniciar";
+        RebootTitle.Text = kernel > 0 ? L.T("Hay cambios en el núcleo de Windows") : L.T("Algunos cambios se completan al reiniciar");
         RebootText.Text = kernel > 0
-            ? $"{kernel} {(kernel == 1 ? "cambio afecta" : "cambios afectan")} al núcleo de Windows (memoria, prioridades del procesador, red o drivers). " +
-              "El kernel solo lee esos valores al arrancar: hasta que reinicies, siguen funcionando los valores anteriores."
-            : $"{reasons.Count} {(reasons.Count == 1 ? "cambio" : "cambios")} en servicios o configuración del sistema no harán efecto hasta que reinicies.";
+            ? L.F("{0} {1} al núcleo de Windows (memoria, prioridades del procesador, red o drivers). ", kernel, kernel == 1 ? L.T("cambio afecta") : L.T("cambios afectan")) +
+              L.T("El kernel solo lee esos valores al arrancar: hasta que reinicies, siguen funcionando los valores anteriores.")
+            : L.F("{0} {1} en servicios o configuración del sistema no harán efecto hasta que reinicies.", reasons.Count, reasons.Count == 1 ? L.T("cambio") : L.T("cambios"));
         RebootList.ItemsSource = reasons.Take(6).ToList();
-        RebootMore.Text = reasons.Count > 6 ? $"y {reasons.Count - 6} más" : "";
+        RebootMore.Text = reasons.Count > 6 ? L.F("y {0} más", reasons.Count - 6) : "";
         RebootMore.Visibility = reasons.Count > 6 ? Visibility.Visible : Visibility.Collapsed;
 
         RebootOverlay.BeginAnimation(OpacityProperty, null);
@@ -843,20 +879,20 @@ public partial class MainWindow : Window
     void RebootLater_Click(object sender, RoutedEventArgs e)
     {
         HideRebootDialog();
-        ShowToast("De acuerdo. El aviso «Reinicio pendiente» seguirá arriba hasta que reinicies Windows.");
+        ShowToast(L.T("De acuerdo. El aviso «Reinicio pendiente» seguirá arriba hasta que reinicies Windows."));
     }
 
     void RebootNow_Click(object sender, RoutedEventArgs e)
     {
         try
         {
-            Process.Start(new ProcessStartInfo("shutdown.exe", "/r /t 10 /c \"WinRaptor: reinicio para completar los cambios\"")
+            Process.Start(new ProcessStartInfo("shutdown.exe", $"/r /t 10 /c \"{L.T("WinRaptor: reinicio para completar los cambios")}\"")
             { CreateNoWindow = true, UseShellExecute = false });
-            Log.Write("Reinicio solicitado por el usuario para completar los cambios.");
+            Log.Write(L.T("Reinicio solicitado por el usuario para completar los cambios."));
             HideRebootDialog();
-            ShowToast("Windows se reiniciará en 10 segundos. Guarda lo que tengas abierto.");
+            ShowToast(L.T("Windows se reiniciará en 10 segundos. Guarda lo que tengas abierto."));
         }
-        catch (Exception ex) { ShowToast("No se pudo reiniciar: " + ex.Message); }
+        catch (Exception ex) { ShowToast(L.T("No se pudo reiniciar: ") + ex.Message); }
     }
 
     // ---------- Vista previa de cambios ----------
@@ -880,7 +916,7 @@ public partial class MainWindow : Window
 
         PreviewTitle.Text = title;
         PreviewSub.Text = sub;
-        PvActive.Text = $"{alreadyActive} ya activos (no se tocan)";
+        PvActive.Text = L.F("{0} ya activos (no se tocan)", alreadyActive);
         PvActiveChip.Visibility = alreadyActive > 0 ? Visibility.Visible : Visibility.Collapsed;
         PreviewMarkBtn.Visibility = allowMark ? Visibility.Visible : Visibility.Collapsed;
         UpdatePreviewSummary();
@@ -901,14 +937,14 @@ public partial class MainWindow : Window
     {
         var inc = _previewItems.Where(i => i.Include).ToList();
         int reboot = inc.Count(i => i.V.T.Restart == "reboot"), kernel = inc.Count(i => i.Impact == ImpactKind.Kernel);
-        PvCount.Text = $"{inc.Count} de {_previewItems.Count} cambios incluidos";
-        PvReboot.Text = reboot > 0 ? $"{reboot} necesitan reiniciar" : "No hace falta reiniciar";
-        PvKernel.Text = $"{kernel} tocan el núcleo de Windows";
+        PvCount.Text = L.F("{0} de {1} cambios incluidos", inc.Count, _previewItems.Count);
+        PvReboot.Text = reboot > 0 ? L.F("{0} necesitan reiniciar", reboot) : L.T("No hace falta reiniciar");
+        PvKernel.Text = L.F("{0} tocan el núcleo de Windows", kernel);
         PvKernelChip.Visibility = kernel > 0 ? Visibility.Visible : Visibility.Collapsed;
         var breaks = inc.SelectMany(i => i.V.T.Breaks).Distinct().ToList();
-        PvBreaks.Text = "Con estos cambios puede dejar de funcionar: " + string.Join(", ", breaks) + ". Quita esos ajustes si lo usas.";
+        PvBreaks.Text = L.T("Con estos cambios puede dejar de funcionar: ") + string.Join(", ", breaks) + L.T(". Quita esos ajustes si lo usas.");
         PvBreaksBox.Visibility = breaks.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        PreviewApplyText.Text = inc.Count > 0 ? $"Aplicar {inc.Count} {(inc.Count == 1 ? "cambio" : "cambios")}" : "Aplicar";
+        PreviewApplyText.Text = inc.Count > 0 ? L.F("Aplicar {0} {1}", inc.Count, inc.Count == 1 ? L.T("cambio") : L.T("cambios")) : L.T("Aplicar");
         PreviewApplyBtn.IsEnabled = PreviewMarkBtn.IsEnabled = inc.Count > 0;
     }
 
@@ -928,18 +964,18 @@ public partial class MainWindow : Window
     {
         if (candidates.Count == 0)
         {
-            ShowToast("Todos los ajustes de este perfil ya están activos. No hay nada que cambiar.");
+            ShowToast(L.T("Todos los ajustes de este perfil ya están activos. No hay nada que cambiar."));
             return;
         }
         var (res, items) = await ShowPreviewAsync(title,
-            "Esto es lo que WinRaptor cambiaría en tu sistema. Quita lo que no quieras y abre «Ver qué cambia exactamente» para ver cada valor. Nada se toca hasta que pulses «Aplicar».",
+            L.T("Esto es lo que WinRaptor cambiaría en tu sistema. Quita lo que no quieras y abre «Ver qué cambia exactamente» para ver cada valor. Nada se toca hasta que pulses «Aplicar»."),
             candidates, alreadyActive, allowMark: true);
         if (res == PreviewResult.Cancel || items.Count == 0) return;
         foreach (var v in _all) v.IsSelected = false;
         foreach (var v in items) v.IsSelected = true;
         if (res == PreviewResult.Mark)
         {
-            ShowToast($"{items.Count} ajustes marcados. Revísalos en cada sección y pulsa «Aplicar seleccionados».");
+            ShowToast(L.F("{0} ajustes marcados. Revísalos en cada sección y pulsa «Aplicar seleccionados».", items.Count));
             return;
         }
         await ApplyTweaksAsync(items);
@@ -972,20 +1008,20 @@ public partial class MainWindow : Window
             BusyProgressBox.Visibility = Visibility.Visible;
         }
         double frac = (double)done / total;
-        BusyCount.Text = $"{done} de {total} {unit}";
+        BusyCount.Text = L.F("{0} de {1} {2}", done, total, L.T(unit));
         BusyPct.Text = $"{frac:P0}";
         double w = Math.Max(0, BusyTrack.ActualWidth > 0 ? BusyTrack.ActualWidth : 384);
         BusyFill.BeginAnimation(WidthProperty, new DoubleAnimation(w * frac, TimeSpan.FromMilliseconds(320))
         { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });
         var t = _busyClock.Elapsed;
         string left = done > 0 && done < total
-            ? $" · quedan unos {TimeSpan.FromTicks(t.Ticks / done * (total - done)).TotalSeconds:0} s" : "";
+            ? L.F(" · quedan unos {0:0} s", TimeSpan.FromTicks(t.Ticks / done * (total - done)).TotalSeconds) : "";
         BusyElapsed.Text = $"{t.TotalSeconds:0} s{left}";
     }
 
     void BusyLogAdd(string text, bool ok, string tag = "")
     {
-        _busyLog.Insert(0, new BusyLogItem { Text = text, Ok = ok, Tag = !ok ? "error" : tag });
+        _busyLog.Insert(0, new BusyLogItem { Text = text, Ok = ok, Tag = !ok ? L.T("error") : tag });
         while (_busyLog.Count > 4) _busyLog.RemoveAt(_busyLog.Count - 1);
     }
 
@@ -995,7 +1031,7 @@ public partial class MainWindow : Window
         _busyLog.Insert(0, new BusyLogItem
         {
             Text = v.Title, Ok = ok, Kernel = k == ImpactKind.Kernel,
-            Tag = !ok ? "error" : k == ImpactKind.Kernel ? "núcleo" : k != ImpactKind.None ? "reinicio" : ""
+            Tag = !ok ? L.T("error") : k == ImpactKind.Kernel ? L.T("núcleo") : k != ImpactKind.None ? L.T("reinicio") : ""
         });
         while (_busyLog.Count > 4) _busyLog.RemoveAt(_busyLog.Count - 1);
     }
@@ -1155,7 +1191,7 @@ public partial class MainWindow : Window
         for (int i = 0; i < steps.Count; i++)
         {
             var (v, apply) = steps[i];
-            report((apply ? "Aplicando: " : "Deshaciendo: ") + v.Title);
+            report((apply ? L.T("Aplicando: ") : L.T("Deshaciendo: ")) + v.Title);
             bool done = await Task.Run(() => apply ? _engine.Apply(v.T) : _engine.Revert(v.T));
             if (done) ok.Add(v);
             BusyLogAdd(v, done);
@@ -1169,11 +1205,11 @@ public partial class MainWindow : Window
         var todo = _all.Where(v => v.IsSelected && !v.CanUndo).ToList();
         if (todo.Count == 0)
         {
-            ShowToast("No hay ajustes seleccionados pendientes de aplicar.");
+            ShowToast(L.T("No hay ajustes seleccionados pendientes de aplicar."));
             return;
         }
-        var (res, items) = await ShowPreviewAsync("Revisa los cambios antes de aplicarlos",
-            "Estos son los ajustes que has seleccionado. Quita lo que no quieras y abre «Ver qué cambia exactamente» para ver cada valor del sistema que se va a modificar.",
+        var (res, items) = await ShowPreviewAsync(L.T("Revisa los cambios antes de aplicarlos"),
+            L.T("Estos son los ajustes que has seleccionado. Quita lo que no quieras y abre «Ver qué cambia exactamente» para ver cada valor del sistema que se va a modificar."),
             todo, 0, allowMark: false);
         if (res != PreviewResult.Apply || items.Count == 0) return;
         foreach (var v in todo.Except(items)) v.IsSelected = false;
@@ -1187,34 +1223,34 @@ public partial class MainWindow : Window
         int failed = 0;
         var okList = new List<TweakVM>();
         int activeBefore = _all.Count(v => v.IsApplied);
-        await RunBusy("Aplicando ajustes…", async report =>
+        await RunBusy(L.T("Aplicando ajustes…"), async report =>
         {
-            report("Guardando una medición del sistema para «Antes y después»…");
-            try { await Task.Run(() => Snapshots.TakeIfOlder(TimeSpan.FromMinutes(10), "Antes de aplicar", activeBefore)); } catch { }
+            report(L.T("Guardando una medición del sistema para «Antes y después»…"));
+            try { await Task.Run(() => Snapshots.TakeIfOlder(TimeSpan.FromMinutes(10), L.T("Antes de aplicar"), activeBefore)); } catch { }
             if (restorePoint)
             {
-                report("Comprobando el punto de restauración (si hay que crear uno puede tardar unos minutos)…");
+                report(L.T("Comprobando el punto de restauración (si hay que crear uno puede tardar unos minutos)…"));
                 try { Log.Write(await Task.Run(SystemTools.EnsureRecentRestorePoint)); }
                 catch (Exception ex)
                 {
-                    Log.Write("No se pudo crear el punto de restauración: " + ex.Message);
-                    var go = MessageBox.Show(this, "No se pudo crear el punto de restauración:\n" + ex.Message +
-                        "\n\nLos cambios se podrán deshacer igualmente desde WinRaptor. ¿Continuar?",
-                        "Punto de restauración", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                    Log.Write(L.T("No se pudo crear el punto de restauración: ") + ex.Message);
+                    var go = MessageBox.Show(this, L.T("No se pudo crear el punto de restauración:\n") + ex.Message +
+                        L.T("\n\nLos cambios se podrán deshacer igualmente desde WinRaptor. ¿Continuar?"),
+                        L.T("Punto de restauración"), MessageBoxButton.YesNo, MessageBoxImage.Warning);
                     if (go != MessageBoxResult.Yes) return;
                 }
             }
-            BusyText.Text = $"Aplicando {todo.Count} ajustes";
+            BusyText.Text = L.F("Aplicando {0} ajustes", todo.Count);
             okList = await RunTweakSteps(todo.Select(v => (v, true)).ToList(), report);
             failed = todo.Count - okList.Count;
-            await BusyFinish(failed == 0 ? "Cambios aplicados" : $"Aplicados con {failed} {(failed == 1 ? "error" : "errores")}",
-                $"{okList.Count} de {todo.Count} ajustes en {_busyClock.Elapsed.TotalSeconds:0} s", failed == 0);
+            await BusyFinish(failed == 0 ? L.T("Cambios aplicados") : L.F("Aplicados con {0} {1}", failed, failed == 1 ? L.T("error") : L.T("errores")),
+                L.F("{0} de {1} ajustes en {2:0} s", okList.Count, todo.Count, _busyClock.Elapsed.TotalSeconds), failed == 0);
         });
 
         foreach (var v in todo) v.IsSelected = false;
         await RefreshStatusAsync();
-        await RecordHistoryAsync($"Aplicados {todo.Count} ajustes", Names(todo));
-        FinishMessage(todo, failed, "aplicados");
+        await RecordHistoryAsync(L.F("Aplicados {0} ajustes", todo.Count), Names(todo));
+        FinishMessage(todo, failed, L.T("aplicados"));
         NoteReboot(okList);
     }
 
@@ -1223,7 +1259,7 @@ public partial class MainWindow : Window
         var todo = _all.Where(v => v.IsSelected && v.CanUndo).ToList();
         if (todo.Count == 0)
         {
-            ShowToast("Ninguno de los seleccionados se aplicó con WinRaptor: no hay nada que deshacer.");
+            ShowToast(L.T("Ninguno de los seleccionados se aplicó con WinRaptor: no hay nada que deshacer."));
             return;
         }
         await RevertMany(todo);
@@ -1237,8 +1273,8 @@ public partial class MainWindow : Window
     async void UndoAll_Click(object sender, RoutedEventArgs e)
     {
         var todo = _all.Where(v => v.CanUndo).ToList();
-        if (todo.Count == 0) { ShowToast("No hay cambios de WinRaptor que deshacer."); return; }
-        if (MessageBox.Show(this, $"¿Deshacer los {todo.Count} ajustes aplicados con WinRaptor?", "Deshacer todo",
+        if (todo.Count == 0) { ShowToast(L.T("No hay cambios de WinRaptor que deshacer.")); return; }
+        if (MessageBox.Show(this, L.F("¿Deshacer los {0} ajustes aplicados con WinRaptor?", todo.Count), L.T("Deshacer todo"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         await RevertMany(todo);
     }
@@ -1247,27 +1283,27 @@ public partial class MainWindow : Window
     {
         int failed = 0;
         var okList = new List<TweakVM>();
-        await RunBusy($"Deshaciendo {todo.Count} ajustes", async report =>
+        await RunBusy(L.F("Deshaciendo {0} ajustes", todo.Count), async report =>
         {
             okList = await RunTweakSteps(todo.Select(v => (v, false)).ToList(), report);
             failed = todo.Count - okList.Count;
-            await BusyFinish(failed == 0 ? "Cambios deshechos" : $"Deshechos con {failed} {(failed == 1 ? "error" : "errores")}",
-                $"{okList.Count} de {todo.Count} ajustes vuelven a su valor original", failed == 0);
+            await BusyFinish(failed == 0 ? L.T("Cambios deshechos") : L.F("Deshechos con {0} {1}", failed, failed == 1 ? L.T("error") : L.T("errores")),
+                L.F("{0} de {1} ajustes vuelven a su valor original", okList.Count, todo.Count), failed == 0);
         });
         foreach (var v in todo) v.IsSelected = false;
         await RefreshStatusAsync();
-        await RecordHistoryAsync($"Deshechos {todo.Count} ajustes", Names(todo));
-        FinishMessage(todo, failed, "deshechos");
+        await RecordHistoryAsync(L.F("Deshechos {0} ajustes", todo.Count), Names(todo));
+        FinishMessage(todo, failed, L.T("deshechos"));
         NoteReboot(okList);
     }
 
     void FinishMessage(List<TweakVM> done, int failed, string verb)
     {
-        var text = $"{done.Count - failed} de {done.Count} ajustes {verb} correctamente.";
-        if (failed > 0) text += $" {failed} con errores (ver Actividad).";
+        var text = L.F("{0} de {1} ajustes {2} correctamente.", done.Count - failed, done.Count, verb);
+        if (failed > 0) text += L.F(" {0} con errores (ver Actividad).", failed);
         // Los que necesitan reiniciar los avisa el diálogo de reinicio.
         if (!done.Any(v => v.T.Restart == "reboot") && done.Any(v => v.T.Restart == "session"))
-            text += " Reinicia el Explorador (Herramientas) para verlos.";
+            text += L.T(" Reinicia el Explorador (Herramientas) para verlos.");
         ShowToast(text);
     }
 
@@ -1282,7 +1318,7 @@ public partial class MainWindow : Window
         ShowBusy(true);
         Root.IsEnabled = false;
         try { await work(detail => Dispatcher.Invoke(() => SetBusyDetail(detail))); }
-        catch (Exception ex) { Log.Write("Error: " + ex.Message); MessageBox.Show(this, ex.Message, "WinRaptor", MessageBoxButton.OK, MessageBoxImage.Error); }
+        catch (Exception ex) { Log.Write(L.T("Error: ") + ex.Message); MessageBox.Show(this, ex.Message, "WinRaptor", MessageBoxButton.OK, MessageBoxImage.Error); }
         finally
         {
             Root.IsEnabled = true;
@@ -1337,9 +1373,9 @@ public partial class MainWindow : Window
     async void ScanApps_Click(object sender, RoutedEventArgs e)
     {
         Dictionary<string, Apps.Installed>? installed = null;
-        await RunBusy("Buscando apps innecesarias…", async report =>
+        await RunBusy(L.T("Buscando apps innecesarias…"), async report =>
         {
-            report("Revisando las apps instaladas para tu usuario");
+            report(L.T("Revisando las apps instaladas para tu usuario"));
             installed = await Task.Run(Apps.ListInstalled);
         });
         if (installed is null) return;
@@ -1371,58 +1407,58 @@ public partial class MainWindow : Window
         _insights.AppsAt = DateTime.Now;
         _insights.AppsRecommended = rec;
         _insights.Save();
-        Log.Write($"Apps: {_appVms.Count} se pueden quitar ({rec} recomendadas), {prot.Count} protegidas presentes.");
+        Log.Write(L.F("Apps: {0} se pueden quitar ({1} recomendadas), {2} protegidas presentes.", _appVms.Count, rec, prot.Count));
     }
 
     void UpdateAppsButtons()
     {
         int n = _appVms.Count(a => a.IsSelected), rec = _appVms.Count(a => a.C.Advice == AppAdvice.Recommended);
         AppsRemoveBtn.IsEnabled = n > 0;
-        AppsRemoveText.Text = n > 0 ? $"Desinstalar {n} {(n == 1 ? "app" : "apps")}" : "Desinstalar seleccionadas";
+        AppsRemoveText.Text = n > 0 ? L.F("Desinstalar {0} {1}", n, n == 1 ? L.T("app") : L.T("apps")) : L.T("Desinstalar seleccionadas");
         AppsMarkRec.IsEnabled = rec > 0;
-        AppsSummary.Text = !_appsScanned ? "Pulsa «Buscar apps» para ver qué apps de Microsoft y de serie puedes quitar."
-            : _appVms.Count == 0 ? "" : $"{_appVms.Count} apps que puedes quitar · {rec} recomendadas";
+        AppsSummary.Text = !_appsScanned ? L.T("Pulsa «Buscar apps» para ver qué apps de Microsoft y de serie puedes quitar.")
+            : _appVms.Count == 0 ? "" : L.F("{0} apps que puedes quitar · {1} recomendadas", _appVms.Count, rec);
     }
 
     void AppsMarkRecommended_Click(object sender, RoutedEventArgs e)
     {
         foreach (var a in _appVms) a.IsSelected = a.C.Advice == AppAdvice.Recommended;
-        ShowToast("Marcadas solo las recomendadas. Revisa la lista y pulsa «Desinstalar».");
+        ShowToast(L.T("Marcadas solo las recomendadas. Revisa la lista y pulsa «Desinstalar»."));
     }
 
     async void RemoveApps_Click(object sender, RoutedEventArgs e)
     {
         var todo = _appVms.Where(a => a.IsSelected).ToList();
-        if (todo.Count == 0) { ShowToast("Activa las apps que quieras desinstalar."); return; }
+        if (todo.Count == 0) { ShowToast(L.T("Activa las apps que quieras desinstalar.")); return; }
         bool deprov = AppsDeprovision.IsChecked == true;
         var careful = todo.Where(a => a.C.Advice == AppAdvice.IfUnused).Select(a => a.Name).ToList();
-        var msg = $"¿Desinstalar {todo.Count} {(todo.Count == 1 ? "app" : "apps")}?\n\n• " + string.Join("\n• ", todo.Select(a => a.Name));
-        if (careful.Count > 0) msg += $"\n\nOjo: {string.Join(", ", careful)} solo conviene quitarlas si no las usas.";
-        msg += "\n\nSe pueden volver a instalar desde la Microsoft Store.";
-        if (MessageBox.Show(this, msg, "Desinstalar apps", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        var msg = L.F("¿Desinstalar {0} {1}?\n\n• ", todo.Count, todo.Count == 1 ? L.T("app") : L.T("apps")) + string.Join("\n• ", todo.Select(a => a.Name));
+        if (careful.Count > 0) msg += L.F("\n\nOjo: {0} solo conviene quitarlas si no las usas.", string.Join(", ", careful));
+        msg += L.T("\n\nSe pueden volver a instalar desde la Microsoft Store.");
+        if (MessageBox.Show(this, msg, L.T("Desinstalar apps"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         var done = new List<AppVM>();
-        await RunBusy($"Desinstalando {todo.Count} {(todo.Count == 1 ? "app" : "apps")}", async report =>
+        await RunBusy(L.F("Desinstalando {0} {1}", todo.Count, todo.Count == 1 ? L.T("app") : L.T("apps")), async report =>
         {
             for (int i = 0; i < todo.Count; i++)
             {
                 var a = todo[i];
-                report("Desinstalando " + a.Name);
+                report(L.T("Desinstalando ") + a.Name);
                 BusyProgress(i, todo.Count, "apps");
                 var (ok, m) = await Task.Run(() => Apps.Remove(a.Package, deprov));
                 Log.Write(m);
                 if (ok) done.Add(a);
-                BusyLogAdd(a.Name, ok, ok ? "quitada" : "");
+                BusyLogAdd(a.Name, ok, ok ? L.T("quitada") : "");
                 BusyProgress(i + 1, todo.Count, "apps");
             }
-            await BusyFinish(done.Count == todo.Count ? "Apps desinstaladas" : $"{done.Count} de {todo.Count} desinstaladas",
-                deprov ? "Tampoco volverán con las actualizaciones de Windows" : "Puedes reinstalarlas desde la Microsoft Store", done.Count == todo.Count);
+            await BusyFinish(done.Count == todo.Count ? L.T("Apps desinstaladas") : L.F("{0} de {1} desinstaladas", done.Count, todo.Count),
+                deprov ? L.T("Tampoco volverán con las actualizaciones de Windows") : L.T("Puedes reinstalarlas desde la Microsoft Store"), done.Count == todo.Count);
         });
         foreach (var a in done) _removedApps.Insert(0, new RemovedApp { Package = a.Package, Name = a.Name, Pfn = a.Pfn, At = DateTime.Now });
         Apps.SaveRemoved(_removedApps);
         ShowToast(done.Count == todo.Count
-            ? $"{done.Count} {(done.Count == 1 ? "app desinstalada" : "apps desinstaladas")}. Si echas alguna de menos, tienes «Reinstalar» abajo."
-            : $"{done.Count} de {todo.Count} apps desinstaladas. Mira Actividad para ver qué falló.");
+            ? L.F("{0} {1}. Si echas alguna de menos, tienes «Reinstalar» abajo.", done.Count, done.Count == 1 ? L.T("app desinstalada") : L.T("apps desinstaladas"))
+            : L.F("{0} de {1} apps desinstaladas. Mira Actividad para ver qué falló.", done.Count, todo.Count));
         ScanApps_Click(sender, e);
     }
 
@@ -1438,9 +1474,9 @@ public partial class MainWindow : Window
         try
         {
             Process.Start(new ProcessStartInfo(Apps.StoreUri(a)) { UseShellExecute = true });
-            ShowToast($"Se abre la Microsoft Store: pulsa «Obtener» para volver a instalar {a.Name}.");
+            ShowToast(L.F("Se abre la Microsoft Store: pulsa «Obtener» para volver a instalar {0}.", a.Name));
         }
-        catch (Exception ex) { ShowToast("No se pudo abrir la Microsoft Store: " + ex.Message); }
+        catch (Exception ex) { ShowToast(L.T("No se pudo abrir la Microsoft Store: ") + ex.Message); }
     }
 
     // ---------- Herramientas ----------
@@ -1449,16 +1485,16 @@ public partial class MainWindow : Window
     {
         var tools = new (string Glyph, string Color, string Title, string Desc, string Button, Func<string> Action, bool Confirm)[]
         {
-            ("\uE74D", "#A78BFA", "Limpiar temporales", "Borra los temporales de tu usuario y de Windows con más de 24 horas.", "Limpiar", SystemTools.CleanTemp, false),
-            ("\uE74D", "#F87171", "Vaciar la papelera", "Elimina definitivamente lo que hay en la papelera de reciclaje.", "Vaciar", SystemTools.EmptyRecycleBin, true),
-            ("\uE777", "#34D399", "Punto de restauración", "Guarda el estado actual para volver a él desde Restaurar sistema.", "Crear", SystemTools.CreateRestorePoint, false),
-            ("\uE774", "#67E8F9", "Vaciar caché DNS", "Soluciona webs que no cargan tras un cambio de DNS.", "Vaciar", SystemTools.FlushDns, false),
-            ("\uE701", "#67E8F9", "Restablecer la red", "Reinicia Winsock y TCP/IP si la conexión falla sin motivo. Requiere reiniciar.", "Restablecer", SystemTools.ResetNetwork, true),
-            ("\uE72C", "#A78BFA", "Reiniciar Explorador", "Aplica los cambios visuales sin cerrar sesión.", "Reiniciar", SystemTools.RestartExplorer, false),
-            ("\uE90F", "#FBBF24", "Reparar sistema (SFC)", "Comprueba y repara archivos de Windows dañados. Tarda de 5 a 20 minutos.", "Ejecutar", SystemTools.RunSfc, true),
-            ("\uE90F", "#FBBF24", "Reparar imagen (DISM)", "Repara el almacén de componentes. Úsalo si SFC no pudo reparar algo.", "Ejecutar", SystemTools.RunDism, true),
-            ("\uEDA2", "#34D399", "Optimizar unidades", "TRIM en SSD y desfragmentación en discos duros.", "Optimizar", SystemTools.OptimizeDrives, false),
-            ("\uE896", "#A78BFA", "Actualizar programas", "Actualiza con winget todos los programas que tengan versión nueva.", "Actualizar", SystemTools.WingetUpgradeAll, true),
+            ("\uE74D", "#A78BFA", L.T("Limpiar temporales"), L.T("Borra los temporales de tu usuario y de Windows con más de 24 horas."), L.T("Limpiar"), SystemTools.CleanTemp, false),
+            ("\uE74D", "#F87171", L.T("Vaciar la papelera"), L.T("Elimina definitivamente lo que hay en la papelera de reciclaje."), L.T("Vaciar"), SystemTools.EmptyRecycleBin, true),
+            ("\uE777", "#34D399", L.T("Punto de restauración"), L.T("Guarda el estado actual para volver a él desde Restaurar sistema."), L.T("Crear"), SystemTools.CreateRestorePoint, false),
+            ("\uE774", "#67E8F9", L.T("Vaciar caché DNS"), L.T("Soluciona webs que no cargan tras un cambio de DNS."), L.T("Vaciar"), SystemTools.FlushDns, false),
+            ("\uE701", "#67E8F9", L.T("Restablecer la red"), L.T("Reinicia Winsock y TCP/IP si la conexión falla sin motivo. Requiere reiniciar."), L.T("Restablecer"), SystemTools.ResetNetwork, true),
+            ("\uE72C", "#A78BFA", L.T("Reiniciar Explorador"), L.T("Aplica los cambios visuales sin cerrar sesión."), L.T("Reiniciar"), SystemTools.RestartExplorer, false),
+            ("\uE90F", "#FBBF24", L.T("Reparar sistema (SFC)"), L.T("Comprueba y repara archivos de Windows dañados. Tarda de 5 a 20 minutos."), L.T("Ejecutar"), SystemTools.RunSfc, true),
+            ("\uE90F", "#FBBF24", L.T("Reparar imagen (DISM)"), L.T("Repara el almacén de componentes. Úsalo si SFC no pudo reparar algo."), L.T("Ejecutar"), SystemTools.RunDism, true),
+            ("\uEDA2", "#34D399", L.T("Optimizar unidades"), L.T("TRIM en SSD y desfragmentación en discos duros."), L.T("Optimizar"), SystemTools.OptimizeDrives, false),
+            ("\uE896", "#A78BFA", L.T("Actualizar programas"), L.T("Actualiza con winget todos los programas que tengan versión nueva."), L.T("Actualizar"), SystemTools.WingetUpgradeAll, true),
         };
 
         foreach (var t in tools)
@@ -1472,7 +1508,7 @@ public partial class MainWindow : Window
             DockPanel.SetDock(btn, Dock.Right);
             btn.Click += async (_, _) =>
             {
-                if (t.Confirm && MessageBox.Show(this, t.Desc + "\n\n¿Continuar?", t.Title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                if (t.Confirm && MessageBox.Show(this, t.Desc + L.T("\n\n¿Continuar?"), t.Title, MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
                 string result = "";
                 await RunBusy(t.Title + "…", async _ => result = await Task.Run(t.Action));
                 if (result.Length > 0)
@@ -1512,7 +1548,7 @@ public partial class MainWindow : Window
             btn.Click += (_, _) =>
             {
                 try { Shortcuts.Open(s.Target); }
-                catch (Exception ex) { ShowToast($"No se pudo abrir {s.Title}: {ex.Message}"); }
+                catch (Exception ex) { ShowToast(L.F("No se pudo abrir {0}: {1}", s.Title, ex.Message)); }
             };
             ShortcutsGrid.Children.Add(btn);
         }
@@ -1523,9 +1559,9 @@ public partial class MainWindow : Window
     async void RunDiag_Click(object sender, RoutedEventArgs e)
     {
         List<DiagResult> results = new();
-        await RunBusy("Analizando el equipo…", async report =>
+        await RunBusy(L.T("Analizando el equipo…"), async report =>
         {
-            report("Revisando disco, memoria, registros de eventos, drivers y seguridad");
+            report(L.T("Revisando disco, memoria, registros de eventos, drivers y seguridad"));
             results = await Task.Run(Diagnostics.Run);
         });
         ApplyDiagResults(results);
@@ -1538,7 +1574,7 @@ public partial class MainWindow : Window
         var list = await Task.Run(Startup.List);
         _startupLoaded = true;
         StartupList.ItemsSource = list;
-        StartupSummary.Text = $"{list.Count(x => x.Enabled)} de {list.Count} programas arrancan con Windows";
+        StartupSummary.Text = L.F("{0} de {1} programas arrancan con Windows", list.Count(x => x.Enabled), list.Count);
     }
 
     void StartupToggle_Click(object sender, RoutedEventArgs e)
@@ -1547,16 +1583,16 @@ public partial class MainWindow : Window
         try
         {
             Startup.SetEnabled(entry, entry.Enabled);
-            _ = RecordHistoryAsync($"Inicio: {entry.Name} {(entry.Enabled ? "activado" : "desactivado")}", entry.Location);
-            ShowToast($"{entry.Name} {(entry.Enabled ? "arrancará" : "ya no arrancará")} con Windows.");
+            _ = RecordHistoryAsync(L.F("Inicio: {0} {1}", entry.Name, entry.Enabled ? L.T("activado") : L.T("desactivado")), entry.Location);
+            ShowToast(L.F("{0} {1} con Windows.", entry.Name, entry.Enabled ? L.T("arrancará") : L.T("ya no arrancará")));
         }
         catch (Exception ex)
         {
             entry.Enabled = !entry.Enabled;
-            ShowToast("No se pudo cambiar: " + ex.Message);
+            ShowToast(L.T("No se pudo cambiar: ") + ex.Message);
         }
         if (StartupList.ItemsSource is List<StartupEntry> l)
-            StartupSummary.Text = $"{l.Count(x => x.Enabled)} de {l.Count} programas arrancan con Windows";
+            StartupSummary.Text = L.F("{0} de {1} programas arrancan con Windows", l.Count(x => x.Enabled), l.Count);
     }
 
     // ---------- Actualizar programas ----------
@@ -1564,14 +1600,13 @@ public partial class MainWindow : Window
     async void ScanUpgrades_Click(object sender, RoutedEventArgs e)
     {
         List<UpgradeItem> items = new();
-        await RunBusy("Buscando actualizaciones…", async report =>
+        await RunBusy(L.T("Buscando actualizaciones…"), async report =>
         {
-            report("Consultando winget (puede tardar un poco la primera vez)");
+            report(L.T("Consultando winget (puede tardar un poco la primera vez)"));
             items = await Task.Run(Winget.ListUpgrades);
         });
-        _upgradesScanned = true;
         UpgradesList.ItemsSource = items;
-        UpgradesSummary.Text = items.Count == 0 ? "Todos tus programas están al día" : $"{items.Count} programas con versión nueva";
+        UpgradesSummary.Text = items.Count == 0 ? L.T("Todos tus programas están al día") : L.F("{0} programas con versión nueva", items.Count);
         _insights.UpgradesAt = DateTime.Now;
         _insights.Upgrades = items.Count;
         _insights.Save();
@@ -1581,23 +1616,23 @@ public partial class MainWindow : Window
     async void RunUpgrades_Click(object sender, RoutedEventArgs e)
     {
         var todo = (UpgradesList.ItemsSource as List<UpgradeItem>)?.Where(i => i.IsSelected).ToList() ?? new();
-        if (todo.Count == 0) { ShowToast("No hay programas seleccionados."); return; }
+        if (todo.Count == 0) { ShowToast(L.T("No hay programas seleccionados.")); return; }
         int ok = 0;
-        await RunBusy("Actualizando programas…", async report =>
+        await RunBusy(L.T("Actualizando programas…"), async report =>
         {
             foreach (var (item, i) in todo.Select((x, i) => (x, i)))
             {
-                report($"Actualizando {item.Name}");
+                report(L.F("Actualizando {0}", item.Name));
                 BusyProgress(i, todo.Count, "programas");
                 var msg = await Task.Run(() => Winget.Upgrade(item));
                 Log.Write(msg);
-                bool done = msg.StartsWith("Actualizado");
+                bool done = msg.StartsWith(L.T("Actualizado: {0}").Split('{')[0]);
                 if (done) ok++;
-                BusyLogAdd(item.Name, done, done ? "actualizado" : "");
+                BusyLogAdd(item.Name, done, done ? L.T("actualizado") : "");
                 BusyProgress(i + 1, todo.Count, "programas");
             }
         });
-        ShowToast($"{ok} de {todo.Count} programas actualizados.");
+        ShowToast(L.F("{0} de {1} programas actualizados.", ok, todo.Count));
         ScanUpgrades_Click(sender, e);
     }
 
@@ -1607,14 +1642,14 @@ public partial class MainWindow : Window
     {
         var name = ProfileNameBox.Text.Trim();
         var ids = _all.Where(v => v.IsSelected).Select(v => v.T.Id).ToList();
-        if (name.Length == 0) { ShowToast("Escribe un nombre para el perfil."); return; }
-        if (ids.Count == 0) { ShowToast("Marca primero los ajustes que quieres guardar en el perfil."); return; }
+        if (name.Length == 0) { ShowToast(L.T("Escribe un nombre para el perfil.")); return; }
+        if (ids.Count == 0) { ShowToast(L.T("Marca primero los ajustes que quieres guardar en el perfil.")); return; }
         var existing = _profiles.FirstOrDefault(p => p.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase));
         if (existing is not null) _profiles.Remove(existing);
         _profiles.Add(new UserProfile { Name = name, Tweaks = ids });
         Profiles.Save(_profiles.ToList());
         ProfileNameBox.Text = "";
-        ShowToast($"Perfil «{name}» guardado con {ids.Count} ajustes.");
+        ShowToast(L.F("Perfil «{0}» guardado con {1} ajustes.", name, ids.Count));
     }
 
     async void LoadProfile_Click(object sender, RoutedEventArgs e)
@@ -1625,28 +1660,28 @@ public partial class MainWindow : Window
         var ids = p.Tweaks.ToHashSet();
         var set = _all.Where(v => ids.Contains(v.T.Id) && v.IsAvailable).ToList();
         var todo = set.Where(v => !v.IsApplied).ToList();
-        await PreviewAndRunAsync($"Perfil «{p.Name}»", todo, set.Count - todo.Count);
+        await PreviewAndRunAsync(L.F("Perfil «{0}»", p.Name), todo, set.Count - todo.Count);
     }
 
     async void DeleteProfile_Click(object sender, RoutedEventArgs e)
     {
         if (((Button)sender).Tag is not UserProfile p) return;
         var applied = _all.Where(v => p.Tweaks.Contains(v.T.Id) && v.CanUndo).ToList();
-        var msg = $"¿Eliminar el perfil «{p.Name}»?";
-        if (applied.Count > 0) msg += $"\n\nSí = eliminar y deshacer sus {applied.Count} ajustes aplicados.\nNo = eliminar solo el perfil.";
-        var res = MessageBox.Show(this, msg, "Eliminar perfil",
+        var msg = L.F("¿Eliminar el perfil «{0}»?", p.Name);
+        if (applied.Count > 0) msg += L.F("\n\nSí = eliminar y deshacer sus {0} ajustes aplicados.\nNo = eliminar solo el perfil.", applied.Count);
+        var res = MessageBox.Show(this, msg, L.T("Eliminar perfil"),
             applied.Count > 0 ? MessageBoxButton.YesNoCancel : MessageBoxButton.OKCancel, MessageBoxImage.Question);
         if (res is MessageBoxResult.Cancel or MessageBoxResult.None) return;
         _profiles.Remove(p);
         Profiles.Save(_profiles.ToList());
         if (res == MessageBoxResult.Yes && applied.Count > 0) await RevertMany(applied);
-        else ShowToast($"Perfil «{p.Name}» eliminado.");
+        else ShowToast(L.F("Perfil «{0}» eliminado.", p.Name));
     }
 
     // ---------- Historial de cambios ----------
 
     static string Names(List<TweakVM> list) =>
-        string.Join(", ", list.Take(4).Select(v => v.Title)) + (list.Count > 4 ? $" y {list.Count - 4} más" : "");
+        string.Join(", ", list.Take(4).Select(v => v.Title)) + (list.Count > 4 ? L.F(" y {0} más", list.Count - 4) : "");
 
     /// <summary>Primer arranque: crea «Antes de usar WinRaptor» y, si ya había cambios, una foto del estado actual.</summary>
     void InitHistory()
@@ -1655,7 +1690,7 @@ public partial class MainWindow : Window
         var startup = History.StartupSnapshot();
         _history.Add(new HistoryEntry
         {
-            Title = "Antes de usar WinRaptor", Detail = "Ningún ajuste aplicado por WinRaptor.",
+            Title = L.T("Antes de usar WinRaptor"), Detail = L.T("Ningún ajuste aplicado por WinRaptor."),
             At = _engine.State.Applied.Values.Select(a => a.At).DefaultIfEmpty(DateTime.Now).Min().AddSeconds(-1),
             Startup = startup
         });
@@ -1664,7 +1699,7 @@ public partial class MainWindow : Window
         {
             _history.Add(new HistoryEntry
             {
-                Title = "Ajustes ya aplicados", Detail = $"{applied.Count} ajustes de sesiones anteriores.",
+                Title = L.T("Ajustes ya aplicados"), Detail = L.F("{0} ajustes de sesiones anteriores.", applied.Count),
                 Applied = applied, Startup = startup, UndoTarget = _history[0].Id
             });
         }
@@ -1682,10 +1717,10 @@ public partial class MainWindow : Window
             int sChanged = startup.Count(kv => prev.Startup.TryGetValue(kv.Key, out var was) && was != kv.Value);
             if (added == 0 && removed == 0 && sChanged == 0) return; // nada cambió de verdad
             var parts = new List<string>();
-            if (added > 0) parts.Add($"+{added} ajustes");
-            if (removed > 0) parts.Add($"−{removed} ajustes");
-            if (sChanged > 0) parts.Add($"{sChanged} programas de inicio");
-            detail = $"{string.Join(" · ", parts)} · {applied.Count} activos con WinRaptor" + (detail.Length > 0 ? $"\n{detail}" : "");
+            if (added > 0) parts.Add(L.F("+{0} ajustes", added));
+            if (removed > 0) parts.Add(L.F("−{0} ajustes", removed));
+            if (sChanged > 0) parts.Add(L.F("{0} programas de inicio", sChanged));
+            detail = L.F("{0} · {1} activos con WinRaptor", string.Join(" · ", parts), applied.Count) + (detail.Length > 0 ? $"\n{detail}" : "");
         }
         _history.Add(new HistoryEntry
         {
@@ -1701,8 +1736,8 @@ public partial class MainWindow : Window
         var list = _history.Select((h, i) => new HistoryVM(h, i == _history.Count - 1)).Reverse().ToList();
         HistoryList.ItemsSource = list;
         HistorySummary.Text = _history.Count <= 1
-            ? "Aún no hay cambios. Cada vez que apliques o deshagas algo aparecerá aquí."
-            : $"{_history.Count} puntos guardados · el más reciente arriba";
+            ? L.T("Aún no hay cambios. Cada vez que apliques o deshagas algo aparecerá aquí.")
+            : L.F("{0} puntos guardados · el más reciente arriba", _history.Count);
     }
 
     void RestoreHistory_Click(object sender, RoutedEventArgs e)
@@ -1714,7 +1749,7 @@ public partial class MainWindow : Window
     {
         var current = _history.LastOrDefault();
         var target = current?.UndoTarget is { } id ? _history.FirstOrDefault(h => h.Id == id) : null;
-        if (target is null) { ShowToast("No hay ningún cambio que deshacer."); return; }
+        if (target is null) { ShowToast(L.T("No hay ningún cambio que deshacer.")); return; }
         _ = RestoreToAsync(target);
     }
 
@@ -1730,12 +1765,12 @@ public partial class MainWindow : Window
 
         int startupChanges = 0, failed = 0;
         var okList = new List<TweakVM>();
-        await RunBusy($"Volviendo a «{target.Title}»", async report =>
+        await RunBusy(L.F("Volviendo a «{0}»", target.Title), async report =>
         {
             var steps = toRevert.Select(v => (v, false)).Concat(toApply.Select(v => (v, true))).ToList();
             if (steps.Count > 0) okList = await RunTweakSteps(steps, report);
             failed = steps.Count - okList.Count;
-            report("Programas de inicio");
+            report(L.T("Programas de inicio"));
             startupChanges = await Task.Run(() =>
             {
                 int n = 0;
@@ -1744,7 +1779,7 @@ public partial class MainWindow : Window
                 return n;
             });
             if (steps.Count + startupChanges > 0)
-                await BusyFinish("Listo", $"El equipo está como en «{target.Title}»", failed == 0);
+                await BusyFinish(L.T("Listo"), L.F("El equipo está como en «{0}»", target.Title), failed == 0);
         });
 
         await RefreshStatusAsync();
@@ -1753,15 +1788,15 @@ public partial class MainWindow : Window
 
         if (toRevert.Count + toApply.Count + startupChanges == 0)
         {
-            ShowToast("Ya estabas en ese punto: no había nada que cambiar.");
+            ShowToast(L.T("Ya estabas en ese punto: no había nada que cambiar."));
             return;
         }
         // Desde la vuelta atrás, «Deshacer último» sigue retrocediendo desde el punto de destino.
-        await RecordHistoryAsync($"Vuelta a «{target.Title}» ({target.At:HH:mm})",
-            $"{toRevert.Count} deshechos, {toApply.Count} reaplicados, {startupChanges} programas de inicio", target.UndoTarget);
-        Log.Write($"Historial: vuelta a «{target.Title}» ({toRevert.Count} deshechos, {toApply.Count} reaplicados, {startupChanges} inicio).");
-        ShowToast($"Listo: el equipo está como en «{target.Title}». " +
-                  (failed > 0 ? $"{failed} con errores (ver Actividad). " : ""));
+        await RecordHistoryAsync(L.F("Vuelta a «{0}» ({1:HH:mm})", target.Title, target.At),
+            L.F("{0} deshechos, {1} reaplicados, {2} programas de inicio", toRevert.Count, toApply.Count, startupChanges), target.UndoTarget);
+        Log.Write(L.F("Historial: vuelta a «{0}» ({1} deshechos, {2} reaplicados, {3} inicio).", target.Title, toRevert.Count, toApply.Count, startupChanges));
+        ShowToast(L.F("Listo: el equipo está como en «{0}». ", target.Title) +
+                  (failed > 0 ? L.F("{0} con errores (ver Actividad). ", failed) : ""));
         NoteReboot(okList);
     }
 
@@ -1775,21 +1810,21 @@ public partial class MainWindow : Window
     bool _libLoaded;
 
     List<GameCardVM> _libCards = new();
-    string _libFilter = "Todos";
+    string _libFilter = L.T("Todos");
     GameCardVM? _featured;
 
     async Task LoadLibraryAsync()
     {
-        GameLibHint.Text = "Buscando tus juegos…";
+        GameLibHint.Text = L.T("Buscando tus juegos…");
         List<GameEntry> games;
         try { games = await Task.Run(GameLibrary.Scan); }
-        catch (Exception ex) { GameLibHint.Text = "No se pudo leer tu biblioteca: " + ex.Message; return; }
+        catch (Exception ex) { GameLibHint.Text = L.T("No se pudo leer tu biblioteca: ") + ex.Message; return; }
         _libLoaded = true;
         _libCards = games.Select(g => new GameCardVM(g)).ToList();
         GameLibHint.Text = games.Count == 0
-            ? "No he encontrado juegos de Steam, Epic ni de la Microsoft Store. Usa «Añadir juego» para los demás."
-            : $"{games.Count} {(games.Count == 1 ? "juego instalado" : "juegos instalados")} · pasa el ratón por uno para verlo arriba y púlsalo para jugar";
-        if (_libFilter != "Todos" && !_libCards.Any(c => c.Source == _libFilter)) _libFilter = "Todos";
+            ? L.T("No he encontrado juegos de Steam, Epic ni de la Microsoft Store. Usa «Añadir juego» para los demás.")
+            : L.F("{0} {1} · pasa el ratón por uno para verlo arriba y púlsalo para jugar", games.Count, games.Count == 1 ? L.T("juego instalado") : L.T("juegos instalados"));
+        if (_libFilter != L.T("Todos") && !_libCards.Any(c => c.Source == _libFilter)) _libFilter = L.T("Todos");
         BuildFilterBar();
         ApplyLibraryFilter();
         SetFeatured(_libCards.FirstOrDefault(), animate: false);
@@ -1798,7 +1833,7 @@ public partial class MainWindow : Window
     void BuildFilterBar()
     {
         GameFilterBar.Children.Clear();
-        var groups = new List<(string Name, int Count)> { ("Todos", _libCards.Count) };
+        var groups = new List<(string Name, int Count)> { (L.T("Todos"), _libCards.Count) };
         groups.AddRange(_libCards.GroupBy(c => c.Source).OrderByDescending(g => g.Count()).Select(g => (g.Key, g.Count())));
         foreach (var (name, count) in groups)
         {
@@ -1826,7 +1861,7 @@ public partial class MainWindow : Window
     void ApplyLibraryFilter()
     {
         var q = GameSearch.Text.Trim();
-        var list = _libCards.Where(c => (_libFilter == "Todos" || c.Source == _libFilter)
+        var list = _libCards.Where(c => (_libFilter == L.T("Todos") || c.Source == _libFilter)
                                         && (q.Length == 0 || c.Title.Contains(q, StringComparison.CurrentCultureIgnoreCase))).ToList();
         GameLibraryList.ItemsSource = list;
         GameNoResults.Visibility = list.Count == 0 && _libCards.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -1843,11 +1878,11 @@ public partial class MainWindow : Window
     {
         if (c is null)
         {
-            FeatLabel.Text = "TU BIBLIOTECA";
-            FeatTitle.Text = "Añade tus juegos";
+            FeatLabel.Text = L.T("TU BIBLIOTECA");
+            FeatTitle.Text = L.T("Añade tus juegos");
             FeatTitle.Visibility = Visibility.Visible;
             FeatLogo.Visibility = Visibility.Collapsed;
-            FeatMeta.Text = "Aparecen solos los de Steam, Epic y la Microsoft Store.";
+            FeatMeta.Text = L.T("Aparecen solos los de Steam, Epic y la Microsoft Store.");
             FeatPlay.Visibility = FeatOpen.Visibility = Visibility.Collapsed;
             FeatBg.Background = new LinearGradientBrush(Color.FromRgb(0x25, 0x1B, 0x4D), Color.FromRgb(0x0A, 0x2E, 0x3A), 45);
             return;
@@ -1855,7 +1890,7 @@ public partial class MainWindow : Window
         if (c == _featured && animate) return;
         _featured = c;
         bool recent = c == _libCards.FirstOrDefault() && c.G.LastPlayed is not null;
-        FeatLabel.Text = recent ? "SEGUIR JUGANDO" : c.Source.ToUpperInvariant();
+        FeatLabel.Text = recent ? L.T("SEGUIR JUGANDO") : c.Source.ToUpperInvariant();
         FeatTitle.Text = c.Title;
         FeatTitle.Visibility = c.TitleVisibility;
         FeatLogo.Source = c.LogoImage;
@@ -1897,17 +1932,17 @@ public partial class MainWindow : Window
         try
         {
             GameLibrary.Launch(c.G);
-            Log.Write($"Jugar: {c.Title} ({c.Source})");
-            ShowToast($"Abriendo {c.Title}…" + (_game?.Active == true ? " El modo juego está activo: al terminar, pulsa «Terminar y restaurar»." : ""));
+            Log.Write(L.F("Jugar: {0} ({1})", c.Title, c.Source));
+            ShowToast(L.F("Abriendo {0}…", c.Title) + (_game?.Active == true ? L.T(" El modo juego está activo: al terminar, pulsa «Terminar y restaurar».") : ""));
         }
-        catch (Exception ex) { ShowToast("No se pudo abrir el juego: " + ex.Message); }
+        catch (Exception ex) { ShowToast(L.T("No se pudo abrir el juego: ") + ex.Message); }
     }
 
     void GameOptToggle_Click(object sender, RoutedEventArgs e)
     {
         bool open = GameOptBox.Visibility != Visibility.Visible;
         GameOptBox.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        GameOptToggleText.Text = open ? "Ocultar opciones" : "Personalizar";
+        GameOptToggleText.Text = open ? L.T("Ocultar opciones") : L.T("Personalizar");
         GameOptToggleIcon.Text = open ? "" : "";
         if (open) Motion.StaggerChildren(GameOptBox, 60, 12);
     }
@@ -1919,13 +1954,13 @@ public partial class MainWindow : Window
         int apps = _gameApps.Count(a => a.IsSelected), svcs = _gameSvcs.Count(s => s.IsSelected && s.Running);
         var parts = new List<string>
         {
-            apps == 0 ? "no cerrará apps" : $"cerrará {apps} {(apps == 1 ? "app" : "apps")}",
-            svcs == 0 ? "no hay tareas de fondo que pausar" : $"pausará {svcs} {(svcs == 1 ? "tarea" : "tareas")} de fondo"
+            apps == 0 ? L.T("no cerrará apps") : L.F("cerrará {0} {1}", apps, apps == 1 ? L.T("app") : L.T("apps")),
+            svcs == 0 ? L.T("no hay tareas de fondo que pausar") : L.F("pausará {0} {1} de fondo", svcs, svcs == 1 ? L.T("tarea") : L.T("tareas"))
         };
-        if (GamePower.IsChecked == true && GamePower.IsEnabled && !GamePowerSub.Text.StartsWith("Ya usas")) parts.Add("máximo rendimiento");
-        if (GameMem.IsChecked == true) parts.Add("liberará memoria");
-        if (GameSilence.IsChecked == true && !GameSilenceSub.Text.StartsWith("Ya tienes")) parts.Add("silenciará notificaciones");
-        if (GameTimer.IsChecked == true && GameTimer.IsEnabled) parts.Add("temporizador de 0,5 ms");
+        if (GamePower.IsChecked == true && GamePower.IsEnabled && !GamePowerSub.Text.StartsWith(L.T("Ya usas «{0}»: no hace falta cambiarlo.").Split('{')[0])) parts.Add(L.T("máximo rendimiento"));
+        if (GameMem.IsChecked == true) parts.Add(L.T("liberará memoria"));
+        if (GameSilence.IsChecked == true && GameSilenceSub.Text != L.T("Ya tienes las notificaciones desactivadas.")) parts.Add(L.T("silenciará notificaciones"));
+        if (GameTimer.IsChecked == true && GameTimer.IsEnabled) parts.Add(L.T("temporizador de 0,5 ms"));
         var s = string.Join(" · ", parts);
         GameOptSummary.Text = char.ToUpper(s[0]) + s[1..] + ".";
     }
@@ -1934,14 +1969,14 @@ public partial class MainWindow : Window
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Elige el juego (su .exe o su acceso directo)",
-            Filter = "Juegos (*.exe;*.lnk)|*.exe;*.lnk",
+            Title = L.T("Elige el juego (su .exe o su acceso directo)"),
+            Filter = L.T("Juegos (*.exe;*.lnk)|*.exe;*.lnk"),
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)
         };
         if (dlg.ShowDialog(this) != true) return;
         var exe = GameLibrary.ResolveShortcut(dlg.FileName);
-        if (!exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || !File.Exists(exe)) { ShowToast("Ese acceso directo no lleva a un programa (.exe)."); return; }
-        string title = Path.GetFileNameWithoutExtension(dlg.FileName).Replace(" - Acceso directo", "");
+        if (!exe.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || !File.Exists(exe)) { ShowToast(L.T("Ese acceso directo no lleva a un programa (.exe).")); return; }
+        string title = Path.GetFileNameWithoutExtension(dlg.FileName).Replace(" - Acceso directo", "").Replace(" - Shortcut", "").Replace(" — ярлык", "");
         try
         {
             var d = FileVersionInfo.GetVersionInfo(exe).FileDescription;
@@ -1949,7 +1984,7 @@ public partial class MainWindow : Window
         }
         catch { }
         GameLibrary.AddCustom(title, exe);
-        ShowToast($"«{title}» añadido a tus juegos.");
+        ShowToast(L.F("«{0}» añadido a tus juegos.", title));
         await LoadLibraryAsync();
     }
 
@@ -1957,7 +1992,7 @@ public partial class MainWindow : Window
     {
         if (((Button)sender).Tag is not GameCardVM c || !c.Custom) return;
         GameLibrary.RemoveCustom(c.G.Launch);
-        ShowToast($"«{c.Title}» quitado de la lista (el juego no se desinstala).");
+        ShowToast(L.F("«{0}» quitado de la lista (el juego no se desinstala).", c.Title));
         await LoadLibraryAsync();
     }
 
@@ -1971,7 +2006,7 @@ public partial class MainWindow : Window
     /// <summary>Lee qué hay abierto y en marcha (no cambia nada).</summary>
     async Task GameDetectAsync()
     {
-        GameAppsEmpty.Text = "Detectando apps abiertas…";
+        GameAppsEmpty.Text = L.T("Detectando apps abiertas…");
         GameAppsEmpty.Visibility = Visibility.Visible;
         var (apps, svcs, plans, timer, toastOn) = await Task.Run(() =>
         {
@@ -1989,19 +2024,19 @@ public partial class MainWindow : Window
         _gameDetected = true;
         GameApps.ItemsSource = apps;
         GameServices.ItemsSource = svcs;
-        GameAppsEmpty.Text = "No hay apps innecesarias abiertas ahora mismo.";
+        GameAppsEmpty.Text = L.T("No hay apps innecesarias abiertas ahora mismo.");
         GameAppsEmpty.Visibility = apps.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
-        if (plans.Best is null) { GamePower.IsChecked = false; GamePower.IsEnabled = false; GamePowerSub.Text = "No hay un plan de alto rendimiento en este equipo."; }
-        else if (plans.Best == plans.Active) GamePowerSub.Text = $"Ya usas «{plans.ActiveName}»: no hace falta cambiarlo.";
-        else GamePowerSub.Text = $"Cambia de «{plans.ActiveName}» a «{plans.BestName}» mientras juegas.";
+        if (plans.Best is null) { GamePower.IsChecked = false; GamePower.IsEnabled = false; GamePowerSub.Text = L.T("No hay un plan de alto rendimiento en este equipo."); }
+        else if (plans.Best == plans.Active) GamePowerSub.Text = L.F("Ya usas «{0}»: no hace falta cambiarlo.", plans.ActiveName);
+        else GamePowerSub.Text = L.F("Cambia de «{0}» a «{1}» mientras juegas.", plans.ActiveName, plans.BestName);
 
         GameTimer.IsEnabled = timer;
         if (!timer) GameTimer.IsChecked = false;
         GameTimerSub.Text = timer
-            ? "Pide a Windows un temporizador de 0,5 ms: entradas y frames más regulares."
-            : "Necesita el ajuste «Resolución de temporizador global» (sección Rendimiento) y reiniciar.";
-        GameSilenceSub.Text = toastOn ? "Nada de avisos a mitad de partida." : "Ya tienes las notificaciones desactivadas.";
+            ? L.T("Pide a Windows un temporizador de 0,5 ms: entradas y frames más regulares.")
+            : L.T("Necesita el ajuste «Resolución de temporizador global» (sección Rendimiento) y reiniciar.");
+        GameSilenceSub.Text = toastOn ? L.T("Nada de avisos a mitad de partida.") : L.T("Ya tienes las notificaciones desactivadas.");
         foreach (var a in apps) a.PropertyChanged += (_, ev) => { if (ev.PropertyName == nameof(GameAppVM.IsSelected)) UpdateGameOptSummary(); };
         foreach (var sv in svcs) sv.PropertyChanged += (_, ev) => { if (ev.PropertyName == nameof(GameServiceVM.IsSelected)) UpdateGameOptSummary(); };
         UpdateGameOptSummary();
@@ -2020,30 +2055,30 @@ public partial class MainWindow : Window
         var svcs = _gameSvcs.Where(s => s.IsSelected && s.Running).ToList();
         var windows = close.Where(a => !a.Background).Select(a => a.Name).ToList();
         if (windows.Count > 0 && MessageBox.Show(this,
-                $"Se cerrarán estas ventanas: {string.Join(", ", windows)}.\n\nGuarda lo que tengas abierto en ellas. ¿Continuar?",
-                "Modo juego", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return false;
+                L.F("Se cerrarán estas ventanas: {0}.\n\nGuarda lo que tengas abierto en ellas. ¿Continuar?", string.Join(", ", windows)),
+                L.T("Modo juego"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return false;
 
         var opts = new GameOptions(close, svcs, GamePower.IsChecked == true, GameMem.IsChecked == true,
             GameSilence.IsChecked == true, GameTimer.IsChecked == true && GameTimer.IsEnabled, GameReopen.IsChecked == true);
         int total = close.Count + svcs.Count + (opts.PowerPlan ? 1 : 0) + (opts.FreeMemory ? 1 : 0) + (opts.Silence ? 1 : 0) + (opts.Timer ? 1 : 0);
         GameSession? s = null;
-        await RunBusy("Preparando tu PC para jugar", async report =>
+        await RunBusy(L.T("Preparando tu PC para jugar"), async report =>
         {
             int done = 0;
-            BusyProgress(0, Math.Max(1, total), "pasos");
+            BusyProgress(0, Math.Max(1, total), L.T("pasos"));
             s = await Task.Run(() => GameMode.Start(opts, (text, ok) => Dispatcher.Invoke(() =>
             {
                 report(text);
                 BusyLogAdd(text, ok);
                 BusyProgress(++done, Math.Max(1, total), "pasos");
             })));
-            await BusyFinish("¡Listo para jugar!", $"{s.ClosedNames.Count} apps cerradas · {s.StoppedServices.Count} tareas pausadas · {s.FreedMb:0} MB liberados", true);
+            await BusyFinish(L.T("¡Listo para jugar!"), L.F("{0} apps cerradas · {1} tareas pausadas · {2:0} MB liberados", s.ClosedNames.Count, s.StoppedServices.Count, s.FreedMb), true);
         });
         if (s is null) return false;
         _game = s;
-        Log.Write($"Modo juego activado: {s.ClosedNames.Count} apps cerradas, {s.StoppedServices.Count} servicios pausados, {s.FreedMb:0} MB liberados.");
+        Log.Write(L.F("Modo juego activado: {0} apps cerradas, {1} servicios pausados, {2:0} MB liberados.", s.ClosedNames.Count, s.StoppedServices.Count, s.FreedMb));
         UpdateGameUI();
-        ShowToast("Modo juego activo. Cuando termines de jugar, vuelve aquí y pulsa «Terminar y restaurar».");
+        ShowToast(L.T("Modo juego activo. Cuando termines de jugar, vuelve aquí y pulsa «Terminar y restaurar»."));
         return true;
     }
 
@@ -2054,7 +2089,7 @@ public partial class MainWindow : Window
         if (_game is not { } s) return;
         var played = DateTime.Now - s.StartedAt;
         int total = (s.Timer ? 1 : 0) + (s.PrevPowerScheme is null ? 0 : 1) + (s.ToastsChanged ? 1 : 0) + s.StoppedServices.Count + (s.Reopen ? s.ClosedPaths.Distinct().Count() : 0);
-        await RunBusy("Dejando tu PC como estaba", async report =>
+        await RunBusy(L.T("Dejando tu PC como estaba"), async report =>
         {
             int done = 0;
             BusyProgress(0, Math.Max(1, total), "pasos");
@@ -2064,10 +2099,10 @@ public partial class MainWindow : Window
                 BusyLogAdd(text, ok);
                 BusyProgress(++done, Math.Max(1, total), "pasos");
             })));
-            await BusyFinish("Todo como estaba", $"Sesión de juego de {(played.TotalHours >= 1 ? $"{(int)played.TotalHours} h {played.Minutes} min" : $"{Math.Max(1, (int)played.TotalMinutes)} min")}", true);
+            await BusyFinish(L.T("Todo como estaba"), L.F("Sesión de juego de {0}", played.TotalHours >= 1 ? L.F("{0} h {1} min", (int)played.TotalHours, played.Minutes) : L.F("{0} min", Math.Max(1, (int)played.TotalMinutes))), true);
         });
         _game = null;
-        Log.Write($"Modo juego terminado tras {played.TotalMinutes:0} min: todo restaurado.");
+        Log.Write(L.F("Modo juego terminado tras {0:0} min: todo restaurado.", played.TotalMinutes));
         UpdateGameUI();
         _gameDetected = false;
         if (_section == "juego") _ = GameDetectAsync();
@@ -2088,21 +2123,21 @@ public partial class MainWindow : Window
         GameHero.Background = Palette.B(on ? "#D90C2A21" : "#B30E1220");
         if (on && _game is { } s)
         {
-            GameState.Text = "MODO JUEGO ACTIVO";
+            GameState.Text = L.T("MODO JUEGO ACTIVO");
             GameState.Foreground = Palette.BasicFg;
-            GameTitle.Text = $"Activo desde las {s.StartedAt:HH:mm}";
-            GameSub.Text = "Al terminar, pulsa «Terminar y restaurar». Si cierras WinRaptor, lo restaura solo.";
-            GameStatApps.Text = $"{s.ClosedNames.Count} apps cerradas";
-            GameStatSvc.Text = $"{s.StoppedServices.Count} tareas pausadas";
-            GameStatRam.Text = $"{s.FreedMb:0} MB liberados";
-            GameStatPower.Text = s.PowerSchemeName is { } p ? p : "Máximo rendimiento";
+            GameTitle.Text = L.F("Activo desde las {0:HH:mm}", s.StartedAt);
+            GameSub.Text = L.T("Al terminar, pulsa «Terminar y restaurar». Si cierras WinRaptor, lo restaura solo.");
+            GameStatApps.Text = L.F("{0} apps cerradas", s.ClosedNames.Count);
+            GameStatSvc.Text = L.F("{0} tareas pausadas", s.StoppedServices.Count);
+            GameStatRam.Text = L.F("{0:0} MB liberados", s.FreedMb);
+            GameStatPower.Text = s.PowerSchemeName is { } p ? p : L.T("Máximo rendimiento");
         }
         else
         {
-            GameState.Text = "MODO JUEGO";
+            GameState.Text = L.T("MODO JUEGO");
             GameState.Foreground = Palette.B("#A5B4FC");
-            GameTitle.Text = "Listo para activar";
-            GameSub.Text = "Cierra lo que sobra, pausa tareas de fondo y pone tu PC al máximo. Al terminar, todo vuelve a como estaba.";
+            GameTitle.Text = L.T("Listo para activar");
+            GameSub.Text = L.T("Cierra lo que sobra, pausa tareas de fondo y pone tu PC al máximo. Al terminar, todo vuelve a como estaba.");
         }
     }
 
@@ -2144,7 +2179,7 @@ public partial class MainWindow : Window
         int missing = lvl > 0 ? _all.Count(v => v.T.Rank <= lvl && v.IsAvailable && !v.IsApplied) : 0;
         int next = pkey == "none" ? 1 : lvl < 3 && lvl > 0 ? lvl + 1 : 0;
         int nextMissing = next > 0 ? _all.Count(v => v.T.Rank <= next && v.IsAvailable && !v.IsApplied) : 0;
-        string nextName = next switch { 1 => "Básico", 2 => "Medio", 3 => "Avanzado", _ => "" };
+        string nextName = next switch { 1 => L.T("Básico"), 2 => L.T("Medio"), 3 => L.T("Avanzado"), _ => "" };
         return new AdvisorInput(Environment.TickCount64 / 86_400_000.0, freePct, freeGb, ram, startup,
             _settings.RebootPendingSince is not null, _settings.RebootReasons.Count, pname, pkey, cov,
             nextMissing, nextName, missing, _all.Count, _all.Count(v => v.IsApplied));
@@ -2160,19 +2195,19 @@ public partial class MainWindow : Window
 
         int bad = tips.Count(x => x.Level == Severity.Bad), warn = tips.Count(x => x.Level == Severity.Warn), info = tips.Count(x => x.Level == Severity.Info);
         int score = Advisor.Score(tips);
-        TipsBad.Text = $"{bad} {(bad == 1 ? "importante" : "importantes")}";
-        TipsWarn.Text = $"{warn} {(warn == 1 ? "recomendado" : "recomendados")}";
-        TipsInfo.Text = $"{info} {(info == 1 ? "sugerencia" : "sugerencias")}";
-        TipsTitle.Text = bad > 0 ? "Hay cosas importantes que arreglar"
-            : warn > 0 ? "Tu PC va bien, pero puede ir mejor"
-            : score >= 95 ? "Tu PC está en plena forma" : "Tu PC está en buena forma";
+        TipsBad.Text = $"{bad} {(bad == 1 ? L.T("importante") : L.T("importantes"))}";
+        TipsWarn.Text = $"{warn} {(warn == 1 ? L.T("recomendado") : L.T("recomendados"))}";
+        TipsInfo.Text = $"{info} {(info == 1 ? L.T("sugerencia") : L.T("sugerencias"))}";
+        TipsTitle.Text = bad > 0 ? L.T("Hay cosas importantes que arreglar")
+            : warn > 0 ? L.T("Tu PC va bien, pero puede ir mejor")
+            : score >= 95 ? L.T("Tu PC está en plena forma") : L.T("Tu PC está en buena forma");
         TipsSummary.Text = bad + warn == 0
-            ? "No hay nada urgente. Revisa las sugerencias cuando quieras."
-            : $"Empieza por {(bad > 0 ? "lo importante" : "lo recomendado")}: cada consejo tiene un botón que te lleva directamente a resolverlo.";
+            ? L.T("No hay nada urgente. Revisa las sugerencias cuando quieras.")
+            : L.F("Empieza por {0}: cada consejo tiene un botón que te lleva directamente a resolverlo.", bad > 0 ? L.T("lo importante") : L.T("lo recomendado"));
         TipsAllGood.Visibility = bad + warn == 0 ? Visibility.Visible : Visibility.Collapsed;
-        TipsCheckedAt.Text = _insights.CheckedAt is { } c ? $"Última revisión: {c:dd/MM HH:mm}" : "Aún sin revisión completa";
+        TipsCheckedAt.Text = _insights.CheckedAt is { } c ? L.F("Última revisión: {0:dd/MM HH:mm}", c) : L.T("Aún sin revisión completa");
         int hidden = _insights.Dismissed.Count;
-        TipsRestoreHidden.Content = hidden > 0 ? $"Mostrar {hidden} {(hidden == 1 ? "oculto" : "ocultos")}" : "";
+        TipsRestoreHidden.Content = hidden > 0 ? L.F("Mostrar {0} {1}", hidden, hidden == 1 ? L.T("oculto") : L.T("ocultos")) : "";
         TipsRestoreHidden.Visibility = hidden > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         var (col, glow) = score >= 80 ? (Palette.BasicFg, Color.FromRgb(0x34, 0xD3, 0x99))
@@ -2187,25 +2222,25 @@ public partial class MainWindow : Window
     async void TipsCheck_Click(object sender, RoutedEventArgs e)
     {
         List<DiagResult> diag = new();
-        await RunBusy("Revisando tu PC…", async report =>
+        await RunBusy(L.T("Revisando tu PC…"), async report =>
         {
-            BusyProgress(0, 2, "comprobaciones");
-            report("Diagnóstico: disco, memoria, errores del sistema, drivers y seguridad");
+            BusyProgress(0, 2, L.T("comprobaciones"));
+            report(L.T("Diagnóstico: disco, memoria, errores del sistema, drivers y seguridad"));
             diag = await Task.Run(Diagnostics.Run);
-            BusyLogAdd("Diagnóstico del sistema", true);
+            BusyLogAdd(L.T("Diagnóstico del sistema"), true);
             BusyProgress(1, 2, "comprobaciones");
-            report("Buscando tu último punto de restauración");
+            report(L.T("Buscando tu último punto de restauración"));
             var rp = await Task.Run(SystemTools.LastRestorePoint);
             _insights.RestorePointAt = rp;
             _insights.RestoreCheckedAt = DateTime.Now;
-            BusyLogAdd("Punto de restauración", true);
+            BusyLogAdd(L.T("Punto de restauración"), true);
             BusyProgress(2, 2, "comprobaciones");
         });
         ApplyDiagResults(diag);
         _insights.CheckedAt = DateTime.Now;
         _insights.Save();
         await ShowTipsAsync();
-        ShowToast("Revisión terminada. Los consejos están actualizados.");
+        ShowToast(L.T("Revisión terminada. Los consejos están actualizados."));
     }
 
     async void TipAction_Click(object sender, RoutedEventArgs e)
@@ -2228,7 +2263,7 @@ public partial class MainWindow : Window
             case "tool:clean":
             {
                 string msg = "";
-                await RunBusy("Limpiando temporales…", async _ => msg = await Task.Run(SystemTools.CleanTemp));
+                await RunBusy(L.T("Limpiando temporales…"), async _ => msg = await Task.Run(SystemTools.CleanTemp));
                 Log.Write(msg);
                 ShowToast(msg.Contains('\n') ? msg.Split('\n')[0] : msg);
                 LoadSystemInfo();
@@ -2238,7 +2273,7 @@ public partial class MainWindow : Window
             case "tool:restore":
             {
                 string msg = "";
-                await RunBusy("Creando punto de restauración…", async _ => msg = await Task.Run(SystemTools.CreateRestorePoint));
+                await RunBusy(L.T("Creando punto de restauración…"), async _ => msg = await Task.Run(SystemTools.CreateRestorePoint));
                 Log.Write(msg);
                 ShowToast(msg);
                 _insights.RestorePointAt = await Task.Run(SystemTools.LastRestorePoint);
@@ -2267,13 +2302,12 @@ public partial class MainWindow : Window
 
     void ApplyDiagResults(List<DiagResult> results)
     {
-        _diagRan = true;
         DiagList.ItemsSource = results.Select(r => new DiagVM(r)).ToList();
         int bad = results.Count(r => r.Level == Severity.Bad), warn = results.Count(r => r.Level == Severity.Warn);
         DiagSummary.Text = bad + warn == 0
-            ? $"Todo en orden · {results.Count} comprobaciones"
-            : $"{bad} problemas · {warn} avisos · {results.Count} comprobaciones";
-        Log.Write("Diagnóstico: " + DiagSummary.Text);
+            ? L.F("Todo en orden · {0} comprobaciones", results.Count)
+            : L.F("{0} problemas · {1} avisos · {2} comprobaciones", bad, warn, results.Count);
+        Log.Write(L.T("Diagnóstico: ") + DiagSummary.Text);
         _insights.DiagAt = DateTime.Now;
         _insights.Diag = results;
         _insights.Save();
@@ -2281,7 +2315,7 @@ public partial class MainWindow : Window
 
     // ---------- Drivers ----------
 
-    bool _driversLoaded, _drvSearching;
+    bool _drvSearching;
     List<DriverUpdate> _drvUpdates = new();
     List<DriverInfo> _drvThird = new();
     List<DeviceProblem> _drvProblems = new();
@@ -2291,13 +2325,12 @@ public partial class MainWindow : Window
     async Task LoadDriversAsync(bool searchUpdates)
     {
         (List<DriverInfo> Third, int Total, List<DeviceProblem> Problems)? inv = null;
-        await RunBusy("Revisando tus drivers…", async report =>
+        await RunBusy(L.T("Revisando tus drivers…"), async report =>
         {
-            report("Leyendo los drivers instalados y el estado de cada dispositivo");
+            report(L.T("Leyendo los drivers instalados y el estado de cada dispositivo"));
             inv = await Task.Run(Drivers.Inventory);
         });
         if (inv is not { } r) return;
-        _driversLoaded = true;
         _drvThird = r.Third;
         _drvProblems = r.Problems;
         _insights.DriversAt = DateTime.Now;
@@ -2310,13 +2343,13 @@ public partial class MainWindow : Window
 
         int old = r.Third.Count(d => d.IsOld);
         DrvKpiTotal.Text = r.Third.Count.ToString();
-        DrvKpiTotalSub.Text = $"de fabricantes · {r.Total} drivers en total";
+        DrvKpiTotalSub.Text = L.F("de fabricantes · {0} drivers en total", r.Total);
         DrvKpiProblems.Text = r.Problems.Count.ToString();
         DrvKpiProblems.Foreground = r.Problems.Count > 0 ? Palette.HighFg : Palette.BasicFg;
         DrvKpiOld.Text = old.ToString();
         DrvKpiOld.Foreground = old > 0 ? Palette.MediumFg : Palette.BasicFg;
-        DrvListHint.Text = old > 0 ? $"{old} con más de 3 años: si Windows Update no los actualiza, búscalos en la web del fabricante" : "Los de Microsoft se actualizan solos con Windows";
-        Log.Write($"Drivers: {r.Third.Count} de fabricantes, {old} antiguos, {r.Problems.Count} dispositivos con problemas.");
+        DrvListHint.Text = old > 0 ? L.F("{0} con más de 3 años: si Windows Update no los actualiza, búscalos en la web del fabricante", old) : L.T("Los de Microsoft se actualizan solos con Windows");
+        Log.Write(L.F("Drivers: {0} de fabricantes, {1} antiguos, {2} dispositivos con problemas.", r.Third.Count, old, r.Problems.Count));
         UpdateDriverSummary();
         if (searchUpdates) _ = SearchDriverUpdatesAsync();
     }
@@ -2346,16 +2379,16 @@ public partial class MainWindow : Window
             DrvKpiUpdates.Foreground = list.Count > 0 ? Palette.MediumFg : Palette.BasicFg;
             foreach (var u in list) u.PropertyChanged += (_, ev) => { if (ev.PropertyName == nameof(DriverUpdate.IsSelected)) UpdateDriverInstallButton(); };
             UpdateDriverInstallButton();
-            Log.Write($"Windows Update: {list.Count} drivers nuevos ({sw.Elapsed.TotalSeconds:0} s).");
+            Log.Write(L.F("Windows Update: {0} drivers nuevos ({1:0} s).", list.Count, sw.Elapsed.TotalSeconds));
             if (list.Count > 0 && _section == "drivers")
-                ShowToast($"Hay {list.Count} {(list.Count == 1 ? "driver nuevo" : "drivers nuevos")}. Revísalos y pulsa «Instalar seleccionados».");
+                ShowToast(L.F("Hay {0} {1}. Revísalos y pulsa «Instalar seleccionados».", list.Count, list.Count == 1 ? L.T("driver nuevo") : L.T("drivers nuevos")));
         }
         catch (Exception ex)
         {
             DrvError.Visibility = Visibility.Visible;
             DrvErrorText.Text = ex.Message;
             DrvKpiUpdates.Text = "?";
-            Log.Write("Búsqueda de drivers: " + ex.Message);
+            Log.Write(L.T("Búsqueda de drivers: ") + ex.Message);
         }
         finally
         {
@@ -2368,57 +2401,57 @@ public partial class MainWindow : Window
 
     void UpdateDriverInstallButton()
     {
-        int n = _drvUpdates.Count(u => u.IsSelected && u.Status != "Instalado");
+        int n = _drvUpdates.Count(u => u.IsSelected && u.Status != L.T("Instalado"));
         DriverInstallBtn.IsEnabled = n > 0 && !_drvSearching;
-        DriverInstallText.Text = n > 0 ? $"Instalar {n} {(n == 1 ? "driver" : "drivers")}" : "Instalar seleccionados";
+        DriverInstallText.Text = n > 0 ? L.F("Instalar {0} {1}", n, n == 1 ? L.T("driver") : L.T("drivers")) : L.T("Instalar seleccionados");
     }
 
     void UpdateDriverSummary()
     {
-        int upd = _drvUpdates.Count(u => u.Status != "Instalado"), probs = _drvProblems.Count;
-        DriverSummary.Text = _drvSearching ? "Consultando Windows Update…"
-            : upd + probs == 0 ? "Todo en orden: sin drivers pendientes ni dispositivos con errores."
-            : string.Join(" · ", new[] { upd > 0 ? $"{upd} por actualizar" : "", probs > 0 ? $"{probs} con problemas" : "" }.Where(s => s.Length > 0));
+        int upd = _drvUpdates.Count(u => u.Status != L.T("Instalado")), probs = _drvProblems.Count;
+        DriverSummary.Text = _drvSearching ? L.T("Consultando Windows Update…")
+            : upd + probs == 0 ? L.T("Todo en orden: sin drivers pendientes ni dispositivos con errores.")
+            : string.Join(" · ", new[] { upd > 0 ? L.F("{0} por actualizar", upd) : "", probs > 0 ? L.F("{0} con problemas", probs) : "" }.Where(s => s.Length > 0));
     }
 
     async void DriverInstall_Click(object sender, RoutedEventArgs e)
     {
-        var todo = _drvUpdates.Where(u => u.IsSelected && u.Status != "Instalado").ToList();
-        if (todo.Count == 0) { ShowToast("Marca los drivers que quieres instalar."); return; }
-        var msg = $"Se van a descargar e instalar {todo.Count} {(todo.Count == 1 ? "driver oficial" : "drivers oficiales")} desde Windows Update.\n\n" +
-                  "Mientras se instalan, la pantalla puede parpadear o la red cortarse unos segundos. ¿Continuar?";
+        var todo = _drvUpdates.Where(u => u.IsSelected && u.Status != L.T("Instalado")).ToList();
+        if (todo.Count == 0) { ShowToast(L.T("Marca los drivers que quieres instalar.")); return; }
+        var msg = L.F("Se van a descargar e instalar {0} {1} desde Windows Update.\n\n", todo.Count, todo.Count == 1 ? L.T("driver oficial") : L.T("drivers oficiales")) +
+                  L.T("Mientras se instalan, la pantalla puede parpadear o la red cortarse unos segundos. ¿Continuar?");
         int olderSel = todo.Count(u => u.Older);
-        if (olderSel > 0) msg = $"⚠ {olderSel} de los marcados son MÁS ANTIGUOS que los que ya tienes y podrían empeorar ese dispositivo.\n\n" + msg;
-        if (MessageBox.Show(this, msg, "Instalar drivers", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (olderSel > 0) msg = L.F("⚠ {0} de los marcados son MÁS ANTIGUOS que los que ya tienes y podrían empeorar ese dispositivo.\n\n", olderSel) + msg;
+        if (MessageBox.Show(this, msg, L.T("Instalar drivers"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         bool restorePoint = RestorePointCheck.IsChecked == true;
         var byId = todo.ToDictionary(u => u.Id);
         Dictionary<string, bool> results = new();
         bool reboot = false;
-        await RunBusy($"Instalando {todo.Count} {(todo.Count == 1 ? "driver" : "drivers")}", async report =>
+        await RunBusy(L.F("Instalando {0} {1}", todo.Count, todo.Count == 1 ? L.T("driver") : L.T("drivers")), async report =>
         {
             if (restorePoint)
             {
-                report("Comprobando el punto de restauración…");
+                report(L.T("Comprobando el punto de restauración…"));
                 try { Log.Write(await Task.Run(SystemTools.EnsureRecentRestorePoint)); }
-                catch (Exception ex) { Log.Write("Punto de restauración: " + ex.Message); }
+                catch (Exception ex) { Log.Write(L.T("Punto de restauración: ") + ex.Message); }
             }
             int done = 0;
             BusyProgress(0, todo.Count, "drivers");
-            foreach (var u in todo) u.Status = "En cola";
+            foreach (var u in todo) u.Status = L.T("En cola");
             (results, reboot) = await Task.Run(() => Drivers.Install(todo.Select(u => u.Id).ToList(), (step, id) => Dispatcher.Invoke(() =>
             {
                 byId.TryGetValue(id ?? "", out var u);
                 switch (step)
                 {
-                    case Drivers.Step.Searching: report("Preparando la descarga desde Windows Update…"); break;
+                    case Drivers.Step.Searching: report(L.T("Preparando la descarga desde Windows Update…")); break;
                     case Drivers.Step.Downloading:
-                        report("Descargando: " + u?.Title);
-                        if (u is not null) { u.Status = "Descargando…"; u.StatusFg = Palette.Native; }
+                        report(L.T("Descargando: ") + u?.Title);
+                        if (u is not null) { u.Status = L.T("Descargando…"); u.StatusFg = Palette.Native; }
                         break;
                     case Drivers.Step.Installing:
-                        report("Instalando: " + u?.Title);
-                        if (u is not null) { u.Status = "Instalando…"; u.StatusFg = Palette.MediumFg; }
+                        report(L.T("Instalando: ") + u?.Title);
+                        if (u is not null) { u.Status = L.T("Instalando…"); u.StatusFg = Palette.MediumFg; }
                         break;
                     case Drivers.Step.Done:
                         BusyProgress(++done, todo.Count, "drivers");
@@ -2428,36 +2461,36 @@ public partial class MainWindow : Window
             foreach (var u in todo)
             {
                 bool ok = results.TryGetValue(u.Id, out var r) && r;
-                u.Status = ok ? "Instalado" : "No se instaló";
+                u.Status = ok ? L.T("Instalado") : L.T("No se instaló");
                 u.StatusFg = ok ? Palette.BasicFg : Palette.HighFg;
                 if (ok) u.IsSelected = false;
-                BusyLogAdd(u.Title, ok, ok ? "instalado" : "");
+                BusyLogAdd(u.Title, ok, ok ? L.T("instalado") : "");
             }
             int okCount = results.Count(kv => kv.Value);
-            await BusyFinish(okCount == todo.Count ? "Drivers instalados" : $"{okCount} de {todo.Count} instalados",
-                reboot ? "Windows necesita reiniciar para terminar" : $"en {_busyClock.Elapsed.TotalSeconds:0} s", okCount == todo.Count);
+            await BusyFinish(okCount == todo.Count ? L.T("Drivers instalados") : L.F("{0} de {1} instalados", okCount, todo.Count),
+                reboot ? L.T("Windows necesita reiniciar para terminar") : L.F("en {0:0} s", _busyClock.Elapsed.TotalSeconds), okCount == todo.Count);
         });
 
         int installed = results.Count(kv => kv.Value);
         UpdateDriverInstallButton();
         UpdateDriverSummary();
-        DrvKpiUpdates.Text = _drvUpdates.Count(u => u.Status != "Instalado").ToString();
-        _insights.DriverUpdates = _drvUpdates.Count(u => !u.Older && u.Status != "Instalado");
+        DrvKpiUpdates.Text = _drvUpdates.Count(u => u.Status != L.T("Instalado")).ToString();
+        _insights.DriverUpdates = _drvUpdates.Count(u => !u.Older && u.Status != L.T("Instalado"));
         _insights.Save();
         if (installed > 0)
-            await RecordHistoryAsync($"Instalados {installed} drivers", string.Join(", ", todo.Where(u => results.GetValueOrDefault(u.Id)).Take(4).Select(u => u.Title)));
-        ShowToast(installed == todo.Count ? $"{installed} {(installed == 1 ? "driver instalado" : "drivers instalados")} correctamente."
-            : $"{installed} de {todo.Count} drivers instalados. Los que fallaron puedes reintentarlos o instalarlos desde Windows Update (ver Actividad).");
+            await RecordHistoryAsync(L.F("Instalados {0} drivers", installed), string.Join(", ", todo.Where(u => results.GetValueOrDefault(u.Id)).Take(4).Select(u => u.Title)));
+        ShowToast(installed == todo.Count ? L.F("{0} {1} correctamente.", installed, installed == 1 ? L.T("driver instalado") : L.T("drivers instalados"))
+            : L.F("{0} de {1} drivers instalados. Los que fallaron puedes reintentarlos o instalarlos desde Windows Update (ver Actividad).", installed, todo.Count));
         if (reboot || installed > 0)
-            NoteRebootItems(todo.Where(u => results.GetValueOrDefault(u.Id)).Select(u => ("Driver: " + u.Title, ImpactKind.Kernel)), ask: reboot);
+            NoteRebootItems(todo.Where(u => results.GetValueOrDefault(u.Id)).Select(u => (L.T("Driver: ") + u.Title, ImpactKind.Kernel)), ask: reboot);
     }
 
     async void DriverRescan_Click(object sender, RoutedEventArgs e)
     {
         string msg = "";
-        await RunBusy("Detectando hardware…", async report =>
+        await RunBusy(L.T("Detectando hardware…"), async report =>
         {
-            report("Buscando dispositivos nuevos o sin driver");
+            report(L.T("Buscando dispositivos nuevos o sin driver"));
             msg = await Task.Run(Drivers.Rescan);
         });
         ShowToast(msg);
@@ -2468,7 +2501,7 @@ public partial class MainWindow : Window
     {
         if (((Button)sender).Tag is not DriverInfo d) return;
         try { Process.Start(new ProcessStartInfo(Drivers.VendorUrl(d)) { UseShellExecute = true }); }
-        catch (Exception ex) { ShowToast("No se pudo abrir el navegador: " + ex.Message); }
+        catch (Exception ex) { ShowToast(L.T("No se pudo abrir el navegador: ") + ex.Message); }
     }
 
     // ---------- Antes y después ----------
@@ -2479,13 +2512,13 @@ public partial class MainWindow : Window
     {
         Snapshot? s = null;
         int active = _all.Count(v => v.IsApplied);
-        await RunBusy("Midiendo el sistema…", async report =>
+        await RunBusy(L.T("Midiendo el sistema…"), async report =>
         {
-            report("Procesos, servicios, memoria y programas de inicio");
-            s = await Task.Run(() => Snapshots.Take("Medición manual", active));
+            report(L.T("Procesos, servicios, memoria y programas de inicio"));
+            s = await Task.Run(() => Snapshots.Take(L.T("Medición manual"), active));
         });
         if (s is null) return;
-        ShowToast($"Medición guardada: {s.Processes} procesos, {s.Services} servicios, {s.RamGb:0.0} GB de RAM en uso.");
+        ShowToast(L.F("Medición guardada: {0} procesos, {1} servicios, {2:0.0} GB de RAM en uso.", s.Processes, s.Services, s.RamGb));
         await ShowBeforeAfterAsync();
     }
 
@@ -2509,8 +2542,8 @@ public partial class MainWindow : Window
 
         // --- Resumen ---
         int days = Math.Max(0, (int)(DateTime.Now - first).TotalDays);
-        BASince.Text = days == 0 ? $"Hoy has aplicado {mine} optimizaciones" : $"{days} {(days == 1 ? "día" : "días")} optimizando · {mine} cambios activos";
-        BASummary.Text = $"Primer cambio el {first:dd/MM/yyyy} a las {first:HH:mm}. El «antes» sale de los valores originales que WinRaptor guardó antes de tocar cada ajuste.";
+        BASince.Text = days == 0 ? L.F("Hoy has aplicado {0} optimizaciones", mine) : L.F("{0} {1} optimizando · {2} cambios activos", days, days == 1 ? L.T("día") : L.T("días"), mine);
+        BASummary.Text = L.F("Primer cambio el {0:dd/MM/yyyy} a las {1:HH:mm}. El «antes» sale de los valores originales que WinRaptor guardó antes de tocar cada ajuste.", first, first);
 
         // --- Tarjetas ---
         string Pct(int n) => $"{(total == 0 ? 0 : 100.0 * n / total):0}%";
@@ -2521,20 +2554,20 @@ public partial class MainWindow : Window
 
         var kpis = new List<CompareVM>
         {
-            new() { Glyph = "", Label = "OPTIMIZACIÓN", Before = Pct(beforeActive), After = Pct(nowActive),
-                    Delta = $"+{(total == 0 ? 0 : 100.0 * mine / total):0} pts", Better = mine > 0 ? true : null,
-                    Note = $"{beforeActive} → {nowActive} de {total} optimizaciones activas" },
-            new() { Glyph = "", Label = "PROGRAMAS DE INICIO",
+            new() { Glyph = "", Label = L.T("OPTIMIZACIÓN"), Before = Pct(beforeActive), After = Pct(nowActive),
+                    Delta = L.F("+{0:0} pts", total == 0 ? 0 : 100.0 * mine / total), Better = mine > 0 ? true : null,
+                    Note = L.F("{0} → {1} de {2} optimizaciones activas", beforeActive, nowActive, total) },
+            new() { Glyph = "", Label = L.T("PROGRAMAS DE INICIO"),
                     Before = startupBefore < 0 ? "—" : startupBefore.ToString(), After = startupNow.ToString(),
                     Delta = startupBefore < 0 || startupBefore == startupNow ? "" : $"{startupNow - startupBefore:+0;−0}",
                     Better = startupBefore < 0 || startupBefore == startupNow ? null : startupNow < startupBefore,
-                    Note = "Programas que arrancan con Windows. Menos = arranque más rápido." },
-            new() { Glyph = "", Label = "SERVICIOS INNECESARIOS", Before = svcBefore.ToString(), After = svcNow.ToString(),
+                    Note = L.T("Programas que arrancan con Windows. Menos = arranque más rápido.") },
+            new() { Glyph = "", Label = L.T("SERVICIOS INNECESARIOS"), Before = svcBefore.ToString(), After = svcNow.ToString(),
                     Delta = svcBefore == svcNow ? "" : $"−{svcBefore - svcNow}", Better = svcBefore == svcNow ? null : true,
-                    Note = "Servicios de la lista de WinRaptor que siguen funcionando en segundo plano." },
-            new() { Glyph = "", Label = "PRIVACIDAD", Before = $"{privBefore}/{priv.Count}", After = $"{privNow}/{priv.Count}",
+                    Note = L.T("Servicios de la lista de WinRaptor que siguen funcionando en segundo plano.") },
+            new() { Glyph = "", Label = L.T("PRIVACIDAD"), Before = $"{privBefore}/{priv.Count}", After = $"{privNow}/{priv.Count}",
                     Delta = privNow == privBefore ? "" : $"+{privNow - privBefore}", Better = privNow == privBefore ? null : true,
-                    Note = "Protecciones de privacidad activas (telemetría, anuncios, IA…)." },
+                    Note = L.T("Protecciones de privacidad activas (telemetría, anuncios, IA…).") },
         };
 
         // Arranque de Windows: media antes y después del primer cambio.
@@ -2546,9 +2579,9 @@ public partial class MainWindow : Window
             double a = bootBefore.TakeLast(10).Average(b => b.Seconds), b2 = bootAfter.Average(b => b.Seconds);
             kpis.Add(new CompareVM
             {
-                Glyph = "\uE916", Label = "ARRANQUE DE WINDOWS", Before = $"{a:0.0} s", After = $"{b2:0.0} s",
+                Glyph = "\uE916", Label = L.T("ARRANQUE DE WINDOWS"), Before = $"{a:0.0} s", After = $"{b2:0.0} s",
                 Delta = $"{(b2 - a) / a * 100:+0;−0} %", Better = b2 < a,
-                Note = $"Media de {Math.Min(10, bootBefore.Count)} arranques antes y {bootAfter.Count} después."
+                Note = L.F("Media de {0} arranques antes y {1} después.", Math.Min(10, bootBefore.Count), bootAfter.Count)
             });
         }
         BAKpis.ItemsSource = kpis;
@@ -2558,7 +2591,7 @@ public partial class MainWindow : Window
         {
             var list = _all.Where(v => v.T.Sec == n.Key).ToList();
             int b = list.Count(v => v.IsApplied && !v.CanUndo), a = list.Count(v => v.IsApplied);
-            return new CompareRow(n.Name, b, a, list.Count, $"{b}", $"{a} de {list.Count}");
+            return new CompareRow(n.Name, b, a, list.Count, $"{b}", L.F("{0} de {1}", a, list.Count));
         }).ToList();
         BACompare.SetData(rows);
 
@@ -2568,19 +2601,19 @@ public partial class MainWindow : Window
         {
             int split = boots.FindIndex(b => b.At >= first);
             BABoot.SplitAt = split;
-            BABoot.SplitLeft = "ANTES";
-            BABoot.SplitRight = "CON WINRAPTOR";
+            BABoot.SplitLeft = L.T("ANTES");
+            BABoot.SplitRight = L.T("CON WINRAPTOR");
             BABoot.Threshold = 0;
             BABoot.SetData(boots.Select(b => b.Seconds).ToList(), true);
             BABootHint.Text = split > 0
-                ? $"Cada punto es un arranque registrado por Windows. La zona marcada empieza con tu primer cambio ({first:dd/MM})."
-                : "Cada punto es un arranque registrado por Windows. Aún no hay arranques anteriores a WinRaptor en el registro.";
+                ? L.F("Cada punto es un arranque registrado por Windows. La zona marcada empieza con tu primer cambio ({0:dd/MM}).", first)
+                : L.T("Cada punto es un arranque registrado por Windows. Aún no hay arranques anteriores a WinRaptor en el registro.");
         }
 
         // --- Mediciones ---
         if (snaps.Count == 0)
         {
-            BAMeasureHint.Text = "Aún no hay mediciones. Pulsa «Medir ahora»: WinRaptor también mide solo al abrirse y antes de cada cambio.";
+            BAMeasureHint.Text = L.T("Aún no hay mediciones. Pulsa «Medir ahora»: WinRaptor también mide solo al abrirse y antes de cada cambio.");
             BAMeasures.ItemsSource = null;
             BAColFirst.Text = BAColLast.Text = "";
         }
@@ -2588,11 +2621,11 @@ public partial class MainWindow : Window
         {
             var f = snaps[0];
             var l = snaps[^1];
-            BAColFirst.Text = $"PRIMERA · {f.At:dd/MM HH:mm}";
-            BAColLast.Text = snaps.Count > 1 ? $"ÚLTIMA · {l.At:dd/MM HH:mm}" : "ÚLTIMA";
+            BAColFirst.Text = L.F("PRIMERA · {0:dd/MM HH:mm}", f.At);
+            BAColLast.Text = snaps.Count > 1 ? L.F("ÚLTIMA · {0:dd/MM HH:mm}", l.At) : L.T("ÚLTIMA");
             BAMeasureHint.Text = snaps.Count == 1
-                ? "Solo hay una medición. Vuelve tras reiniciar o después de aplicar cambios para ver la diferencia."
-                : $"{snaps.Count} mediciones guardadas. WinRaptor mide al abrirse y antes de cada cambio; los efectos de muchos ajustes se notan tras reiniciar.";
+                ? L.T("Solo hay una medición. Vuelve tras reiniciar o después de aplicar cambios para ver la diferencia.")
+                : L.F("{0} mediciones guardadas. WinRaptor mide al abrirse y antes de cada cambio; los efectos de muchos ajustes se notan tras reiniciar.", snaps.Count);
             static MeasureRowVM R(string label, double a, double b, string fmt, string unit) => new()
             {
                 Label = label, First = a.ToString(fmt) + unit, Last = b.ToString(fmt) + unit,
@@ -2601,10 +2634,10 @@ public partial class MainWindow : Window
             };
             BAMeasures.ItemsSource = new List<MeasureRowVM>
             {
-                R("Procesos en ejecución", f.Processes, l.Processes, "0", ""),
-                R("Servicios en ejecución", f.Services, l.Services, "0", ""),
-                R("RAM en uso", f.RamGb, l.RamGb, "0.0", " GB"),
-                R("Programas de inicio activos", f.Startup, l.Startup, "0", ""),
+                R(L.T("Procesos en ejecución"), f.Processes, l.Processes, "0", ""),
+                R(L.T("Servicios en ejecución"), f.Services, l.Services, "0", ""),
+                R(L.T("RAM en uso"), f.RamGb, l.RamGb, "0.0", L.T(" GB")),
+                R(L.T("Programas de inicio activos"), f.Startup, l.Startup, "0", ""),
             };
         }
         Motion.StaggerChildren(BAStack, 50, 16);
@@ -2614,9 +2647,9 @@ public partial class MainWindow : Window
 
     static readonly Dictionary<string, (string Kind, string Name, string Desc, string Glyph, string Color)[]> SectionAnalyses = new()
     {
-        ["red"] = new[] { ("ping", "Latencia de red", "Ping, jitter, pérdida y bufferbloat", "\uE701", "#67E8F9"), ("dns", "DNS más rápido", "Compara 7 DNS y aplica el mejor", "\uE774", "#34D399") },
-        ["rendimiento"] = new[] { ("stutter", "Microtirones", "Latencia del sistema y de los drivers", "\uE9D9", "#FBBF24"), ("slow", "¿Por qué va lento?", "Cuellos de botella y qué los causa", "\uEC4A", "#F87171") },
-        ["graficos"] = new[] { ("display", "Pantalla y gráficos", "Hz, resolución, monitores y GPU", "\uE7F4", "#A78BFA") },
+        ["red"] = new[] { ("ping", L.T("Latencia de red"), L.T("Ping, jitter, pérdida y bufferbloat"), "\uE701", "#67E8F9"), ("dns", L.T("DNS más rápido"), L.T("Compara 7 DNS y aplica el mejor"), "\uE774", "#34D399") },
+        ["rendimiento"] = new[] { ("stutter", L.T("Microtirones"), L.T("Latencia del sistema y de los drivers"), "\uE9D9", "#FBBF24"), ("slow", L.T("¿Por qué va lento?"), L.T("Cuellos de botella y qué los causa"), "\uEC4A", "#F87171") },
+        ["graficos"] = new[] { ("display", L.T("Pantalla y gráficos"), L.T("Hz, resolución, monitores y GPU"), "\uE7F4", "#A78BFA") },
     };
 
     static string SectionOfAnalysis(string kind) => kind switch { "ping" or "dns" => "red", "display" => "graficos", _ => "rendimiento" };
@@ -2630,9 +2663,9 @@ public partial class MainWindow : Window
         AnalysisStrip.Visibility = Visibility.Visible;
         AnalysisStripHint.Text = key switch
         {
-            "red" => "Mide tu conexión y elige el DNS más rápido antes de tocar nada.",
-            "graficos" => "Comprueba tus monitores, los Hz y tu tarjeta gráfica.",
-            _ => "Descubre qué frena tu PC y si tiene microtirones."
+            "red" => L.T("Mide tu conexión y elige el DNS más rápido antes de tocar nada."),
+            "graficos" => L.T("Comprueba tus monitores, los Hz y tu tarjeta gráfica."),
+            _ => L.T("Descubre qué frena tu PC y si tiene microtirones.")
         };
         AnalysisStripButtons.Columns = Math.Max(2, list.Length);
         foreach (var a in list) AnalysisStripButtons.Children.Add(AnalysisCard(a, key));
@@ -2668,7 +2701,7 @@ public partial class MainWindow : Window
             {
                 new(Mix(col, 0.17), 0), new(Mix(col, 0.08), 0.35), new(Mix(col, 0.03), 0.7), new(Mix(col, 0), 1)
             }, new Point(0, 0), new Point(1, 1)),
-            ToolTip = "Ejecuta el análisis (tarda unos segundos)"
+            ToolTip = L.T("Ejecuta el análisis (tarda unos segundos)")
         };
         Motion.SetHover(card, true);
 
@@ -2693,8 +2726,8 @@ public partial class MainWindow : Window
         // Último resultado guardado
         var (dotBrush, status) = _insights.Analyses.TryGetValue(a.Kind, out var last)
             ? (last.Level switch { Severity.Bad => Palette.HighFg, Severity.Warn => Palette.MediumFg, _ => Palette.BasicFg },
-               (last.Level switch { Severity.Bad => "Hay problemas", Severity.Warn => "Se puede mejorar", _ => "Todo bien" }) + " · " + AgoShort(last.At))
-            : ((Brush)FindResource("Muted"), "Aún sin analizar");
+               (last.Level switch { Severity.Bad => L.T("Hay problemas"), Severity.Warn => L.T("Se puede mejorar"), _ => L.T("Todo bien") }) + " · " + AgoShort(last.At))
+            : ((Brush)FindResource("Muted"), L.T("Aún sin analizar"));
         var st = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
         st.Children.Add(new System.Windows.Shapes.Ellipse { Width = 7, Height = 7, Fill = dotBrush, VerticalAlignment = VerticalAlignment.Center });
         st.Children.Add(new TextBlock { Text = status, FontSize = 11, Foreground = (Brush)FindResource("Muted"), Margin = new Thickness(7, 0, 0, 0) });
@@ -2709,7 +2742,7 @@ public partial class MainWindow : Window
         };
         var pillContent = new StackPanel { Orientation = Orientation.Horizontal };
         pillContent.Children.Add(new TextBlock { Text = "\uE768", FontFamily = (FontFamily)FindResource("Icons"), FontSize = 11, Foreground = accent, VerticalAlignment = VerticalAlignment.Center });
-        pillContent.Children.Add(new TextBlock { Text = "Analizar", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = accent, Margin = new Thickness(7, 0, 0, 0) });
+        pillContent.Children.Add(new TextBlock { Text = L.T("Analizar"), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = accent, Margin = new Thickness(7, 0, 0, 0) });
         pill.Child = pillContent;
         Grid.SetColumn(pill, 2);
         grid.Children.Add(pill);
@@ -2735,8 +2768,8 @@ public partial class MainWindow : Window
     static string AgoShort(DateTime at)
     {
         var d = DateTime.Now - at;
-        return d.TotalMinutes < 2 ? "ahora" : d.TotalHours < 1 ? $"hace {(int)d.TotalMinutes} min" : d.TotalDays < 1 ? $"hace {(int)d.TotalHours} h"
-             : d.TotalDays < 2 ? "ayer" : $"hace {(int)d.TotalDays} días";
+        return d.TotalMinutes < 2 ? L.T("ahora") : d.TotalHours < 1 ? L.F("hace {0} min", (int)d.TotalMinutes) : d.TotalDays < 1 ? L.F("hace {0} h", (int)d.TotalHours)
+             : d.TotalDays < 2 ? L.T("ayer") : L.F("hace {0} días", (int)d.TotalDays);
     }
 
     /// <summary>Abre los resultados de un análisis dentro de su sección (Red, Rendimiento o Gráficos) y lo ejecuta.</summary>
@@ -2747,8 +2780,8 @@ public partial class MainWindow : Window
         foreach (var p in AllPanels) p.Visibility = p == AnalysisPanel ? Visibility.Visible : Visibility.Collapsed;
         ActionBar.Visibility = Visibility.Collapsed;
         SectionTitle.Text = s.Name;
-        SectionHint.Text = "Análisis · " + SectionAnalyses[section].First(x => x.Kind == kind).Name;
-        AnalysisBackText.Text = "Volver a " + s.Name;
+        SectionHint.Text = L.T("Análisis · ") + SectionAnalyses[section].First(x => x.Kind == kind).Name;
+        AnalysisBackText.Text = L.T("Volver a ") + s.Name;
         var allowed = SectionAnalyses[section].Select(x => x.Kind).ToHashSet();
         int n = 0;
         foreach (var b in AnalysisTabs.Children.OfType<Button>())
@@ -2778,11 +2811,11 @@ public partial class MainWindow : Window
         if (((Button)sender).Tag is not MonitorInfo m) return;
         var (ok, prev, msg) = await Task.Run(() => Display.SetRefresh(m.Device, m.MaxHz));
         if (!ok) { ShowToast(msg); return; }
-        Log.Write($"Pantalla {m.Name}: {prev} Hz → {m.MaxHz} Hz (pendiente de confirmar).");
+        Log.Write(L.F("Pantalla {0}: {1} Hz → {2} Hz (pendiente de confirmar).", m.Name, prev, m.MaxHz));
         _hzPending = (m.Device, prev, m.MaxHz);
-        HzTitle.Text = $"¿Se ve bien a {m.MaxHz} Hz?";
+        HzTitle.Text = L.F("¿Se ve bien a {0} Hz?", m.MaxHz);
         int left = 15;
-        void Tick() => HzText.Text = $"{m.Name} ya está a {m.MaxHz} Hz. Si la pantalla parpadea o se queda en negro, no toques nada: vuelve sola a {prev} Hz en {left} s.";
+        void Tick() => HzText.Text = L.F("{0} ya está a {1} Hz. Si la pantalla parpadea o se queda en negro, no toques nada: vuelve sola a {2} Hz en {3} s.", m.Name, m.MaxHz, prev, left);
         Tick();
         HzBar.BeginAnimation(WidthProperty, new DoubleAnimation(400, 0, TimeSpan.FromSeconds(15)));
         HzOverlay.BeginAnimation(OpacityProperty, null);
@@ -2808,8 +2841,8 @@ public partial class MainWindow : Window
         if (_hzPending is not { } p) return;
         _hzPending = null;
         CloseHz();
-        Log.Write($"Pantalla {p.Device}: se mantiene a {p.Hz} Hz.");
-        ShowToast($"Listo: tu monitor ya va a {p.Hz} Hz.");
+        Log.Write(L.F("Pantalla {0}: se mantiene a {1} Hz.", p.Device, p.Hz));
+        ShowToast(L.F("Listo: tu monitor ya va a {0} Hz.", p.Hz));
         await RunAnalysisAsync("display");
     }
 
@@ -2819,8 +2852,8 @@ public partial class MainWindow : Window
         _hzPending = null;
         CloseHz();
         var (ok, _, msg) = await Task.Run(() => Display.SetRefresh(p.Device, p.Previous));
-        Log.Write($"Pantalla {p.Device}: vuelta a {p.Previous} Hz ({msg}).");
-        ShowToast(ok ? $"Vuelta a {p.Previous} Hz. No se ha cambiado nada más." : "No se pudo volver atrás: " + msg);
+        Log.Write(L.F("Pantalla {0}: vuelta a {1} Hz ({2}).", p.Device, p.Previous, msg));
+        ShowToast(ok ? L.F("Vuelta a {0} Hz. No se ha cambiado nada más.", p.Previous) : L.T("No se pudo volver atrás: ") + msg);
     }
 
     // ---------- Análisis ----------
@@ -2844,8 +2877,8 @@ public partial class MainWindow : Window
         AnalysisReport? rep = null;
         string title = kind switch
         {
-            "ping" => "Analizando la latencia de red…", "dns" => "Comparando servidores DNS…",
-            "stutter" => "Buscando microtirones…", "display" => "Revisando pantallas y gráficos…", _ => "Analizando el rendimiento…"
+            "ping" => L.T("Analizando la latencia de red…"), "dns" => L.T("Comparando servidores DNS…"),
+            "stutter" => L.T("Buscando microtirones…"), "display" => L.T("Revisando pantallas y gráficos…"), _ => L.T("Analizando el rendimiento…")
         };
         await RunBusy(title, async report =>
         {
@@ -2863,7 +2896,7 @@ public partial class MainWindow : Window
         _report = rep;
         _insights.StoreAnalysis(kind, rep);
         ShowReport(rep);
-        Log.Write($"Análisis «{rep.Title}»: {rep.Verdict}");
+        Log.Write(L.F("Análisis «{0}»: {1}", rep.Title, rep.Verdict));
     }
 
     void ShowReport(AnalysisReport rep)
@@ -2896,8 +2929,8 @@ public partial class MainWindow : Window
         {
             Chart.Threshold = rep.Threshold;
             Chart.SplitAt = rep.SplitAt;
-            Chart.SplitLeft = "EN REPOSO";
-            Chart.SplitRight = "DESCARGANDO";
+            Chart.SplitLeft = L.T("EN REPOSO");
+            Chart.SplitRight = L.T("DESCARGANDO");
             Chart.SetData(samples, true);
             Motion.Enter(ChartCard, 16, 120, 450);
         }
@@ -2927,7 +2960,7 @@ public partial class MainWindow : Window
     {
         if (((Button)sender).Tag is not DnsRowVM row) return;
         string msg = "";
-        await RunBusy($"Cambiando el DNS a {row.Name}…", async _ => msg = await Task.Run(() => DnsTool.Apply(row.R.Provider)));
+        await RunBusy(L.F("Cambiando el DNS a {0}…", row.Name), async _ => msg = await Task.Run(() => DnsTool.Apply(row.R.Provider)));
         ShowToast(msg);
         RestoreDnsButton.Visibility = DnsTool.HasBackup ? Visibility.Visible : Visibility.Collapsed;
         await RunAnalysisAsync("dns"); // refresca la tabla para marcar el nuevo «En uso»
@@ -2936,7 +2969,7 @@ public partial class MainWindow : Window
     async void RestoreDns_Click(object sender, RoutedEventArgs e)
     {
         string msg = "";
-        await RunBusy("Restaurando el DNS original…", async _ => msg = await Task.Run(DnsTool.Restore));
+        await RunBusy(L.T("Restaurando el DNS original…"), async _ => msg = await Task.Run(DnsTool.Restore));
         ShowToast(msg);
         await RunAnalysisAsync("dns");
     }

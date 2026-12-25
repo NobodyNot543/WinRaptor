@@ -15,7 +15,7 @@ public sealed class DriverInfo
     public DateTime? Date { get; init; }
     public string ClassLabel => Drivers.ClassName(Class);
     public bool IsOld => Date is { } d && d < DateTime.Now.AddYears(-3) && Drivers.Important(Class);
-    public string DateText => Date is { } d ? d.ToString("dd/MM/yyyy") : "fecha desconocida";
+    public string DateText => Date is { } d ? d.ToString("dd/MM/yyyy") : L.T("fecha desconocida");
     public string AgeText => Date is { } d ? Drivers.Age(d) : "";
     public Visibility OldVisibility => IsOld ? Visibility.Visible : Visibility.Collapsed;
     public Brush DateBrush => IsOld ? Palette.MediumFg : Palette.Idle;
@@ -43,7 +43,7 @@ public sealed class DriverUpdate : Observable
     public bool Older { get; set; }
     public string InstalledText { get; set; } = "";
     public Visibility OlderVisibility => Older ? Visibility.Visible : Visibility.Collapsed;
-    public string Meta => string.Join(" · ", new[] { Provider, Drivers.ClassName(Class), Date?.ToString("dd/MM/yyyy") ?? "", SizeMb > 0 ? $"{SizeMb:0.#} MB" : "" }.Where(s => s.Length > 0));
+    public string Meta => string.Join(" · ", new[] { Provider, Drivers.ClassName(Class), Date?.ToString("dd/MM/yyyy") ?? "", SizeMb > 0 ? L.F("{0:0.#} MB", SizeMb) : "" }.Where(s => s.Length > 0));
     public string Glyph => Drivers.ClassGlyph(Class);
 
     bool _sel = true;
@@ -66,11 +66,11 @@ public static class Drivers
 
     public static string ClassName(string cls) => cls.ToUpperInvariant() switch
     {
-        "DISPLAY" => "Gráficos", "NET" => "Red", "MEDIA" => "Sonido", "BLUETOOTH" => "Bluetooth",
-        "SYSTEM" => "Sistema / placa", "HDC" or "SCSIADAPTER" => "Almacenamiento", "USB" => "USB",
-        "CAMERA" or "IMAGE" => "Cámara", "HIDCLASS" or "KEYBOARD" or "MOUSE" => "Entrada", "SOFTWARECOMPONENT" => "Componente",
-        "SECURITYDEVICES" => "Seguridad", "VIDEO" => "Gráficos", "OTHERHARDWARE" => "Otros", "AUDIO" or "SOUND" => "Sonido", "NETWORK" => "Red", "PRINTER" => "Impresora", "BIOMETRIC" => "Biometría", "MONITOR" => "Monitor",
-        "" => "Otros", _ => System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(cls.ToLowerInvariant())
+        "DISPLAY" => L.T("Gráficos"), "NET" => L.T("Red"), "MEDIA" => L.T("Sonido"), "BLUETOOTH" => "Bluetooth",
+        "SYSTEM" => L.T("Sistema / placa"), "HDC" or "SCSIADAPTER" => L.T("Almacenamiento"), "USB" => "USB",
+        "CAMERA" or "IMAGE" => L.T("Cámara"), "HIDCLASS" or "KEYBOARD" or "MOUSE" => L.T("Entrada"), "SOFTWARECOMPONENT" => L.T("Componente"),
+        "SECURITYDEVICES" => L.T("Seguridad"), "VIDEO" => L.T("Gráficos"), "OTHERHARDWARE" => L.T("Otros"), "AUDIO" or "SOUND" => L.T("Sonido"), "NETWORK" => L.T("Red"), "PRINTER" => L.T("Impresora"), "BIOMETRIC" => L.T("Biometría"), "MONITOR" => L.T("Monitor"),
+        "" => L.T("Otros"), _ => System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(cls.ToLowerInvariant())
     };
 
     public static string ClassGlyph(string cls) => cls.ToUpperInvariant() switch
@@ -84,27 +84,27 @@ public static class Drivers
     public static string Age(DateTime d)
     {
         var years = (DateTime.Now - d).TotalDays / 365.25;
-        return years >= 1 ? $"hace {Math.Floor(years):0} {(years < 2 ? "año" : "años")}" : $"hace {Math.Max(1, (int)((DateTime.Now - d).TotalDays / 30))} meses";
+        return years >= 1 ? L.F("hace {0:0} {1}", Math.Floor(years), years < 2 ? L.T("año") : L.T("años")) : L.F("hace {0} meses", Math.Max(1, (int)((DateTime.Now - d).TotalDays / 30)));
     }
 
     public static string ProblemText(int code) => code switch
     {
-        1 => "No está bien configurado.",
-        3 => "El driver puede estar dañado o falta memoria.",
-        10 => "El dispositivo no puede iniciarse.",
-        12 => "No encuentra recursos libres (conflicto).",
-        14 => "Necesita reiniciar el equipo.",
-        18 or 24 => "Hay que reinstalar el driver.",
-        19 => "La información de configuración en el registro está dañada.",
-        21 or 47 => "Windows lo está quitando o lo ha preparado para quitar.",
-        22 => "El dispositivo está desactivado.",
-        28 => "No tiene driver instalado.",
-        31 => "El driver no funciona bien con Windows.",
-        39 => "El driver está dañado o falta.",
-        43 => "Windows lo detuvo porque informó de problemas.",
-        45 => "No está conectado ahora mismo.",
-        52 => "La firma digital del driver no es válida.",
-        _ => $"Error del dispositivo (código {code})."
+        1 => L.T("No está bien configurado."),
+        3 => L.T("El driver puede estar dañado o falta memoria."),
+        10 => L.T("El dispositivo no puede iniciarse."),
+        12 => L.T("No encuentra recursos libres (conflicto)."),
+        14 => L.T("Necesita reiniciar el equipo."),
+        18 or 24 => L.T("Hay que reinstalar el driver."),
+        19 => L.T("La información de configuración en el registro está dañada."),
+        21 or 47 => L.T("Windows lo está quitando o lo ha preparado para quitar."),
+        22 => L.T("El dispositivo está desactivado."),
+        28 => L.T("No tiene driver instalado."),
+        31 => L.T("El driver no funciona bien con Windows."),
+        39 => L.T("El driver está dañado o falta."),
+        43 => L.T("Windows lo detuvo porque informó de problemas."),
+        45 => L.T("No está conectado ahora mismo."),
+        52 => L.T("La firma digital del driver no es válida."),
+        _ => L.F("Error del dispositivo (código {0}).", code)
     };
 
     /// <summary>Página oficial de drivers del fabricante, o una búsqueda si no se conoce.</summary>
@@ -116,7 +116,7 @@ public static class Drivers
         if (p.Contains("intel")) return "https://www.intel.la/content/www/xl/es/support/detect.html";
         if (p.Contains("lenovo")) return "https://pcsupport.lenovo.com/";
         if (p.Contains("realtek")) return "https://www.realtek.com/Download/";
-        return "https://www.bing.com/search?q=" + Uri.EscapeDataString($"{d.Name} driver descarga oficial");
+        return "https://www.bing.com/search?q=" + Uri.EscapeDataString(L.F("{0} driver descarga oficial", d.Name));
     }
 
     // ---------- Inventario ----------
@@ -131,7 +131,7 @@ public static class Drivers
             "@{ d=@($d); p=$p } | ConvertTo-Json -Depth 3 -Compress";
         var (_, outp) = Shell.PowerShell(script, 180_000);
         int start = outp.IndexOf('{');
-        if (start < 0) throw new Exception("No se pudo leer la lista de drivers.");
+        if (start < 0) throw new Exception(L.T("No se pudo leer la lista de drivers."));
         using var doc = JsonDocument.Parse(outp[start..]);
         var all = new List<DriverInfo>();
         var installed = new Dictionary<string, (DateTime? Date, string Version, string Name)>(StringComparer.OrdinalIgnoreCase);
@@ -152,7 +152,7 @@ public static class Drivers
                        .OrderByDescending(d => d.IsOld).ThenBy(d => d.ClassLabel).ThenBy(d => d.Name).ToList();
         var problems = doc.RootElement.GetProperty("p").EnumerateArray().Select(e => new DeviceProblem
         {
-            Name = e.GetProperty("n").GetString() ?? "Dispositivo desconocido", Code = e.GetProperty("e").GetInt32(), Class = e.GetProperty("c").GetString() ?? ""
+            Name = e.GetProperty("n").GetString() ?? L.T("Dispositivo desconocido"), Code = e.GetProperty("e").GetInt32(), Class = e.GetProperty("c").GetString() ?? ""
         }).ToList();
         return (third, all.Count, problems);
     }
@@ -173,7 +173,7 @@ public static class Drivers
         var (_, outp) = Shell.PowerShell(script, 900_000);
         var txt = outp.Trim();
         if (txt.StartsWith("ERROR|")) throw new Exception(WuError(txt));
-        if (txt == "tiempo de espera agotado") throw new Exception("Windows Update no respondió en 15 minutos. Inténtalo más tarde.");
+        if (txt == L.T("tiempo de espera agotado")) throw new Exception(L.T("Windows Update no respondió en 15 minutos. Inténtalo más tarde."));
         int start = txt.IndexOf('[');
         if (start < 0) return new();
         using var doc = JsonDocument.Parse(txt[start..]);
@@ -191,7 +191,7 @@ public static class Drivers
             if (u.HardwareId.Length > 0 && Installed.TryGetValue(u.HardwareId, out var cur) && cur.Date is { } cd && u.Date is { } ud && ud < cd)
             {
                 u.Older = true;
-                u.InstalledText = $"Es más antiguo que el que tienes (v{cur.Version}, del {cd:dd/MM/yyyy}). No se recomienda instalarlo.";
+                u.InstalledText = L.F("Es más antiguo que el que tienes (v{0}, del {1:dd/MM/yyyy}). No se recomienda instalarlo.", cur.Version, cd);
                 u.IsSelected = false;
             }
         return list.OrderBy(u => u.Older).ThenByDescending(u => u.Date).ToList();
@@ -206,9 +206,9 @@ public static class Drivers
         var code = p.Length > 1 && int.TryParse(p[1], out var h) ? h : 0;
         return unchecked((uint)code) switch
         {
-            0x80070422 => "El servicio Windows Update está desactivado. Actívalo (o deshaz el ajuste que lo desactiva) para buscar drivers.",
-            0x8024402C or 0x80072EE7 or 0x80072EFD => "No hay conexión con Windows Update. Comprueba tu conexión a Internet.",
-            _ => "Windows Update devolvió un error: " + (p.Length > 2 ? p[2] : line)
+            0x80070422 => L.T("El servicio Windows Update está desactivado. Actívalo (o deshaz el ajuste que lo desactiva) para buscar drivers."),
+            0x8024402C or 0x80072EE7 or 0x80072EFD => L.T("No hay conexión con Windows Update. Comprueba tu conexión a Internet."),
+            _ => L.T("Windows Update devolvió un error: ") + (p.Length > 2 ? p[2] : line)
         };
     }
 
@@ -222,7 +222,7 @@ public static class Drivers
         bool reboot = false;
         if (ids.Count == 0) return (results, false);
         var idList = string.Join(",", ids.Select(i => "'" + i.Replace("'", "") + "'"));
-        var crit = string.Join(" or ", ids.Select(i => $"IsInstalled=0 and UpdateID='{i.Replace("'", "")}'")); // WUA solo admite OR en el nivel superior
+        var crit = string.Join(L.T(" or "), ids.Select(i => $"IsInstalled=0 and UpdateID='{i.Replace("'", "")}'")); // WUA solo admite OR en el nivel superior
         string script =
             "try { $s = New-Object -ComObject Microsoft.Update.Session; $s.ClientApplicationID = 'WinRaptor';" +
             $"$ids = @({idList}); 'STAGE|search';" +
@@ -249,7 +249,7 @@ public static class Drivers
                     // 2 = correcto, 3 = correcto con errores
                     bool ok = p.Length > 2 && (p[2] == "2" || p[2] == "3");
                     results[p[1]] = ok;
-                    if (!ok) Log.Write($"Driver {p[1]}: no se instaló (código {p.ElementAtOrDefault(2)}) {p.ElementAtOrDefault(3)}");
+                    if (!ok) Log.Write(L.F("Driver {0}: no se instaló (código {1}) {2}", p[1], p.ElementAtOrDefault(2), p.ElementAtOrDefault(3)));
                     progress(Step.Done, p[1]);
                     break;
                 case "ERROR": error = WuError(line); break;
@@ -264,6 +264,6 @@ public static class Drivers
     public static string Rescan()
     {
         var (code, outp) = Shell.Run("pnputil /scan-devices", 120_000);
-        return code == 0 ? "Hardware detectado de nuevo. Si había dispositivos sin driver, Windows intentará instalarlos." : "No se pudo volver a detectar el hardware: " + outp.Trim();
+        return code == 0 ? L.T("Hardware detectado de nuevo. Si había dispositivos sin driver, Windows intentará instalarlos.") : L.T("No se pudo volver a detectar el hardware: ") + outp.Trim();
     }
 }
